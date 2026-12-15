@@ -952,11 +952,11 @@ function initAdmissionForm() {
       return;
     }
     majorSelect.disabled = false;
-    majorSelect.innerHTML = '<option value="">-- เลือกสาขาวิชา --</option>';
-    chosen.majors.forEach((m) => {
+    chosen.majors.forEach((m, idx) => {
       const opt = document.createElement('option');
       opt.value = m;
       opt.textContent = m;
+      if (idx === 0) opt.selected = true;
       majorSelect.appendChild(opt);
     });
   });
@@ -1045,7 +1045,8 @@ async function handleAdmissionSubmit(form) {
   const statement = document.getElementById('appStatement').value.trim();
   const consent = document.getElementById('appConsent').checked;
 
-  if (!faculty || !major) return showFormError('กรุณาเลือกคณะและสาขาวิชาที่ต้องการสมัคร');
+  if (!faculty) return showFormError('กรุณาเลือกคณะ / วิทยาลัยที่ต้องการสมัคร');
+  if (!major) return showFormError('กรุณาเลือกสาขาวิชาที่ต้องการสมัคร (ช่องขวาสุด)');
   if (!fullName || !email || !phone || !school) return showFormError('กรุณากรอกข้อมูลส่วนตัวและโรงเรียนเดิมให้ครบถ้วน');
   if (citizenId.length !== 13) return showFormError('กรุณากรอกเลขประจำตัวประชาชนให้ครบ 13 หลัก');
   const gpaxNum = parseFloat(gpax);
