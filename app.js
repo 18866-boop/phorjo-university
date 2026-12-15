@@ -580,6 +580,112 @@ function initAuthSystem() {
     tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
   });
 
+  document.getElementById('openForgotBtn')?.addEventListener('click', () => switchAuthTab('reset'));
+  document.getElementById('backToLoginBtn')?.addEventListener('click', () => switchAuthTab('login'));
+
+  document.getElementById('resetPasswordForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('resetErrorMsg');
+    const okEl = document.getElementById('resetSuccessMsg');
+    errEl.classList.add('hidden');
+    okEl.classList.add('hidden');
+
+    const citizenId = document.getElementById('rpCitizenId').value.replace(/\D/g, '');
+    const email = document.getElementById('rpEmail').value.trim().toLowerCase();
+    const verifyField = document.getElementById('rpVerify').value.trim();
+    const newPassword = document.getElementById('rpNewPassword').value;
+    const confirmPassword = document.getElementById('rpConfirmPassword').value;
+
+    if (citizenId.length !== 13 || !email || !verifyField) {
+      errEl.textContent = 'กรุณากรอกเลขบัตรประชาชน 13 หลัก อีเมล และเบอร์โทร/รหัสบุคลากรให้ครบถ้วน';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (newPassword.length < 6) {
+      errEl.textContent = 'รหัสผ่านใหม่ต้องมีอย่างน้อย 6 ตัวอักษร';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      errEl.textContent = 'รหัสผ่านใหม่และการยืนยันรหัสผ่านไม่ตรงกัน';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    if (useSupabase && sbClient) {
+      try {
+        const { data, error } = await sbClient.rpc('pju_reset_password', {
+          p_citizen_id: citizenId,
+          p_email: email,
+          p_verify_field: verifyField,
+          p_new_password: newPassword
+        });
+        if (error) throw error;
+        if (data?.error) {
+          errEl.textContent = data.error;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        okEl.textContent = data?.message || 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว';
+        okEl.classList.remove('hidden');
+        e.target.reset();
+        setTimeout(() => {
+          switchAuthTab('login');
+          const idInp = document.getElementById('loginIdentifier');
+          if (idInp) idInp.value = citizenId;
+        }, 1600);
+        return;
+      } catch {
+        errEl.textContent = 'ไม่สามารถเชื่อมต่อระบบเปลี่ยนรหัสผ่านได้ กรุณาลองใหม่อีกครั้ง';
+        errEl.classList.remove('hidden');
+        return;
+      }
+    }
+
+    if (apiAvailable) {
+      try {
+        const res = await fetch('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ citizenId, email, verifyField, newPassword })
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          errEl.textContent = json.error || 'เปลี่ยนรหัสผ่านไม่สำเร็จ';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        okEl.textContent = json.message || 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว';
+        okEl.classList.remove('hidden');
+        e.target.reset();
+        setTimeout(() => {
+          switchAuthTab('login');
+          const idInp = document.getElementById('loginIdentifier');
+          if (idInp) idInp.value = citizenId;
+        }, 1600);
+        return;
+      } catch {}
+    }
+
+    // Local fallback
+    const users = getLocalUsers();
+    const digits = verifyField.replace(/\D/g, '');
+    const idx = users.findIndex(
+      (u) => u.citizenId === citizenId && u.email.toLowerCase() === email && u.phone.replace(/\D/g, '') === digits
+    );
+    if (idx < 0) {
+      errEl.textContent = 'ข้อมูลยืนยันตัวตนไม่ตรงกับในระบบ กรุณาตรวจสอบอีกครั้ง';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    users[idx].password = newPassword;
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+    okEl.textContent = 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่';
+    okEl.classList.remove('hidden');
+    e.target.reset();
+    setTimeout(() => switchAuthTab('login'), 1500);
+  });
+
   document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutAll);
   document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutAll);
   document.getElementById('teacherBannerLogout')?.addEventListener('click', logoutAll);
@@ -784,12 +890,17 @@ function openAuthModal(mode = 'login') {
 
 function switchAuthTab(mode) {
   const isLogin = mode === 'login';
+  const isSignup = mode === 'signup';
+  const isReset = mode === 'reset';
   document.getElementById('authTabLogin')?.classList.toggle('active', isLogin);
-  document.getElementById('authTabSignup')?.classList.toggle('active', !isLogin);
+  document.getElementById('authTabSignup')?.classList.toggle('active', isSignup);
   document.getElementById('loginForm')?.classList.toggle('hidden', !isLogin);
-  document.getElementById('signupForm')?.classList.toggle('hidden', isLogin);
+  document.getElementById('signupForm')?.classList.toggle('hidden', !isSignup);
+  document.getElementById('resetPasswordForm')?.classList.toggle('hidden', !isReset);
   document.getElementById('loginErrorMsg')?.classList.add('hidden');
   document.getElementById('signupErrorMsg')?.classList.add('hidden');
+  document.getElementById('resetErrorMsg')?.classList.add('hidden');
+  document.getElementById('resetSuccessMsg')?.classList.add('hidden');
 }
 
 function setLoggedInUser(user) {

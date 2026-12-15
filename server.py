@@ -383,6 +383,26 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
                 }
             )
 
+        # Reset Password (verifies citizen_id + email + phone/staff_code)
+        if parsed.path == "/api/auth/reset-password":
+            cid = "".join(ch for ch in str(data.get("citizenId", "")) if ch.isdigit())
+            email = str(data.get("email", "")).strip().lower()
+            verify = str(data.get("verifyField", "")).strip()
+            new_pw = str(data.get("newPassword", ""))
+            if len(cid) != 13 or len(new_pw) < 6:
+                return self.send_json({"error": "ข้อมูลไม่ถูกต้องหรือรหัสผ่านสั้นกว่า 6 ตัวอักษร"}, HTTPStatus.BAD_REQUEST)
+            verify_digits = "".join(ch for ch in verify if ch.isdigit())
+            with get_db() as conn:
+                row = conn.execute(
+                    "SELECT id, phone FROM users WHERE citizen_id = ? AND LOWER(email) = ?",
+                    (cid, email),
+                ).fetchone()
+                if row and "".join(ch for ch in row["phone"] if ch.isdigit()) == verify_digits:
+                    conn.execute("UPDATE users SET password_hash = ? WHERE id = ?", (hash_password(new_pw), row["id"]))
+                    conn.commit()
+                    return self.send_json({"ok": True, "message": "เปลี่ยนรหัสผ่านเรียบร้อยแล้ว กรุณาเข้าสู่ระบบด้วยรหัสผ่านใหม่"})
+            return self.send_json({"error": "ข้อมูลยืนยันตัวตนไม่ตรงกับในระบบ"}, HTTPStatus.BAD_REQUEST)
+
         # Teacher Login
         if parsed.path == "/api/auth/teacher-login":
             identifier = str(data.get("identifier", "")).strip().lower()

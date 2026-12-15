@@ -498,11 +498,49 @@
           <input type="text" id="loginIdentifier" placeholder="เลขบัตรประชาชน 13 หลัก หรืออีเมล" required />
         </div>
         <div class="form-group">
-          <label for="loginPassword">รหัสผ่าน <span class="req">*</span></label>
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <label for="loginPassword">รหัสผ่าน <span class="req">*</span></label>
+            <button type="button" id="openForgotBtn" style="background:none; border:none; color:var(--green-700); font-size:0.84rem; font-weight:600; cursor:pointer; text-decoration:underline;">ลืมรหัสผ่าน?</button>
+          </div>
           <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่านของคุณ" required />
         </div>
         <div class="form-error-msg hidden" id="loginErrorMsg"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบ</button>
+      </form>
+
+      <!-- Forgot / Reset Password Form -->
+      <form id="resetPasswordForm" class="auth-form hidden" novalidate>
+        <div style="font-size:0.86rem; color:var(--ink-500); background:var(--green-50); border:1px solid var(--border-light); padding:10px 12px; border-radius:4px;">
+          ยืนยันตัวตนด้วยข้อมูลที่ลงทะเบียนไว้ เพื่อตั้งรหัสผ่านใหม่ได้ทันที
+        </div>
+        <div class="form-group">
+          <label for="rpCitizenId">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label>
+          <input type="text" id="rpCitizenId" maxlength="13" inputmode="numeric" placeholder="1509900xxxxxx" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rpEmail">อีเมลที่ลงทะเบียนไว้ <span class="req">*</span></label>
+            <input type="email" id="rpEmail" placeholder="you@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="rpVerify">เบอร์โทร (หรือรหัสบุคลากร) <span class="req">*</span></label>
+            <input type="text" id="rpVerify" placeholder="08x-xxx-xxxx" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="rpNewPassword">รหัสผ่านใหม่ (6+ ตัวอักษร) <span class="req">*</span></label>
+            <input type="password" id="rpNewPassword" placeholder="ตั้งรหัสผ่านใหม่" required />
+          </div>
+          <div class="form-group">
+            <label for="rpConfirmPassword">ยืนยันรหัสผ่านใหม่ <span class="req">*</span></label>
+            <input type="password" id="rpConfirmPassword" placeholder="กรอกรหัสผ่านใหม่อีกครั้ง" required />
+          </div>
+        </div>
+        <div class="form-error-msg hidden" id="resetErrorMsg"></div>
+        <div class="hidden" id="resetSuccessMsg" style="padding:10px 14px; border-radius:4px; background:#f0fdf4; color:#166534; border:1px solid #86efac; font-size:0.9rem; font-weight:600;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">ยืนยันเปลี่ยนรหัสผ่านใหม่</button>
+        <button type="button" id="backToLoginBtn" class="btn btn-outline btn-sm" style="width:100%;">← กลับไปหน้าเข้าสู่ระบบ</button>
       </form>
 
       <form id="signupForm" class="auth-form hidden" novalidate>
