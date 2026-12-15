@@ -185,6 +185,9 @@
             <button class="portal-tab" id="tabTrackBtn" data-portal-tab="track" role="tab" aria-selected="false">
               ตรวจสอบสถานะการสมัคร
             </button>
+            <button class="portal-tab" id="tabResultsBtn" data-portal-tab="results" role="tab" aria-selected="false">
+              ประกาศผลสัมภาษณ์ / ผู้ผ่านการคัดเลือก
+            </button>
           </div>
           <div class="db-status-bar">
             <span class="db-live-pill" id="dbStatusBadge">
@@ -387,6 +390,74 @@
             <div class="saved-apps-section hidden" id="myAppsSection">
               <h4>รายการใบสมัครของคุณ</h4>
               <div class="saved-apps-list" id="savedAppsList"></div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Official Interview & Admission Results Announcement Board -->
+          <div class="portal-panel" id="panelResults">
+            <div class="results-official-header">
+              <div>
+                <span class="news-tag">ประกาศมหาวิทยาลัยพ่อโจ · TCAS 70</span>
+                <h3>ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์ และผู้ผ่านการคัดเลือกเข้าศึกษา</h3>
+                <p>รายชื่อจะอัปเดตอัตโนมัติตามมติคณะกรรมการคัดเลือกแต่ละคณะ สามารถค้นหาด้วยชื่อหรือรหัสใบสมัครได้ทันที</p>
+              </div>
+              <div class="results-summary-pills">
+                <div class="res-pill">ผู้ผ่านสัมภาษณ์/เข้าศึกษา: <strong id="resPassedCount">0</strong> คน</div>
+                <div class="res-pill">ผู้มีสิทธิ์สอบสัมภาษณ์: <strong id="resInterviewCount">0</strong> คน</div>
+              </div>
+            </div>
+
+            <div class="teacher-toolbar" style="margin-bottom: 22px;">
+              <div class="search-box" style="max-width: 380px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="resultsSearchInput" placeholder="ค้นหาชื่อ-นามสกุล หรือรหัสใบสมัคร PJU70..." />
+              </div>
+              <select id="resultsFacultyFilter" class="stage-select">
+                <option value="all">ทุกคณะ / วิทยาลัย</option>
+              </select>
+            </div>
+
+            <!-- Section 1: Passed Interview / Admitted (Stage 4) -->
+            <div class="results-block">
+              <div class="results-block-title">
+                <h4>1. ประกาศรายชื่อผู้ผ่านการสอบสัมภาษณ์และมีสิทธิ์เข้าศึกษา (ยืนยันสิทธิ์)</h4>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ลำดับ</th>
+                      <th>รหัสใบสมัคร</th>
+                      <th>ชื่อ – นามสกุล</th>
+                      <th>คณะ / สาขาวิชา</th>
+                      <th>ผลการพิจารณา</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resultsPassedBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Section 2: Qualified for Interview (Stage 3) -->
+            <div class="results-block" style="margin-top: 28px;">
+              <div class="results-block-title">
+                <h4>2. ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์ พร้อมกำหนดการและสถานที่สอบ</h4>
+              </div>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>ลำดับ</th>
+                      <th>รหัสใบสมัคร</th>
+                      <th>ชื่อ – นามสกุล</th>
+                      <th>คณะ / สาขาวิชา</th>
+                      <th>วัน–เวลาสอบสัมภาษณ์</th>
+                      <th>สถานที่ / ห้องสัมภาษณ์</th>
+                    </tr>
+                  </thead>
+                  <tbody id="resultsInterviewBody"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>

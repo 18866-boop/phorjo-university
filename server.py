@@ -152,6 +152,8 @@ def init_db():
             ("review_score", "INTEGER"),
             ("review_note", "TEXT DEFAULT ''"),
             ("reviewed_by", "TEXT DEFAULT ''"),
+            ("interview_date", "TEXT DEFAULT ''"),
+            ("interview_location", "TEXT DEFAULT ''"),
         ]
         for col_name, col_def in migrations:
             if col_name not in cols:
@@ -185,6 +187,8 @@ def row_to_dict(row):
         "reviewScore": row["review_score"] if "review_score" in keys else None,
         "reviewNote": row["review_note"] if "review_note" in keys else "",
         "reviewedBy": row["reviewed_by"] if "reviewed_by" in keys else "",
+        "interviewDate": row["interview_date"] if "interview_date" in keys else "",
+        "interviewLocation": row["interview_location"] if "interview_location" in keys else "",
     }
 
 
@@ -486,16 +490,19 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
 
             review_note = str(data.get("reviewNote", "")).strip()
             reviewed_by = str(data.get("reviewedBy", "")).strip()
+            interview_date = str(data.get("interviewDate", "")).strip()
+            interview_location = str(data.get("interviewLocation", "")).strip()
 
             with get_db() as conn:
                 if suffix == "/review":
                     cur = conn.execute(
                         """
                         UPDATE applications
-                        SET stage = ?, review_score = ?, review_note = ?, reviewed_by = ?
+                        SET stage = ?, review_score = ?, review_note = ?, reviewed_by = ?,
+                            interview_date = ?, interview_location = ?
                         WHERE app_id = ?
                         """,
-                        (stage, review_score, review_note, reviewed_by, app_id),
+                        (stage, review_score, review_note, reviewed_by, interview_date, interview_location, app_id),
                     )
                 else:
                     cur = conn.execute("UPDATE applications SET stage = ? WHERE app_id = ?", (stage, app_id))

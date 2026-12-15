@@ -289,6 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (page === 'admission') {
     initAuthSystem();
     initTeacherControls();
+    initResultsBoardControls();
     initAdmissionForm();
     initPortalTabs();
     initModalClose('authModal', 'closeAuthModal');
@@ -298,7 +299,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
       const preFaculty = params.get('faculty');
       const tab = params.get('tab');
-      if (tab === 'track' && !currentTeacher) switchPortalTab('track');
+      if ((tab === 'track' || tab === 'results') && !currentTeacher) switchPortalTab(tab);
       if (preFaculty) {
         const facSelect = document.getElementById('appFaculty');
         if (facSelect) {
@@ -788,11 +789,18 @@ function initPortalTabs() {
 }
 
 function switchPortalTab(tabName) {
-  const isApply = tabName === 'apply';
-  document.getElementById('tabApplyBtn')?.classList.toggle('active', isApply);
-  document.getElementById('tabTrackBtn')?.classList.toggle('active', !isApply);
-  document.getElementById('panelApply')?.classList.toggle('active', isApply);
-  document.getElementById('panelTrack')?.classList.toggle('active', !isApply);
+  const tabs = {
+    apply: { btn: document.getElementById('tabApplyBtn'), panel: document.getElementById('panelApply') },
+    track: { btn: document.getElementById('tabTrackBtn'), panel: document.getElementById('panelTrack') },
+    results: { btn: document.getElementById('tabResultsBtn'), panel: document.getElementById('panelResults') }
+  };
+  Object.entries(tabs).forEach(([key, pair]) => {
+    const active = key === tabName;
+    pair.btn?.classList.toggle('active', active);
+    pair.btn?.setAttribute('aria-selected', String(active));
+    pair.panel?.classList.toggle('active', active);
+  });
+  if (tabName === 'results') renderResultsBoard();
 }
 
 function initAdmissionForm() {
@@ -1053,6 +1061,19 @@ function searchApplicationStatus(query) {
       </div>`
     : '';
 
+  const interviewSlipHtml = Number(found.stage) === 3
+    ? `<div class="interview-slip-box">
+        <strong style="color:var(--green-800); display:block; margin-bottom:4px;">ประกาศสิทธิ์สอบสัมภาษณ์ (ผ่านการคัดเลือกแฟ้มสะสมผลงาน)</strong>
+        <div><strong>วัน–เวลาสอบสัมภาษณ์:</strong> ${escapeHtml(found.interviewDate || 'รอคณะกำหนดวันเวลา (ติดตามที่แท็บประกาศผลสัมภาษณ์)')}</div>
+        <div><strong>สถานที่ / ห้องสอบสัมภาษณ์:</strong> ${escapeHtml(found.interviewLocation || 'ประกาศผ่านหน้าเว็บไซต์คณะ')}</div>
+      </div>`
+    : Number(found.stage) === 4
+    ? `<div class="interview-slip-box">
+        <strong style="color:var(--green-800); display:block; margin-bottom:4px;">ประกาศผลการสอบสัมภาษณ์: ผ่านการคัดเลือกเข้าศึกษา (มีสิทธิ์ยืนยันสิทธิ์)</strong>
+        <div>ขอแสดงความยินดี ท่านผ่านการสอบสัมภาษณ์เข้าศึกษาต่อใน <strong>${escapeHtml(found.faculty)}</strong> สาขา${escapeHtml(found.major)}</div>
+      </div>`
+    : '';
+
   container.innerHTML = `
     <div class="status-card">
       <div class="status-card-header">
@@ -1075,9 +1096,75 @@ function searchApplicationStatus(query) {
           return `<div class="stepper-item ${cls}"><strong>${icon}${s.title}</strong><span style="color:var(--ink-500);">${s.desc}</span></div>`;
         }).join('')}
       </div>
+      ${interviewSlipHtml}
       ${reviewHtml}
     </div>
   `;
+}
+
+// =========================================================================
+// Official Interview & Admission Results Announcement Board
+// =========================================================================
+function initResultsBoardControls() {
+  const facFilter = document.getElementById('resultsFacultyFilter');
+  if (facFilter) {
+    FACULTIES.forEach((f) => {
+      const opt = document.createElement('option');
+      opt.value = f.name;
+      opt.textContent = f.name;
+      facFilter.appendChild(opt);
+    });
+    facFilter.addEventListener('change', renderResultsBoard);
+  }
+  document.getElementById('resultsSearchInput')?.addEventListener('input', renderResultsBoard);
+}
+
+function renderResultsBoard() {
+  const passedBody = document.getElementById('resultsPassedBody');
+  const interviewBody = document.getElementById('resultsInterviewBody');
+  if (!passedBody || !interviewBody) return;
+
+  const q = (document.getElementById('resultsSearchInput')?.value || '').trim().toLowerCase();
+  const fac = document.getElementById('resultsFacultyFilter')?.value || 'all';
+
+  const matchFilter = (a) => {
+    const okFac = fac === 'all' || a.faculty === fac;
+    const okQ = !q || a.appId.toLowerCase().includes(q) || a.fullName.toLowerCase().includes(q) || a.major.toLowerCase().includes(q);
+    return okFac && okQ;
+  };
+
+  const passedList = cachedApplications.filter((a) => Number(a.stage) === 4 && matchFilter(a));
+  const interviewList = cachedApplications.filter((a) => Number(a.stage) === 3 && matchFilter(a));
+
+  const pCount = document.getElementById('resPassedCount');
+  const iCount = document.getElementById('resInterviewCount');
+  if (pCount) pCount.textContent = cachedApplications.filter((a) => Number(a.stage) === 4).length;
+  if (iCount) iCount.textContent = cachedApplications.filter((a) => Number(a.stage) === 3).length;
+
+  passedBody.innerHTML = passedList.length === 0
+    ? '<tr><td colspan="5" style="text-align:center; padding:22px; color:var(--ink-500);">ยังไม่มีประกาศรายชื่อผู้ผ่านการสอบสัมภาษณ์ในขณะนี้</td></tr>'
+    : passedList.map((a, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong style="font-family:'Inter',sans-serif; color:var(--green-800);">${escapeHtml(a.appId)}</strong></td>
+        <td><strong>${escapeHtml(a.prefix + a.fullName)}</strong><br/><small style="color:var(--ink-500);">${escapeHtml(a.school)}</small></td>
+        <td>${escapeHtml(a.faculty)}<br/><small style="color:var(--ink-500);">${escapeHtml(a.major)}</small></td>
+        <td><span class="round-status status-open">ผ่านการสอบสัมภาษณ์ / มีสิทธิ์เข้าศึกษา</span></td>
+      </tr>
+    `).join('');
+
+  interviewBody.innerHTML = interviewList.length === 0
+    ? '<tr><td colspan="6" style="text-align:center; padding:22px; color:var(--ink-500);">ยังไม่มีประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์ในขณะนี้</td></tr>'
+    : interviewList.map((a, idx) => `
+      <tr>
+        <td>${idx + 1}</td>
+        <td><strong style="font-family:'Inter',sans-serif; color:var(--green-800);">${escapeHtml(a.appId)}</strong></td>
+        <td><strong>${escapeHtml(a.prefix + a.fullName)}</strong><br/><small style="color:var(--ink-500);">${escapeHtml(a.school)}</small></td>
+        <td>${escapeHtml(a.faculty)}<br/><small style="color:var(--ink-500);">${escapeHtml(a.major)}</small></td>
+        <td><strong>${escapeHtml(a.interviewDate || 'รอประกาศวัน-เวลา')}</strong></td>
+        <td>${escapeHtml(a.interviewLocation || 'ห้องสอบสัมภาษณ์ประจำคณะ')}</td>
+      </tr>
+    `).join('');
 }
 
 // =========================================================================
@@ -1219,6 +1306,16 @@ async function openPortfolioReviewModal(appId) {
           <input type="number" id="revScore" min="0" max="100" value="${app.reviewScore !== null && app.reviewScore !== undefined ? escapeHtml(app.reviewScore) : ''}" placeholder="เช่น 90" />
         </div>
       </div>
+      <div class="form-grid-2" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label for="revInterviewDate">วัน–เวลาสอบสัมภาษณ์ (กรณีเรียกสัมภาษณ์)</label>
+          <input type="text" id="revInterviewDate" value="${escapeHtml(app.interviewDate || '')}" placeholder="เช่น 20 ก.พ. 2570 เวลา 09:30 น." />
+        </div>
+        <div class="form-group">
+          <label for="revInterviewLocation">สถานที่ / ลิงก์ห้องสัมภาษณ์</label>
+          <input type="text" id="revInterviewLocation" value="${escapeHtml(app.interviewLocation || '')}" placeholder="เช่น อาคารคณะ ชั้น 3 ห้อง 302 หรือ Zoom" />
+        </div>
+      </div>
       <div class="form-group" style="margin-bottom:14px;">
         <label for="revNote">ความเห็นคณะกรรมการ / ข้อเสนอแนะ</label>
         <textarea id="revNote" rows="2" placeholder="ระบุความเห็นจากการตรวจแฟ้มสะสมผลงาน...">${escapeHtml(app.reviewNote || '')}</textarea>
@@ -1238,6 +1335,8 @@ async function openPortfolioReviewModal(appId) {
     const scoreRaw = document.getElementById('revScore').value.trim();
     const reviewScore = scoreRaw === '' ? null : Math.max(0, Math.min(100, Number(scoreRaw)));
     const reviewNote = document.getElementById('revNote').value.trim();
+    const interviewDate = document.getElementById('revInterviewDate').value.trim();
+    const interviewLocation = document.getElementById('revInterviewLocation').value.trim();
     const reviewedBy = currentTeacher?.name || 'อาจารย์ผู้ตรวจ';
 
     if (apiAvailable) {
@@ -1245,7 +1344,7 @@ async function openPortfolioReviewModal(appId) {
         const res = await fetch(`/api/applications/${encodeURIComponent(app.appId)}/review`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ stage, reviewScore, reviewNote, reviewedBy })
+          body: JSON.stringify({ stage, reviewScore, reviewNote, reviewedBy, interviewDate, interviewLocation })
         });
         if (res.ok) {
           const json = await res.json();
@@ -1253,12 +1352,13 @@ async function openPortfolioReviewModal(appId) {
         }
       } catch {}
     } else {
-      const updated = { ...app, stage, reviewScore, reviewNote, reviewedBy };
+      const updated = { ...app, stage, reviewScore, reviewNote, reviewedBy, interviewDate, interviewLocation };
       upsertCachedApplication(updated);
       saveAllLocalApplications(cachedApplications);
     }
 
     renderTeacherDashboard();
+    renderResultsBoard();
     modal.classList.add('hidden');
   });
 }
@@ -1277,6 +1377,7 @@ async function initRealtimeDatabase() {
     if (badge) badge.innerHTML = '<span class="live-dot"></span> ระบบรับสมัครออนไลน์ · อัปเดตข้อมูลแบบเรียลไทม์';
     renderSavedApplications();
     renderTeacherDashboard();
+    renderResultsBoard();
     connectSSE();
   } catch {
     apiAvailable = false;
@@ -1284,6 +1385,7 @@ async function initRealtimeDatabase() {
     if (badge) badge.innerHTML = '<span class="live-dot"></span> ระบบรับสมัครออนไลน์พร้อมใช้งาน';
     renderSavedApplications();
     renderTeacherDashboard();
+    renderResultsBoard();
   }
 }
 
@@ -1296,6 +1398,7 @@ function connectSSE() {
       upsertCachedApplication(record);
       renderSavedApplications();
       renderTeacherDashboard();
+      renderResultsBoard();
     } catch {}
   };
   es.addEventListener('application_created', handleUpdate);
