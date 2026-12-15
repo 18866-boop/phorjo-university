@@ -6,7 +6,7 @@
   <title>ระบบรับสมัครนักศึกษาและยื่นพอร์ต TCAS 70 | มหาวิทยาลัยพ่อโจ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -111,10 +111,10 @@
         <div class="portal-card">
           <div class="portal-tabs" role="tablist">
             <button class="portal-tab active" id="tabApplyBtn" data-portal-tab="apply" role="tab" aria-selected="true">
-              <span>📝</span> สมัครเข้าศึกษา / ยื่นพอร์ตออนไลน์
+              สมัครเข้าศึกษา / ยื่นพอร์ตออนไลน์
             </button>
             <button class="portal-tab" id="tabTrackBtn" data-portal-tab="track" role="tab" aria-selected="false">
-              <span>🔎</span> ตรวจสอบสถานะการสมัคร (<span id="savedAppsCount">0</span>)
+              ตรวจสอบสถานะการสมัคร (<span id="savedAppsCount">0</span>)
             </button>
           </div>
           <div class="db-status-bar">
@@ -137,7 +137,9 @@
             </div>
 
             <div class="auth-gate-card" id="admissionAuthGate">
-              <div class="auth-gate-icon">🔐</div>
+              <div class="auth-gate-icon" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
               <h3>กรุณาเข้าสู่ระบบหรือลงทะเบียนผู้สมัครใหม่ก่อนสมัครเข้าศึกษา</h3>
               <p>
                 ระบบรับสมัครนักศึกษามหาวิทยาลัยพ่อโจ กำหนดให้ผู้สมัครสร้างบัญชีด้วยเลขประจำตัวประชาชน 13 หลักและรหัสผ่าน
@@ -265,14 +267,15 @@
                 <div class="upload-dropzone" id="portfolioDropzone">
                   <input type="file" id="portfolioFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
                   <div class="upload-content" id="uploadPlaceholder">
-                    <div class="upload-icon">📄</div>
+                    <div class="upload-icon" aria-hidden="true">
+                      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </div>
                     <h4>คลิกเพื่อเลือกไฟล์ Portfolio หรือลากไฟล์มาวางที่นี่</h4>
                     <p>รองรับไฟล์ .PDF, .JPG, .PNG — อาจารย์สามารถเปิดดูและดาวน์โหลดไฟล์ได้ในหน้าตรวจพอร์ต</p>
                     <button type="button" class="btn btn-outline btn-sm" id="selectFileBtn">เลือกไฟล์จากเครื่อง</button>
                   </div>
                   <div class="upload-file-preview hidden" id="uploadPreview">
                     <div class="file-chip">
-                      <span class="file-chip-icon">📎</span>
                       <div class="file-chip-info">
                         <strong id="fileNameDisplay">portfolio.pdf</strong>
                         <span id="fileSizeDisplay">2.4 MB</span>

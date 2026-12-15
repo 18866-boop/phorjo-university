@@ -7,7 +7,7 @@
   <meta name="description" content="เว็บไซต์ทางการมหาวิทยาลัยพ่อโจ (Phorjo University) คณะและหลักสูตร บุคลากร ข่าวประชาสัมพันธ์ ระบบรับสมัครนักศึกษา TCAS 70 และระบบอาจารย์ตรวจพอร์ตโฟลิโอ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
   <link rel="stylesheet" href="styles.css" />
 </head>
@@ -91,36 +91,46 @@
           <a href="teacher.html" class="btn btn-glass btn-lg">ระบบอาจารย์ตรวจพอร์ต</a>
         </div>
       </div>
+    </section>
 
-      <!-- Floating Quick Access Cards -->
-      <div class="container hero-quick-wrap">
+    <!-- Architectural Service Strip -->
+    <section class="service-strip" aria-label="บริการลัด">
+      <div class="container">
         <div class="hero-quick-grid">
           <a href="admission.html" class="quick-card">
-            <div class="quick-icon">📝</div>
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
             <div>
               <h3>สมัครเข้าศึกษา / ยื่นพอร์ต</h3>
-              <p>ลงทะเบียนผู้สมัครและอัปโหลด Portfolio</p>
+              <p>ลงทะเบียนผู้สมัครและส่งแฟ้มสะสมผลงาน</p>
             </div>
           </a>
           <a href="faculties.html" class="quick-card">
-            <div class="quick-icon">🎓</div>
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
             <div>
               <h3>8 คณะ 65+ หลักสูตร</h3>
-              <p>ดูรายละเอียดสาขาและค่าบำรุงการศึกษา</p>
+              <p>ข้อมูลสาขาวิชาและค่าบำรุงการศึกษา</p>
             </div>
           </a>
           <a href="personnel.html" class="quick-card">
-            <div class="quick-icon">👨‍🏫</div>
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
             <div>
               <h3>ทำเนียบผู้บริหารและคณาจารย์</h3>
-              <p>ค้นหาอาจารย์ที่ปรึกษาและฝ่ายรับสมัคร</p>
+              <p>รายชื่ออาจารย์ประจำคณะและฝ่ายรับสมัคร</p>
             </div>
           </a>
           <a href="teacher.html" class="quick-card">
-            <div class="quick-icon">🔐</div>
+            <div class="quick-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
             <div>
               <h3>ระบบอาจารย์ (ตรวจพอร์ต)</h3>
-              <p>สำหรับอาจารย์เปิดดูพอร์ตและให้คะแนน</p>
+              <p>สำหรับคณาจารย์ตรวจพอร์ตและประเมินผล</p>
             </div>
           </a>
         </div>
@@ -152,39 +162,33 @@
         <div class="about-grid">
           <div class="about-media">
             <img src="assets/campus-innovation.jpg" alt="นักศึกษามหาวิทยาลัยพ่อโจในห้องปฏิบัติการนวัตกรรม" class="about-img" />
-            <div class="about-floating-card">
-              <span class="floating-badge">Innovation Campus</span>
-              <p>เน้นปฏิบัติจริง 70% ลงแปลงทดลองและห้องแล็บตั้งแต่วันแรก</p>
-            </div>
+            <p class="about-caption">ศูนย์ปฏิบัติการเกษตรแม่นยำและนวัตกรรมดิจิทัล มหาวิทยาลัยพ่อโจ อ.สันทราย จ.เชียงใหม่</p>
           </div>
           <div class="about-text">
             <span class="section-eyebrow">เกี่ยวกับมหาวิทยาลัยพ่อโจ</span>
-            <h2 class="section-title">ลูกพ่อโจ สู้งาน เก่งเทคโนโลยี หัวใจสร้างสรรค์</h2>
+            <h2 class="section-title">ผลิตบัณฑิตนักปฏิบัติ บนพื้นฐานความรู้และนวัตกรรม</h2>
             <p class="section-desc">
               มหาวิทยาลัยพ่อโจ ก่อตั้งขึ้นด้วยปณิธานในการผลิตบัณฑิตนักปฏิบัติที่มีความเชี่ยวชาญทั้งด้านเกษตรนวัตกรรม
               วิทยาศาสตร์ดิจิทัล วิศวกรรมสมัยใหม่ และการประกอบการธุรกิจอย่างยั่งยืน
-              โดยยึดมั่นในเอกลักษณ์ความอบอุ่นแบบพี่น้องและการลงมือปฏิบัติจริง
+              โดยเน้นการเรียนรู้จากการลงมือปฏิบัติจริงในแปลงทดลองและห้องปฏิบัติการตั้งแต่ชั้นปีที่ 1
             </p>
             <ul class="about-highlights">
               <li>
-                <span class="check-icon">✓</span>
                 <div>
-                  <strong>Smart Farm &amp; AI Innovation Lab</strong>
+                  <strong>ศูนย์ปฏิบัติการ Smart Farm และ AI Innovation Lab</strong>
                   <span>ห้องปฏิบัติการเกษตรแม่นยำ โรงเรือนอัจฉริยะ และศูนย์พัฒนาซอฟต์แวร์ครบวงจร</span>
                 </div>
               </li>
               <li>
-                <span class="check-icon">✓</span>
                 <div>
-                  <strong>ทุนการศึกษาเพื่ออนาคตกว่า 300 ทุนต่อปี</strong>
-                  <span>ทุนเรียนดี ทุนนวัตกรรุ่นใหม่ ทุนนักกีฬา และทุนสนับสนุนสำหรับนักศึกษาที่ขาดแคลน</span>
+                  <strong>ทุนสนับสนุนการศึกษากว่า 300 ทุนต่อปีการศึกษา</strong>
+                  <span>ครอบคลุมทุนเรียนดี ทุนนวัตกรรุ่นใหม่ ทุนทายาทเกษตรกร และกองทุน กยศ.</span>
                 </div>
               </li>
               <li>
-                <span class="check-icon">✓</span>
                 <div>
                   <strong>เครือข่ายสหกิจศึกษาระดับประเทศและนานาชาติ</strong>
-                  <span>ฝึกงานกับบริษัทชั้นนำและสตาร์ทอัพด้านเทคโนโลยี-อาหาร-พลังงานทั่วโลก</span>
+                  <span>ฝึกปฏิบัติงานจริงร่วมกับหน่วยงานภาครัฐและเอกชนด้านเทคโนโลยี อาหาร และพลังงาน</span>
                 </div>
               </li>
             </ul>
@@ -208,41 +212,41 @@
           <a href="admission.html" class="btn btn-outline btn-sm">ไปหน้ารับสมัคร TCAS 70 →</a>
         </div>
 
-        <div class="news-grid">
-          <article class="news-card news-featured">
-            <div class="news-tag tag-gold">รับสมัครนักศึกษา</div>
+        <div class="news-editorial-grid">
+          <article class="news-lead-card">
+            <span class="news-tag">ประกาศรับสมัครนักศึกษา</span>
             <time class="news-date">15 ธันวาคม 2569</time>
-            <h3>เปิดรับสมัครนักศึกษาใหม่ TCAS 70 รอบที่ 1 Portfolio ไม่ต้องใช้คะแนนสอบข้อเขียน!</h3>
+            <h3>ประกาศมหาวิทยาลัยพ่อโจ เรื่อง การรับสมัครบุคคลเข้าศึกษาในระดับปริญญาตรี ระบบ TCAS ประจำปีการศึกษา 2570 รอบที่ 1 Portfolio</h3>
             <p>
-              มหาวิทยาลัยพ่อโจ เปิดรับสมัครนักเรียนชั้น ม.6 ปวช. และ ปวส. ลงทะเบียนและยื่นแฟ้มสะสมผลงาน (Portfolio)
-              เข้าศึกษาต่อใน 8 คณะ 65 หลักสูตร พร้อมสิทธิ์ลุ้นรับทุน "นวัตกรลูกพ่อโจ" ลดค่าเทอมสูงสุด 100%
+              มหาวิทยาลัยพ่อโจ เปิดรับสมัครนักเรียนชั้นมัธยมศึกษาปีที่ 6 ปวช. และ ปวส. เข้าศึกษาต่อใน 8 คณะ 65 หลักสูตร
+              โดยพิจารณาจากแฟ้มสะสมผลงาน (Portfolio) และการสอบสัมภาษณ์ ผู้สมัครสามารถลงทะเบียนและอัปโหลดเอกสารผ่านระบบรับสมัครออนไลน์ได้ตั้งแต่วันนี้เป็นต้นไป
             </p>
-            <a href="admission.html" class="news-link">ไปหน้าสมัครเข้าศึกษาและยื่นพอร์ต →</a>
+            <a href="admission.html" class="news-link">เข้าสู่ระบบรับสมัครนักศึกษา TCAS 70 →</a>
           </article>
 
-          <article class="news-card">
-            <div class="news-tag tag-green">กิจกรรม Open House</div>
-            <time class="news-date">10 ธันวาคม 2569</time>
-            <h3>Phorjo Open House 2027: เปิดบ้านพ่อโจ ชมฟาร์มอัจฉริยะและเวิร์กช็อป AI</h3>
-            <p>เชิญน้องๆ มัธยมศึกษาตอนปลายร่วมสัมผัสบรรยากาศจริงในห้องแล็บและแปลงสาธิต พร้อมรับเกียรติบัตรใส่พอร์ต</p>
-            <a href="admission.html" class="news-link">ลงทะเบียนร่วมงาน →</a>
-          </article>
-
-          <article class="news-card">
-            <div class="news-tag tag-blue">ทุนการศึกษา</div>
-            <time class="news-date">5 ธันวาคม 2569</time>
-            <h3>ประกาศรายชื่อทุนสนับสนุนการศึกษา ประจำปีการศึกษา 2570 กว่า 300 ทุน</h3>
-            <p>ครอบคลุมทุนเรียนดี ทุนทายาทเกษตรกรรุ่นใหม่ ทุนความสามารถพิเศษด้านเทคโนโลยี และทุนกู้ยืม กยศ.</p>
-            <a href="admission.html" class="news-link">ดูรายละเอียดทุน →</a>
-          </article>
-
-          <article class="news-card">
-            <div class="news-tag tag-green">นวัตกรรมและวิจัย</div>
-            <time class="news-date">28 พฤศจิกายน 2569</time>
-            <h3>ทีมนักศึกษาพ่อโจคว้ารางวัลชนะเลิศ โดรนเกษตรอัตโนมัติระดับอาเซียน</h3>
-            <p>ผลงานระบบวิเคราะห์สุขภาพพืชแบบเรียลไทม์ด้วยภาพถ่ายดาวเทียมและ AI จากคณะวิศวกรรมฯ และวิทย์-ดิจิทัล</p>
-            <a href="faculties.html" class="news-link">รู้จักคณะผู้พัฒนา →</a>
-          </article>
+          <div class="announcement-list">
+            <a href="admission.html" class="announcement-item">
+              <div class="ann-date-box"><strong>10</strong><span>ธ.ค. 69</span></div>
+              <div>
+                <h4>กำหนดการงาน Phorjo Open House 2027 เปิดบ้านแนะแนวการศึกษา</h4>
+                <p>เปิดให้โรงเรียนและนักเรียนมัธยมศึกษาเข้าเยี่ยมชมห้องปฏิบัติการและแปลงสาธิตทุกคณะ</p>
+              </div>
+            </a>
+            <a href="admission.html" class="announcement-item">
+              <div class="ann-date-box"><strong>05</strong><span>ธ.ค. 69</span></div>
+              <div>
+                <h4>ประกาศเกณฑ์การให้ทุนสนับสนุนการศึกษา ประจำปีการศึกษา 2570</h4>
+                <p>รายละเอียดทุนเรียนดี ทุนทายาทเกษตรกร และทุนสนับสนุนสำหรับนักศึกษาใหม่กว่า 300 ทุน</p>
+              </div>
+            </a>
+            <a href="faculties.html" class="announcement-item">
+              <div class="ann-date-box"><strong>28</strong><span>พ.ย. 69</span></div>
+              <div>
+                <h4>นักศึกษาคณะวิศวกรรมฯ และวิทย์-ดิจิทัล คว้ารางวัลนวัตกรรมโดรนเกษตรระดับอาเซียน</h4>
+                <p>ผลงานระบบวิเคราะห์สุขภาพพืชด้วยภาพถ่ายดาวเทียมและปัญญาประดิษฐ์</p>
+              </div>
+            </a>
+          </div>
         </div>
       </div>
     </section>

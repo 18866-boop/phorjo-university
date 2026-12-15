@@ -416,12 +416,12 @@ function renderFaculties(category) {
   if (!grid) return;
   const filtered = category === 'all' ? FACULTIES : FACULTIES.filter((f) => f.category === category);
 
-  grid.innerHTML = filtered.map((fac) => `
+  grid.innerHTML = filtered.map((fac, idx) => `
     <article class="faculty-card">
       <div>
         <div class="faculty-top">
-          <div class="faculty-icon">${fac.icon}</div>
           <span class="faculty-code">${fac.code}</span>
+          <span class="faculty-num">0${idx + 1}</span>
         </div>
         <h3>${fac.name}</h3>
         <div class="faculty-en">${fac.nameEn}</div>
@@ -740,7 +740,7 @@ function syncAuthUI() {
   if (currentUser) {
     headerAuthBtn?.classList.add('hidden');
     headerUserPill?.classList.remove('hidden');
-    if (headerUserName) headerUserName.textContent = `👤 ${currentUser.prefix}${currentUser.fullName}`;
+    if (headerUserName) headerUserName.textContent = `${currentUser.prefix}${currentUser.fullName}`;
     authGate?.classList.add('hidden');
     signedInBanner?.classList.remove('hidden');
     admissionForm?.classList.remove('hidden');
@@ -978,11 +978,10 @@ function openReceiptModal(record) {
   const body = document.getElementById('receiptModalBody');
   body.innerHTML = `
     <div class="receipt-banner">
-      <div class="receipt-check">✅</div>
-      <h3 id="receiptTitle" style="font-family:var(--font-heading); font-size:1.25rem; margin-bottom:4px;">
-        ยื่นใบสมัครและพอร์ตโฟลิโอสำเร็จ!
+      <h3 id="receiptTitle" style="font-family:var(--font-heading); font-size:1.18rem; margin-bottom:4px;">
+        ยืนยันการยื่นใบสมัครและพอร์ตโฟลิโอเรียบร้อยแล้ว
       </h3>
-      <p style="font-size:0.88rem; color:#ede9fe;">รหัสใบสมัครของคุณคือ <strong style="color:#ffffff; font-size:1.08rem;">${escapeHtml(record.appId)}</strong></p>
+      <p style="font-size:0.88rem; color:#e4ddf0;">รหัสใบสมัครของคุณคือ <strong style="color:#ffffff; font-size:1.06rem;">${escapeHtml(record.appId)}</strong></p>
     </div>
 
     <div class="receipt-summary">
@@ -1192,7 +1191,7 @@ function syncTeacherUI() {
     loginSec.classList.add('hidden');
     dashSec.classList.remove('hidden');
     headerPill?.classList.remove('hidden');
-    document.getElementById('teacherHeaderName').textContent = `👩‍🏫 ${currentTeacher.name}`;
+    document.getElementById('teacherHeaderName').textContent = currentTeacher.name;
     document.getElementById('teacherBannerName').textContent = `${currentTeacher.name} (${currentTeacher.staffCode})`;
     document.getElementById('teacherBannerMeta').textContent = ` · ${currentTeacher.role} — ${currentTeacher.faculty}`;
     renderTeacherDashboard();
@@ -1260,7 +1259,7 @@ function renderTeacherDashboard() {
         </td>
         <td>
           <button type="button" class="btn btn-primary btn-sm" data-open-review="${escapeHtml(a.appId)}">
-            👁️ ดูพอร์ต / ประเมิน
+            ดูพอร์ต / ประเมิน
           </button>
         </td>
       </tr>
@@ -1294,11 +1293,11 @@ async function openPortfolioReviewModal(appId) {
     if (app.portfolioDataUrl.startsWith('data:image/')) {
       previewContent += `<img src="${app.portfolioDataUrl}" alt="ภาพพอร์ตโฟลิโอ" class="portfolio-preview-img" />`;
     } else if (app.portfolioDataUrl.startsWith('data:application/pdf')) {
-      previewContent += `<div style="margin-top:10px;"><a href="${app.portfolioDataUrl}" download="${escapeHtml(app.portfolioFileName)}" class="btn btn-outline btn-sm">📥 ดาวน์โหลดไฟล์ PDF พอร์ตโฟลิโอ</a></div>`;
+      previewContent += `<div style="margin-top:10px;"><a href="${app.portfolioDataUrl}" download="${escapeHtml(app.portfolioFileName)}" class="btn btn-outline btn-sm">ดาวน์โหลดไฟล์ PDF พอร์ตโฟลิโอ</a></div>`;
     }
   }
   if (app.portfolioUrl) {
-    previewContent += `<div style="margin-top:10px;"><a href="${escapeHtml(app.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🔗 เปิดลิงก์พอร์ตโฟลิโอออนไลน์ ↗</a></div>`;
+    previewContent += `<div style="margin-top:10px;"><a href="${escapeHtml(app.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">เปิดลิงก์พอร์ตโฟลิโอออนไลน์ ↗</a></div>`;
   }
 
   body.innerHTML = `
@@ -1318,7 +1317,7 @@ async function openPortfolioReviewModal(appId) {
     </div>
 
     <div class="portfolio-preview-box">
-      <strong style="color:var(--green-900); display:block; margin-bottom:6px;">📁 แฟ้มสะสมผลงาน (Portfolio) ของผู้สมัคร</strong>
+      <strong style="color:var(--green-900); display:block; margin-bottom:6px;">แฟ้มสะสมผลงาน (Portfolio) ของผู้สมัคร</strong>
       ${previewContent}
     </div>
 
