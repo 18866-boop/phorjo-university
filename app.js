@@ -241,6 +241,49 @@ const AUTH_SESSION_KEY = 'pju_auth_session_v2';
 const TEACHER_SESSION_KEY = 'pju_teacher_session_v2';
 const LOCAL_USERS_KEY = 'pju_local_users_v2';
 
+// Supabase Cloud Configuration (Publishable Key — safe for public frontend)
+const SUPABASE_URL = 'https://larmillptpbkazbwjibl.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_oBiMj1eCksAuFQp99gS_8A_qDjLUDFW';
+let sbClient = null;
+let useSupabase = false;
+
+function initSupabaseClient() {
+  if (sbClient) return sbClient;
+  if (window.supabase && typeof window.supabase.createClient === 'function') {
+    sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  }
+  return sbClient;
+}
+
+function mapSupabaseRow(row) {
+  return {
+    appId: row.app_id,
+    round: row.round,
+    faculty: row.faculty,
+    major: row.major,
+    prefix: row.prefix,
+    fullName: row.full_name,
+    citizenId: row.citizen_id,
+    email: row.email,
+    phone: row.phone,
+    gpax: row.gpax,
+    school: row.school,
+    scholarship: row.scholarship || 'ไม่ขอรับทุน',
+    portfolioFileName: row.portfolio_file_name || '-',
+    portfolioFileSize: row.portfolio_file_size || '-',
+    portfolioDataUrl: row.portfolio_data_url || '',
+    portfolioUrl: row.portfolio_url || '',
+    statement: row.statement || '',
+    submittedAt: row.submitted_at,
+    stage: Number(row.stage || 1),
+    reviewScore: row.review_score !== undefined ? row.review_score : null,
+    reviewNote: row.review_note || '',
+    reviewedBy: row.reviewed_by || '',
+    interviewDate: row.interview_date || '',
+    interviewLocation: row.interview_location || ''
+  };
+}
+
 const LOCAL_TEACHERS = [
   {
     staffCode: 'TCH-001',
@@ -542,6 +585,33 @@ function initAuthSystem() {
       return;
     }
 
+    if (useSupabase && sbClient) {
+      try {
+        const { data, error } = await sbClient.rpc('pju_login', {
+          p_identifier: identifier,
+          p_password: password
+        });
+        if (error) throw error;
+        if (data?.error) {
+          errEl.textContent = data.error;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (data?.role === 'teacher' && data.teacher) {
+          setLoggedInTeacher(data.teacher);
+        } else if (data?.user) {
+          setLoggedInUser(data.user);
+        }
+        document.getElementById('authModal').classList.add('hidden');
+        e.target.reset();
+        return;
+      } catch {
+        errEl.textContent = 'ไม่สามารถเชื่อมต่อระบบยืนยันตัวตน Supabase ได้ กรุณาลองใหม่อีกครั้ง';
+        errEl.classList.remove('hidden');
+        return;
+      }
+    }
+
     if (apiAvailable) {
       try {
         const res = await fetch('/api/auth/login', {
@@ -621,6 +691,34 @@ function initAuthSystem() {
       errEl.textContent = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
       errEl.classList.remove('hidden');
       return;
+    }
+
+    if (useSupabase && sbClient) {
+      try {
+        const { data, error } = await sbClient.rpc('pju_signup', {
+          p_prefix: payload.prefix,
+          p_full_name: payload.fullName,
+          p_citizen_id: payload.citizenId,
+          p_email: payload.email,
+          p_phone: payload.phone,
+          p_school: payload.school,
+          p_password: payload.password
+        });
+        if (error) throw error;
+        if (data?.error) {
+          errEl.textContent = data.error;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        setLoggedInUser(data.user);
+        document.getElementById('authModal').classList.add('hidden');
+        e.target.reset();
+        return;
+      } catch {
+        errEl.textContent = 'ไม่สามารถบันทึกบัญชีผู้สมัครลง Supabase ได้ กรุณาลองใหม่อีกครั้ง';
+        errEl.classList.remove('hidden');
+        return;
+      }
     }
 
     if (apiAvailable) {
@@ -956,7 +1054,42 @@ async function handleAdmissionSubmit(form) {
   };
 
   let appRecord;
-  if (apiAvailable) {
+  if (useSupabase && sbClient) {
+    try {
+      const randomCode = Math.floor(10000 + Math.random() * 89999);
+      const appId = `PJU70-${randomCode}`;
+      const { data, error } = await sbClient
+        .from('pju_applications')
+        .insert([{
+          app_id: appId,
+          round: payload.round,
+          faculty: payload.faculty,
+          major: payload.major,
+          prefix: payload.prefix,
+          full_name: payload.fullName,
+          citizen_id: payload.citizenId,
+          email: payload.email,
+          phone: payload.phone,
+          gpax: payload.gpax,
+          school: payload.school,
+          scholarship: payload.scholarship,
+          portfolio_file_name: payload.portfolioFileName,
+          portfolio_file_size: payload.portfolioFileSize,
+          portfolio_data_url: payload.portfolioDataUrl.length <= 2_500_000 ? payload.portfolioDataUrl : '',
+          portfolio_url: payload.portfolioUrl,
+          statement: payload.statement,
+          submitted_at: payload.submittedAt,
+          stage: 1
+        }])
+        .select()
+        .single();
+      if (error) throw error;
+      appRecord = mapSupabaseRow(data);
+      upsertCachedApplication(appRecord);
+    } catch (err) {
+      return showFormError('ไม่สามารถบันทึกใบสมัครลง Supabase ได้: ' + (err?.message || 'กรุณาลองใหม่อีกครั้ง'));
+    }
+  } else if (apiAvailable) {
     try {
       const res = await fetch('/api/applications', {
         method: 'POST',
@@ -1262,7 +1395,19 @@ function renderTeacherDashboard() {
 
 async function openPortfolioReviewModal(appId) {
   let app = cachedApplications.find((a) => a.appId === appId);
-  if (apiAvailable) {
+  if (useSupabase && sbClient) {
+    try {
+      const { data, error } = await sbClient
+        .from('pju_applications')
+        .select('*')
+        .eq('app_id', appId)
+        .single();
+      if (!error && data) {
+        app = mapSupabaseRow(data);
+        upsertCachedApplication(app);
+      }
+    } catch {}
+  } else if (apiAvailable) {
     try {
       const res = await fetch(`/api/applications/${encodeURIComponent(appId)}`);
       if (res.ok) {
@@ -1360,7 +1505,26 @@ async function openPortfolioReviewModal(appId) {
     const interviewLocation = document.getElementById('revInterviewLocation').value.trim();
     const reviewedBy = currentTeacher?.name || 'อาจารย์ผู้ตรวจ';
 
-    if (apiAvailable) {
+    if (useSupabase && sbClient) {
+      try {
+        const { data, error } = await sbClient
+          .from('pju_applications')
+          .update({
+            stage,
+            review_score: reviewScore,
+            review_note: reviewNote,
+            reviewed_by: reviewedBy,
+            interview_date: interviewDate,
+            interview_location: interviewLocation
+          })
+          .eq('app_id', app.appId)
+          .select()
+          .single();
+        if (!error && data) {
+          upsertCachedApplication(mapSupabaseRow(data));
+        }
+      } catch {}
+    } else if (apiAvailable) {
       try {
         const res = await fetch(`/api/applications/${encodeURIComponent(app.appId)}/review`, {
           method: 'PATCH',
@@ -1385,10 +1549,31 @@ async function openPortfolioReviewModal(appId) {
 }
 
 // =========================================================================
-// Realtime SQLite API + SSE + LocalStorage Sync
+// Supabase Cloud Realtime (Primary) -> Local SQLite API -> LocalStorage
 // =========================================================================
 async function initRealtimeDatabase() {
   const badge = document.getElementById('dbStatusBadge');
+  const client = initSupabaseClient();
+
+  if (client) {
+    try {
+      const { data, error } = await client
+        .from('pju_applications')
+        .select('*')
+        .order('id', { ascending: false });
+      if (!error && Array.isArray(data)) {
+        useSupabase = true;
+        cachedApplications = data.map(mapSupabaseRow);
+        if (badge) badge.innerHTML = '<span class="live-dot"></span> เชื่อมต่อฐานข้อมูล Supabase Cloud · อัปเดตเรียลไทม์';
+        renderSavedApplications();
+        renderTeacherDashboard();
+        renderResultsBoard();
+        connectSupabaseRealtime();
+        return;
+      }
+    } catch {}
+  }
+
   try {
     const res = await fetch('/api/applications');
     if (!res.ok) throw new Error('API unavailable');
@@ -1408,6 +1593,21 @@ async function initRealtimeDatabase() {
     renderTeacherDashboard();
     renderResultsBoard();
   }
+}
+
+function connectSupabaseRealtime() {
+  if (!sbClient) return;
+  sbClient
+    .channel('pju-applications-live')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'pju_applications' }, (payload) => {
+      if (payload.new && payload.new.app_id) {
+        upsertCachedApplication(mapSupabaseRow(payload.new));
+        renderSavedApplications();
+        renderTeacherDashboard();
+        renderResultsBoard();
+      }
+    })
+    .subscribe();
 }
 
 function connectSSE() {
@@ -1585,7 +1785,18 @@ async function loadRevealEnvelope(query) {
   const norm = query.toUpperCase().replace(/\s+/g, '');
   let found = cachedApplications.find((a) => a.appId.toUpperCase() === norm || a.citizenId === norm);
 
-  if (!found && apiAvailable) {
+  if (!found && useSupabase && sbClient) {
+    try {
+      const { data } = await sbClient
+        .from('pju_applications')
+        .select('*')
+        .or(`app_id.ilike.${norm},citizen_id.eq.${norm}`)
+        .limit(1);
+      if (data && data[0]) {
+        found = mapSupabaseRow(data[0]);
+      }
+    } catch {}
+  } else if (!found && apiAvailable) {
     try {
       const res = await fetch(`/api/applications/${encodeURIComponent(norm)}`);
       if (res.ok) {
