@@ -222,19 +222,10 @@ const PERSONNEL = [
   }
 ];
 
-const STORAGE_KEY = 'pju_tcas70_applications_v1';
-const AUTH_SESSION_KEY = 'pju_auth_session_v1';
-const TEACHER_SESSION_KEY = 'pju_teacher_session_v1';
-const LOCAL_USERS_KEY = 'pju_local_users_v1';
-
-const DEMO_USER = {
-  prefix: 'นาย',
-  fullName: 'ต้นกล้า พ่อโจรักโลก',
-  citizenId: '1509900123456',
-  email: 'tonkla.pju@example.com',
-  phone: '089-123-4567',
-  school: 'โรงเรียนสันทรายวิทยาคม'
-};
+const STORAGE_KEY = 'pju_tcas70_applications_v2';
+const AUTH_SESSION_KEY = 'pju_auth_session_v2';
+const TEACHER_SESSION_KEY = 'pju_teacher_session_v2';
+const LOCAL_USERS_KEY = 'pju_local_users_v2';
 
 const LOCAL_TEACHERS = [
   {
@@ -260,57 +251,6 @@ const LOCAL_TEACHERS = [
     faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
     email: 'dean.agro@pju.ac.th',
     password: 'dean123'
-  }
-];
-
-const SAMPLE_APPLICATIONS = [
-  {
-    appId: 'PJU70-00001',
-    round: 'รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)',
-    faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
-    major: 'เกษตรแม่นยำและสมาร์ทฟาร์ม (วท.บ.)',
-    prefix: 'นาย',
-    fullName: 'ต้นกล้า พ่อโจรักโลก',
-    citizenId: '1509900123456',
-    email: 'tonkla.pju@example.com',
-    phone: '089-123-4567',
-    gpax: '3.68',
-    school: 'โรงเรียนสันทรายวิทยาคม',
-    scholarship: 'ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)',
-    portfolioFileName: 'Portfolio_Tonkla_SmartFarm.pdf',
-    portfolioFileSize: '4.2 MB',
-    portfolioDataUrl: '',
-    portfolioUrl: 'https://drive.google.com/example-portfolio',
-    statement: 'มีความสนใจด้านเซนเซอร์เกษตรอัจฉริยะและเคยทำโครงงานโรงเรือนควบคุมความชื้นอัตโนมัติระดับโรงเรียน',
-    submittedAt: '15 ธ.ค. 2569 09:00 น.',
-    stage: 2,
-    reviewScore: 88,
-    reviewNote: 'โครงงานสมาร์ทฟาร์มมีรายละเอียดครบถ้วน เหมาะสมเข้าสัมภาษณ์',
-    reviewedBy: 'รศ.ดร.กนกพร ศรีล้านนา'
-  },
-  {
-    appId: 'PJU70-00002',
-    round: 'รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)',
-    faculty: 'คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
-    major: 'วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (วท.บ.)',
-    prefix: 'นางสาว',
-    fullName: 'ปภาดา โค้ดสร้างอนาคต',
-    citizenId: '1509900654321',
-    email: 'papada.dev@example.com',
-    phone: '081-555-2026',
-    gpax: '3.89',
-    school: 'โรงเรียนยุพราชวิทยาลัย',
-    scholarship: 'ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)',
-    portfolioFileName: 'Portfolio_Papada_AI.pdf',
-    portfolioFileSize: '3.1 MB',
-    portfolioDataUrl: '',
-    portfolioUrl: 'https://github.com/papada-demo',
-    statement: 'พัฒนาเว็บแอปตรวจโรคใบข้าวด้วย AI และชนะเลิศการแข่งขันโครงงานคอมพิวเตอร์ภาคเหนือ',
-    submittedAt: '15 ธ.ค. 2569 09:05 น.',
-    stage: 3,
-    reviewScore: 94,
-    reviewNote: 'ผลงาน AI โดดเด่นมาก ผ่านเกณฑ์เรียกสัมภาษณ์รอบที่ 1',
-    reviewedBy: 'อ.ชญานิศ โค้ดสร้างสรรค์'
   }
 ];
 
@@ -566,12 +506,6 @@ function initAuthSystem() {
     tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
   });
 
-  document.getElementById('quickDemoLoginBtn')?.addEventListener('click', () => setLoggedInUser(DEMO_USER));
-  document.getElementById('modalDemoLoginBtn')?.addEventListener('click', () => {
-    setLoggedInUser(DEMO_USER);
-    document.getElementById('authModal').classList.add('hidden');
-  });
-
   document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutAll);
   document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutAll);
   document.getElementById('teacherBannerLogout')?.addEventListener('click', logoutAll);
@@ -708,14 +642,9 @@ function initAuthSystem() {
 function getLocalUsers() {
   try {
     const raw = localStorage.getItem(LOCAL_USERS_KEY);
-    const list = raw ? JSON.parse(raw) : [];
-    if (!list.some((u) => u.citizenId === DEMO_USER.citizenId)) {
-      list.push({ ...DEMO_USER, password: 'pju123456' });
-      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(list));
-    }
-    return list;
+    return raw ? JSON.parse(raw) : [];
   } catch {
-    return [{ ...DEMO_USER, password: 'pju123456' }];
+    return [];
   }
 }
 
@@ -814,6 +743,7 @@ function syncAuthUI() {
     signedInBanner?.classList.add('hidden');
     admissionForm?.classList.add('hidden');
   }
+  renderSavedApplications();
 }
 
 function initTeacherControls() {
@@ -1070,7 +1000,7 @@ function openReceiptModal(record) {
       </div>
       <div style="font-size:0.84rem; color:var(--ink-700);">
         <strong style="color:var(--green-900); display:block;">ใบชำระค่าธรรมเนียมการสมัคร (Pay-in QR · 300 บาท)</strong>
-        <span>สแกนผ่าน Mobile Banking เพื่อยืนยันใบสมัครให้สมบูรณ์ (อาจารย์จะตรวจพอร์ตในหน้า Teacher Portal)</span>
+        <span>กรุณาสแกนผ่าน Mobile Banking ภายใน 3 วันทำการเพื่อยืนยันใบสมัครให้สมบูรณ์</span>
       </div>
     </div>
 
@@ -1344,15 +1274,14 @@ async function initRealtimeDatabase() {
     const json = await res.json();
     apiAvailable = true;
     cachedApplications = json.applications || [];
-    if (badge) badge.innerHTML = '<span class="live-dot"></span> เชื่อมต่อฐานข้อมูล SQLite · ออนไลน์ Realtime';
+    if (badge) badge.innerHTML = '<span class="live-dot"></span> ระบบรับสมัครออนไลน์ · อัปเดตข้อมูลแบบเรียลไทม์';
     renderSavedApplications();
     renderTeacherDashboard();
     connectSSE();
   } catch {
     apiAvailable = false;
-    ensureSampleApplicationsLocal();
     cachedApplications = getSavedApplicationsLocal();
-    if (badge) badge.innerHTML = '<span class="live-dot"></span> พร้อมใช้งาน (โหมดเว็บสาธารณะ LocalStorage)';
+    if (badge) badge.innerHTML = '<span class="live-dot"></span> ระบบรับสมัครออนไลน์พร้อมใช้งาน';
     renderSavedApplications();
     renderTeacherDashboard();
   }
@@ -1399,18 +1328,6 @@ function saveAllLocalApplications(list) {
   } catch {}
 }
 
-function ensureSampleApplicationsLocal() {
-  const apps = getSavedApplicationsLocal();
-  let changed = false;
-  SAMPLE_APPLICATIONS.forEach((sample) => {
-    if (!apps.some((a) => a.appId === sample.appId)) {
-      apps.push(sample);
-      changed = true;
-    }
-  });
-  if (changed) saveAllLocalApplications(apps);
-}
-
 function saveApplicationLocal(record) {
   const apps = getSavedApplicationsLocal();
   apps.unshift(record);
@@ -1418,12 +1335,26 @@ function saveApplicationLocal(record) {
 }
 
 function renderSavedApplications() {
-  const countEl = document.getElementById('savedAppsCount');
-  if (countEl) countEl.textContent = cachedApplications.length;
+  const sectionEl = document.getElementById('myAppsSection');
   const listEl = document.getElementById('savedAppsList');
-  if (!listEl) return;
+  if (!listEl || !sectionEl) return;
 
-  listEl.innerHTML = cachedApplications.map((a) => `
+  // Production privacy: only show logged-in student's own applications
+  if (!currentUser) {
+    sectionEl.classList.add('hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  const myApps = cachedApplications.filter((a) => a.citizenId === currentUser.citizenId);
+  if (myApps.length === 0) {
+    sectionEl.classList.add('hidden');
+    listEl.innerHTML = '';
+    return;
+  }
+
+  sectionEl.classList.remove('hidden');
+  listEl.innerHTML = myApps.map((a) => `
     <div class="saved-app-item" data-view-app="${escapeHtml(a.appId)}">
       <div>
         <strong>${escapeHtml(a.appId)} · ${escapeHtml(a.prefix + a.fullName)}</strong>

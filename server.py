@@ -48,7 +48,7 @@ def verify_password(password, stored):
 
 def init_db():
     with get_db() as conn:
-        # Student / Applicant accounts
+        # Student / Applicant accounts (clean for real registrations)
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS users (
@@ -64,23 +64,6 @@ def init_db():
             )
             """
         )
-        if conn.execute("SELECT COUNT(*) FROM users").fetchone()[0] == 0:
-            conn.execute(
-                """
-                INSERT INTO users (prefix, full_name, citizen_id, email, phone, school, password_hash, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    "นาย",
-                    "ต้นกล้า พ่อโจรักโลก",
-                    "1509900123456",
-                    "tonkla.pju@example.com",
-                    "089-123-4567",
-                    "โรงเรียนสันทรายวิทยาคม",
-                    hash_password("pju123456"),
-                    "15 ธ.ค. 2569 09:00 น.",
-                ),
-            )
 
         # Teacher / Admissions Committee accounts
         conn.execute(
@@ -174,68 +157,6 @@ def init_db():
             if col_name not in cols:
                 conn.execute(f"ALTER TABLE applications ADD COLUMN {col_name} {col_def}")
 
-        if conn.execute("SELECT COUNT(*) FROM applications").fetchone()[0] == 0:
-            samples = [
-                (
-                    "PJU70-00001",
-                    "รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)",
-                    "คณะเกษตรนวัตกรรมและอาหาร",
-                    "เกษตรแม่นยำและสมาร์ทฟาร์ม (วท.บ.)",
-                    "นาย",
-                    "ต้นกล้า พ่อโจรักโลก",
-                    "1509900123456",
-                    "tonkla.pju@example.com",
-                    "089-123-4567",
-                    "3.68",
-                    "โรงเรียนสันทรายวิทยาคม",
-                    "ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)",
-                    "Portfolio_Tonkla_SmartFarm.pdf",
-                    "4.2 MB",
-                    "",
-                    "https://drive.google.com/example-portfolio",
-                    "มีความสนใจด้านเซนเซอร์เกษตรอัจฉริยะและเคยทำโครงงานโรงเรือนควบคุมความชื้นอัตโนมัติ",
-                    "15 ธ.ค. 2569 09:00 น.",
-                    2,
-                    88,
-                    "โครงงานสมาร์ทฟาร์มมีรายละเอียดครบถ้วน เหมาะสมเข้าสัมภาษณ์",
-                    "รศ.ดร.กนกพร ศรีล้านนา",
-                ),
-                (
-                    "PJU70-00002",
-                    "รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)",
-                    "คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล",
-                    "วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (วท.บ.)",
-                    "นางสาว",
-                    "ปภาดา โค้ดสร้างอนาคต",
-                    "1509900654321",
-                    "papada.dev@example.com",
-                    "081-555-2026",
-                    "3.89",
-                    "โรงเรียนยุพราชวิทยาลัย",
-                    "ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)",
-                    "Portfolio_Papada_AI.pdf",
-                    "3.1 MB",
-                    "",
-                    "https://github.com/papada-demo",
-                    "พัฒนาเว็บแอปตรวจโรคใบข้าวด้วย AI และชนะเลิศการแข่งขันโครงงานคอมพิวเตอร์ภาคเหนือ",
-                    "15 ธ.ค. 2569 09:05 น.",
-                    3,
-                    94,
-                    "ผลงาน AI โดดเด่นมาก ผ่านเกณฑ์เรียกสัมภาษณ์รอบที่ 1",
-                    "อ.ชญานิศ โค้ดสร้างสรรค์",
-                ),
-            ]
-            conn.executemany(
-                """
-                INSERT INTO applications (
-                    app_id, round, faculty, major, prefix, full_name, citizen_id,
-                    email, phone, gpax, school, scholarship, portfolio_file_name,
-                    portfolio_file_size, portfolio_data_url, portfolio_url, statement,
-                    submitted_at, stage, review_score, review_note, reviewed_by
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                samples,
-            )
         conn.commit()
 
 

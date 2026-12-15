@@ -183,7 +183,7 @@
               สมัครเข้าศึกษา / ยื่นพอร์ตออนไลน์
             </button>
             <button class="portal-tab" id="tabTrackBtn" data-portal-tab="track" role="tab" aria-selected="false">
-              ตรวจสอบสถานะการสมัคร (<span id="savedAppsCount">0</span>)
+              ตรวจสอบสถานะการสมัคร
             </button>
           </div>
           <div class="db-status-bar">
@@ -215,12 +215,8 @@
                 เพื่อยื่นพอร์ตโฟลิโอส่งให้คณะกรรมการอาจารย์ตรวจพิจารณา และติดตามผลคะแนน/สิทธิ์สัมภาษณ์ได้ตลอดเวลา
               </p>
               <div class="auth-gate-actions">
-                <button type="button" class="btn btn-primary btn-lg" data-open-auth="login">เข้าสู่ระบบผู้สมัคร (Log In)</button>
+                <button type="button" class="btn btn-primary btn-lg" data-open-auth="login">เข้าสู่ระบบ (Log In)</button>
                 <button type="button" class="btn btn-outline btn-lg" data-open-auth="signup">ลงทะเบียนผู้สมัครใหม่ (Sign Up)</button>
-              </div>
-              <div class="auth-demo-hint">
-                ทดลองเข้าสู่ระบบด่วนด้วยบัญชีตัวอย่าง:
-                <button type="button" class="link-chip" id="quickDemoLoginBtn">เข้าสู่ระบบทันที (ต้นกล้า · 1509900123456)</button>
               </div>
             </div>
 
@@ -381,20 +377,15 @@
           <div class="portal-panel" id="panelTrack">
             <div class="track-search-bar">
               <div class="track-input-wrap">
-                <input type="text" id="trackInput" placeholder="กรอกรหัสใบสมัคร (เช่น PJU70-00001) หรือเลขบัตรประชาชน 13 หลัก" />
+                <input type="text" id="trackInput" placeholder="กรอกรหัสใบสมัคร (เช่น PJU70-12345) หรือเลขประจำตัวประชาชน 13 หลัก" />
                 <button type="button" class="btn btn-primary" id="trackSearchBtn">ตรวจสอบสถานะ</button>
-              </div>
-              <div class="track-sample-hint">
-                ทดลองตรวจสอบด้วยรหัสตัวอย่าง:
-                <button type="button" class="link-chip" data-fill-track="PJU70-00001">PJU70-00001</button>
-                <button type="button" class="link-chip" data-fill-track="PJU70-00002">PJU70-00002</button>
               </div>
             </div>
 
             <div id="trackResultContainer"></div>
 
-            <div class="saved-apps-section">
-              <h4>รายการใบสมัครของคุณ / ใบสมัครล่าสุดในระบบ</h4>
+            <div class="saved-apps-section hidden" id="myAppsSection">
+              <h4>รายการใบสมัครของคุณ</h4>
               <div class="saved-apps-list" id="savedAppsList"></div>
             </div>
           </div>
@@ -437,11 +428,7 @@
           <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่านของคุณ" required />
         </div>
         <div class="form-error-msg hidden" id="loginErrorMsg"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบเพื่อสมัครเข้าศึกษา</button>
-        <div class="auth-helper-row">
-          <span>บัญชีทดสอบ: <code>1509900123456</code> / <code>pju123456</code></span>
-          <button type="button" class="link-chip" id="modalDemoLoginBtn">เข้าสู่ระบบด่วน</button>
-        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบ</button>
       </form>
 
       <form id="signupForm" class="auth-form hidden" novalidate>
