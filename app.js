@@ -1029,6 +1029,7 @@ async function handleAdmissionSubmit(form) {
   clearSelectedFile();
   document.getElementById('appMajor').disabled = true;
   document.getElementById('appMajor').innerHTML = '<option value="">-- กรุณาเลือกคณะก่อน --</option>';
+  syncAuthUI();
 }
 
 function showFormError(msg) {
