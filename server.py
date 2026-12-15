@@ -415,19 +415,38 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
                 HTTPStatus.CREATED,
             )
 
-        # Student Login
+        # Unified Role-Based Login (checks Teacher accounts first, then Student accounts)
         if parsed.path == "/api/auth/login":
             identifier = str(data.get("identifier", "")).strip().lower()
             password = str(data.get("password", ""))
             with get_db() as conn:
+                t_row = conn.execute(
+                    "SELECT * FROM teachers WHERE LOWER(email) = ? OR LOWER(staff_code) = ?",
+                    (identifier, identifier),
+                ).fetchone()
+                if t_row and verify_password(password, t_row["password_hash"]):
+                    return self.send_json(
+                        {
+                            "role": "teacher",
+                            "teacher": {
+                                "staffCode": t_row["staff_code"],
+                                "name": t_row["name"],
+                                "role": t_row["role"],
+                                "faculty": t_row["faculty"],
+                                "email": t_row["email"],
+                            },
+                        }
+                    )
+
                 row = conn.execute(
                     "SELECT * FROM users WHERE LOWER(email) = ? OR citizen_id = ?",
                     (identifier, identifier),
                 ).fetchone()
             if not row or not verify_password(password, row["password_hash"]):
-                return self.send_json({"error": "ข้อมูลเข้าสู่ระบบหรือรหัสผ่านไม่ถูกต้อง"}, HTTPStatus.UNAUTHORIZED)
+                return self.send_json({"error": "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"}, HTTPStatus.UNAUTHORIZED)
             return self.send_json(
                 {
+                    "role": "student",
                     "user": {
                         "prefix": row["prefix"],
                         "fullName": row["full_name"],
@@ -435,7 +454,7 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
                         "email": row["email"],
                         "phone": row["phone"],
                         "school": row["school"],
-                    }
+                    },
                 }
             )
 

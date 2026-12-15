@@ -18,7 +18,7 @@
       </div>
       <div class="top-bar-right">
         <a href="index.html" class="top-link">กลับหน้าหลักมหาวิทยาลัย</a>
-        <a href="teacher.html" class="top-link">เข้าสู่ระบบอาจารย์ตรวจพอร์ต</a>
+        <a href="faculties.html" class="top-link">คณะและหลักสูตร</a>
         <span class="top-divider"></span>
         <span class="top-hotline">☎ 053-873-999</span>
       </div>
@@ -41,7 +41,6 @@
         <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
         <a href="personnel.html" class="nav-link">บุคลากร</a>
         <a href="admission.html" class="nav-link active">สมัครเข้าศึกษา</a>
-        <a href="teacher.html" class="nav-link">ระบบอาจารย์</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="btn btn-outline btn-sm" id="headerAuthBtn">เข้าสู่ระบบ / ลงทะเบียน</button>
@@ -107,8 +106,78 @@
           </div>
         </div>
 
-        <!-- Portal Card (Student Only — Teacher Review is on teacher.html) -->
-        <div class="portal-card">
+        <!-- Teacher Role View (Shown automatically when logged in with a Teacher/Staff account) -->
+        <div class="hidden" id="teacherDashboardSection">
+          <div class="signed-in-banner">
+            <div>
+              <span class="badge-auth-ok">สิทธิ์อาจารย์ / คณะกรรมการตรวจพอร์ต</span>
+              <strong id="teacherBannerName">-</strong>
+              <span id="teacherBannerMeta" style="color:var(--ink-500); font-size:0.86rem;"></span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <button type="button" class="btn btn-outline btn-sm" id="teacherBannerLogout">ออกจากระบบ</button>
+            </div>
+          </div>
+
+          <div class="teacher-kpi-grid">
+            <div class="kpi-card">
+              <span>ใบสมัครทั้งหมด</span>
+              <strong id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>รอตรวจพอร์ต (ขั้น 1–2)</span>
+              <strong id="kpiPending">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>ผ่านเกณฑ์สัมภาษณ์ (ขั้น 3)</span>
+              <strong id="kpiInterview">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>ยืนยันสิทธิ์แล้ว (ขั้น 4)</span>
+              <strong id="kpiConfirmed">0</strong>
+            </div>
+          </div>
+
+          <div class="portal-card" style="padding: 24px;">
+            <div class="teacher-toolbar">
+              <div class="search-box" style="max-width: 380px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="teacherSearchInput" placeholder="ค้นหารหัส PJU70, ชื่อผู้สมัคร, โรงเรียน..." />
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select id="teacherFacultyFilter" class="stage-select">
+                  <option value="all">ทุกคณะ</option>
+                </select>
+                <select id="teacherStageFilter" class="stage-select">
+                  <option value="all">ทุกสถานะ</option>
+                  <option value="1">1. ส่งใบสมัครแล้ว</option>
+                  <option value="2">2. กำลังตรวจพอร์ต</option>
+                  <option value="3">3. ประกาศสิทธิ์สัมภาษณ์</option>
+                  <option value="4">4. ยืนยันสิทธิ์เข้าศึกษา</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>รหัสใบสมัคร</th>
+                    <th>ผู้สมัคร / โรงเรียน</th>
+                    <th>คณะและสาขาวิชา</th>
+                    <th>GPAX / คะแนนพอร์ต</th>
+                    <th>สถานะ</th>
+                    <th>เปิดดูพอร์ตและประเมิน</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Student Portal Card (Shown for guests and logged-in students) -->
+        <div class="portal-card" id="studentPortalCard">
           <div class="portal-tabs" role="tablist">
             <button class="portal-tab active" id="tabApplyBtn" data-portal-tab="apply" role="tab" aria-selected="true">
               สมัครเข้าศึกษา / ยื่นพอร์ตออนไลน์
@@ -122,7 +191,7 @@
               <span class="live-dot"></span> กำลังเชื่อมต่อระบบฐานข้อมูล...
             </span>
             <span class="db-live-meta">
-              สำหรับอาจารย์/กรรมการตรวจพอร์ต: <a href="teacher.html" style="color:var(--green-700); font-weight:700; text-decoration:underline;">เข้าสู่ระบบอาจารย์ →</a>
+              เข้าสู่ระบบด้วยบัญชีผู้สมัครหรือบัญชีบุคลากรผ่านหน้าเข้าสู่ระบบเดียวกัน
             </span>
           </div>
 
@@ -337,7 +406,7 @@
   <footer class="site-footer">
     <div class="container footer-bottom-inner" style="padding: 28px 24px;">
       <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University).</span>
-      <span><a href="index.html">หน้าแรก</a> · <a href="faculties.html">คณะและหลักสูตร</a> · <a href="teacher.html">ระบบอาจารย์</a></span>
+      <span><a href="index.html">หน้าแรก</a> · <a href="faculties.html">คณะและหลักสูตร</a> · <a href="personnel.html">บุคลากร</a></span>
     </div>
   </footer>
 
@@ -360,8 +429,8 @@
 
       <form id="loginForm" class="auth-form" novalidate>
         <div class="form-group">
-          <label for="loginIdentifier">เลขประจำตัวประชาชน 13 หลัก หรือ อีเมล <span class="req">*</span></label>
-          <input type="text" id="loginIdentifier" placeholder="1509900123456 หรือ tonkla.pju@example.com" required />
+          <label for="loginIdentifier">เลขประจำตัวประชาชน 13 หลัก / อีเมล / รหัสบุคลากร <span class="req">*</span></label>
+          <input type="text" id="loginIdentifier" placeholder="เลขบัตรประชาชน 13 หลัก หรืออีเมล" required />
         </div>
         <div class="form-group">
           <label for="loginPassword">รหัสผ่าน <span class="req">*</span></label>
@@ -417,6 +486,14 @@
         <div class="form-error-msg hidden" id="signupErrorMsg"></div>
         <button type="submit" class="btn btn-primary" style="width:100%;">สร้างบัญชีผู้สมัครและเข้าสู่ระบบ</button>
       </form>
+    </div>
+  </div>
+
+  <!-- Portfolio Review Modal (Teacher Role Only) -->
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-card modal-review">
+      <button class="modal-close" id="closeReviewModal" aria-label="ปิดหน้าต่าง">✕</button>
+      <div id="reviewModalBody"></div>
     </div>
   </div>
 

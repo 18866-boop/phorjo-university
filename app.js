@@ -348,15 +348,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (page === 'admission') {
     initAuthSystem();
+    initTeacherControls();
     initAdmissionForm();
     initPortalTabs();
     initModalClose('authModal', 'closeAuthModal');
     initModalClose('receiptModal', 'closeReceiptModal');
+    initModalClose('reviewModal', 'closeReviewModal');
     initRealtimeDatabase().then(() => {
       const params = new URLSearchParams(window.location.search);
       const preFaculty = params.get('faculty');
       const tab = params.get('tab');
-      if (tab === 'track') switchPortalTab('track');
+      if (tab === 'track' && !currentTeacher) switchPortalTab('track');
       if (preFaculty) {
         const facSelect = document.getElementById('appFaculty');
         if (facSelect) {
@@ -365,12 +367,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     });
-  }
-
-  if (page === 'teacher') {
-    initTeacherPortal();
-    initModalClose('reviewModal', 'closeReviewModal');
-    initRealtimeDatabase();
   }
 });
 
@@ -555,8 +551,10 @@ function openPersonnelModal(person) {
 // =========================================================================
 function initAuthSystem() {
   try {
-    const saved = localStorage.getItem(AUTH_SESSION_KEY);
-    if (saved) currentUser = JSON.parse(saved);
+    const savedStudent = localStorage.getItem(AUTH_SESSION_KEY);
+    if (savedStudent) currentUser = JSON.parse(savedStudent);
+    const savedTeacher = localStorage.getItem(TEACHER_SESSION_KEY);
+    if (savedTeacher) currentTeacher = JSON.parse(savedTeacher);
   } catch {}
   syncAuthUI();
 
@@ -574,8 +572,9 @@ function initAuthSystem() {
     document.getElementById('authModal').classList.add('hidden');
   });
 
-  document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutUser);
-  document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutUser);
+  document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutAll);
+  document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutAll);
+  document.getElementById('teacherBannerLogout')?.addEventListener('click', logoutAll);
 
   document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -585,7 +584,7 @@ function initAuthSystem() {
     const password = document.getElementById('loginPassword').value;
 
     if (!identifier || !password) {
-      errEl.textContent = 'กรุณากรอกเลขประจำตัวประชาชน/อีเมล และรหัสผ่าน';
+      errEl.textContent = 'กรุณากรอกชื่อผู้ใช้/เลขบัตรประชาชน และรหัสผ่าน';
       errEl.classList.remove('hidden');
       return;
     }
@@ -603,23 +602,41 @@ function initAuthSystem() {
           errEl.classList.remove('hidden');
           return;
         }
-        setLoggedInUser(json.user);
+        if (json.role === 'teacher' && json.teacher) {
+          setLoggedInTeacher(json.teacher);
+        } else if (json.user) {
+          setLoggedInUser(json.user);
+        }
         document.getElementById('authModal').classList.add('hidden');
+        e.target.reset();
         return;
       } catch {}
     }
 
-    const users = getLocalUsers();
+    // Local fallback (GitHub Pages static mode): check Teacher accounts first, then Student accounts
     const norm = identifier.toLowerCase();
+    const matchedTeacher = LOCAL_TEACHERS.find(
+      (t) => (t.email.toLowerCase() === norm || t.staffCode.toLowerCase() === norm) && t.password === password
+    );
+    if (matchedTeacher) {
+      const { password: _tpw, ...safeTeacher } = matchedTeacher;
+      setLoggedInTeacher(safeTeacher);
+      document.getElementById('authModal').classList.add('hidden');
+      e.target.reset();
+      return;
+    }
+
+    const users = getLocalUsers();
     const matched = users.find((u) => (u.email.toLowerCase() === norm || u.citizenId === identifier) && u.password === password);
     if (!matched) {
-      errEl.textContent = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง (บัญชีทดสอบ: 1509900123456 / pju123456)';
+      errEl.textContent = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง';
       errEl.classList.remove('hidden');
       return;
     }
     const { password: _pw, ...safeUser } = matched;
     setLoggedInUser(safeUser);
     document.getElementById('authModal').classList.add('hidden');
+    e.target.reset();
   });
 
   document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
@@ -718,14 +735,27 @@ function switchAuthTab(mode) {
 }
 
 function setLoggedInUser(user) {
+  currentTeacher = null;
+  localStorage.removeItem(TEACHER_SESSION_KEY);
   currentUser = user;
   localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(user));
   syncAuthUI();
 }
 
-function logoutUser() {
+function setLoggedInTeacher(teacher) {
   currentUser = null;
   localStorage.removeItem(AUTH_SESSION_KEY);
+  currentTeacher = teacher;
+  localStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(teacher));
+  syncAuthUI();
+  renderTeacherDashboard();
+}
+
+function logoutAll() {
+  currentUser = null;
+  currentTeacher = null;
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  localStorage.removeItem(TEACHER_SESSION_KEY);
   syncAuthUI();
 }
 
@@ -736,6 +766,26 @@ function syncAuthUI() {
   const authGate = document.getElementById('admissionAuthGate');
   const signedInBanner = document.getElementById('signedInBanner');
   const admissionForm = document.getElementById('admissionForm');
+  const studentPortalCard = document.getElementById('studentPortalCard');
+  const teacherDashboardSection = document.getElementById('teacherDashboardSection');
+
+  if (currentTeacher) {
+    headerAuthBtn?.classList.add('hidden');
+    headerUserPill?.classList.remove('hidden');
+    if (headerUserName) headerUserName.textContent = currentTeacher.name;
+
+    studentPortalCard?.classList.add('hidden');
+    teacherDashboardSection?.classList.remove('hidden');
+    const tName = document.getElementById('teacherBannerName');
+    const tMeta = document.getElementById('teacherBannerMeta');
+    if (tName) tName.textContent = `${currentTeacher.name} (${currentTeacher.staffCode})`;
+    if (tMeta) tMeta.textContent = ` · ${currentTeacher.role} — ${currentTeacher.faculty}`;
+    renderTeacherDashboard();
+    return;
+  }
+
+  teacherDashboardSection?.classList.add('hidden');
+  studentPortalCard?.classList.remove('hidden');
 
   if (currentUser) {
     headerAuthBtn?.classList.add('hidden');
@@ -764,6 +814,21 @@ function syncAuthUI() {
     signedInBanner?.classList.add('hidden');
     admissionForm?.classList.add('hidden');
   }
+}
+
+function initTeacherControls() {
+  const facFilter = document.getElementById('teacherFacultyFilter');
+  if (facFilter) {
+    FACULTIES.forEach((f) => {
+      const opt = document.createElement('option');
+      opt.value = f.name;
+      opt.textContent = f.name;
+      facFilter.appendChild(opt);
+    });
+    facFilter.addEventListener('change', renderTeacherDashboard);
+  }
+  document.getElementById('teacherStageFilter')?.addEventListener('change', renderTeacherDashboard);
+  document.getElementById('teacherSearchInput')?.addEventListener('input', renderTeacherDashboard);
 }
 
 // =========================================================================
@@ -1086,122 +1151,8 @@ function searchApplicationStatus(query) {
 }
 
 // =========================================================================
-// Teacher Portal (Role-Protected Portfolio Review)
+// Teacher Role Dashboard (Rendered automatically on admission.html for Teacher accounts)
 // =========================================================================
-function initTeacherPortal() {
-  try {
-    const saved = localStorage.getItem(TEACHER_SESSION_KEY);
-    if (saved) currentTeacher = JSON.parse(saved);
-  } catch {}
-
-  const facFilter = document.getElementById('teacherFacultyFilter');
-  if (facFilter) {
-    FACULTIES.forEach((f) => {
-      const opt = document.createElement('option');
-      opt.value = f.name;
-      opt.textContent = f.name;
-      facFilter.appendChild(opt);
-    });
-    facFilter.addEventListener('change', renderTeacherDashboard);
-  }
-
-  document.getElementById('teacherStageFilter')?.addEventListener('change', renderTeacherDashboard);
-  document.getElementById('teacherSearchInput')?.addEventListener('input', renderTeacherDashboard);
-
-  document.getElementById('teacherHeaderLogout')?.addEventListener('click', logoutTeacher);
-  document.getElementById('teacherBannerLogout')?.addEventListener('click', logoutTeacher);
-
-  // Quick demo teacher login chips
-  document.querySelectorAll('[data-teacher-demo]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.getElementById('teacherIdentifier').value = btn.getAttribute('data-teacher-demo');
-      document.getElementById('teacherPassword').value = btn.getAttribute('data-teacher-pass');
-      document.getElementById('teacherLoginForm').dispatchEvent(new Event('submit'));
-    });
-  });
-
-  document.getElementById('teacherLoginForm')?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errEl = document.getElementById('teacherLoginError');
-    errEl.classList.add('hidden');
-    const identifier = document.getElementById('teacherIdentifier').value.trim();
-    const password = document.getElementById('teacherPassword').value;
-
-    if (!identifier || !password) {
-      errEl.textContent = 'กรุณากรอกอีเมล/รหัสอาจารย์ และรหัสผ่าน';
-      errEl.classList.remove('hidden');
-      return;
-    }
-
-    if (apiAvailable) {
-      try {
-        const res = await fetch('/api/auth/teacher-login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ identifier, password })
-        });
-        const json = await res.json();
-        if (!res.ok) {
-          errEl.textContent = json.error || 'เข้าสู่ระบบอาจารย์ไม่สำเร็จ';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        setLoggedInTeacher(json.teacher);
-        return;
-      } catch {}
-    }
-
-    // Local fallback (GitHub Pages)
-    const norm = identifier.toLowerCase();
-    const matched = LOCAL_TEACHERS.find(
-      (t) => (t.email.toLowerCase() === norm || t.staffCode.toLowerCase() === norm) && t.password === password
-    );
-    if (!matched) {
-      errEl.textContent = 'อีเมล/รหัสอาจารย์ หรือรหัสผ่านไม่ถูกต้อง (สามารถคลิกบัญชีอาจารย์ด้านล่างเพื่อเข้าสู่ระบบได้)';
-      errEl.classList.remove('hidden');
-      return;
-    }
-    const { password: _pw, ...safeTeacher } = matched;
-    setLoggedInTeacher(safeTeacher);
-  });
-
-  syncTeacherUI();
-}
-
-function setLoggedInTeacher(teacher) {
-  currentTeacher = teacher;
-  localStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(teacher));
-  syncTeacherUI();
-  renderTeacherDashboard();
-}
-
-function logoutTeacher() {
-  currentTeacher = null;
-  localStorage.removeItem(TEACHER_SESSION_KEY);
-  syncTeacherUI();
-}
-
-function syncTeacherUI() {
-  const loginSec = document.getElementById('teacherLoginSection');
-  const dashSec = document.getElementById('teacherDashboardSection');
-  const headerPill = document.getElementById('teacherHeaderPill');
-  if (!loginSec || !dashSec) return;
-
-  if (currentTeacher) {
-    loginSec.classList.add('hidden');
-    dashSec.classList.remove('hidden');
-    headerPill?.classList.remove('hidden');
-    document.getElementById('teacherHeaderName').textContent = currentTeacher.name;
-    document.getElementById('teacherBannerName').textContent = `${currentTeacher.name} (${currentTeacher.staffCode})`;
-    document.getElementById('teacherBannerMeta').textContent = ` · ${currentTeacher.role} — ${currentTeacher.faculty}`;
-    renderTeacherDashboard();
-  } else {
-    loginSec.classList.remove('hidden');
-    dashSec.classList.add('hidden');
-    headerPill?.classList.add('hidden');
-  }
-}
-
 function renderTeacherDashboard() {
   const tbody = document.getElementById('teacherTableBody');
   if (!tbody || !currentTeacher) return;
