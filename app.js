@@ -1386,7 +1386,7 @@ function searchApplicationStatus(query) {
       ${interviewSlipHtml}
       ${reviewHtml}
       <div style="margin-top:16px;">
-        <a href="reveal.html?app=${encodeURIComponent(found.appId)}" class="btn btn-primary btn-sm">เปิดซองหนังสือประกาศผลอย่างเป็นทางการ</a>
+        <a href="reveal.html?app=${encodeURIComponent(found.appId)}" class="btn btn-primary btn-sm">ดูหนังสือประกาศผลการคัดเลือกอย่างเป็นทางการ</a>
       </div>
     </div>
   `;

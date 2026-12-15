@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>เปิดซองประกาศผลการคัดเลือก TCAS 70 | มหาวิทยาลัยพ่อโจ</title>
+  <title>ประกาศผลการคัดเลือก TCAS 70 | มหาวิทยาลัยพ่อโจ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,7 +16,7 @@
   <div class="top-bar no-print">
     <div class="container top-bar-inner">
       <div class="top-bar-left">
-        <span class="top-pill"><span class="pulse-dot"></span> ระบบเปิดซองประกาศผลการคัดเลือก TCAS 70 · มหาวิทยาลัยพ่อโจ</span>
+        <span class="top-pill"><span class="pulse-dot"></span> ระบบประกาศผลการคัดเลือก TCAS 70 · มหาวิทยาลัยพ่อโจ</span>
       </div>
       <div class="top-bar-right">
         <a href="index.html" class="top-link">หน้าแรก</a>
@@ -44,7 +44,7 @@
         <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
         <a href="personnel.html" class="nav-link">บุคลากร</a>
         <a href="admission.html" class="nav-link">สมัครเข้าศึกษา</a>
-        <a href="reveal.html" class="nav-link active">เปิดซองประกาศผล</a>
+        <a href="reveal.html" class="nav-link active">ประกาศผลการคัดเลือก</a>
       </nav>
       <div class="header-actions">
         <a href="admission.html" class="btn btn-primary btn-sm">สมัครเข้าศึกษา</a>
@@ -58,9 +58,9 @@
   <main>
     <section class="page-banner no-print">
       <div class="container">
-        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / เปิดซองประกาศผลการคัดเลือก</span>
-        <h1>เปิดซองประกาศผลการคัดเลือกเข้าศึกษา TCAS 70</h1>
-        <p>กรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก เพื่อรับซองหนังสือแจ้งผลการพิจารณาอย่างเป็นทางการ</p>
+        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / ประกาศผลการคัดเลือก</span>
+        <h1>ประกาศผลการคัดเลือกเข้าศึกษา TCAS 70</h1>
+        <p>กรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก เพื่อตรวจสอบหนังสือแจ้งผลการพิจารณาอย่างเป็นทางการ</p>
       </div>
     </section>
 
@@ -70,14 +70,14 @@
         <div class="reveal-lookup-card no-print" id="revealLookupCard">
           <form id="revealSearchForm" class="reveal-search-form" novalidate>
             <input type="text" id="revealQueryInput" placeholder="กรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก" required />
-            <button type="submit" class="btn btn-primary">ค้นหาซองประกาศผล</button>
+            <button type="submit" class="btn btn-primary">ตรวจสอบผลการคัดเลือก</button>
           </form>
           <div class="form-error-msg hidden" id="revealErrorMsg" style="margin-top:12px;"></div>
         </div>
 
         <!-- Stage 1: Sealed Envelope (Clickable) -->
         <div class="envelope-stage hidden no-print" id="envelopeStage">
-          <p class="envelope-hint">พบซองหนังสือแจ้งผลการคัดเลือกของท่านแล้ว คลิกที่ตราผนึกเพื่อเปิดซอง</p>
+          <p class="envelope-hint">พบเอกสารแจ้งผลการคัดเลือกของท่านแล้ว คลิกที่ตราผนึกเพื่อเปิดดูผล</p>
 
           <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="เปิดซองประกาศผล">
             <div class="envelope-body">
@@ -120,7 +120,7 @@
           </div>
 
           <button type="button" class="btn btn-primary btn-lg" id="openEnvelopeBtn" style="margin-top:24px;">
-            เปิดผนึกซองประกาศผล
+            เปิดดูผลการคัดเลือก
           </button>
         </div>
 
