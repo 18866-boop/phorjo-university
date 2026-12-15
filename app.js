@@ -125,7 +125,7 @@ const PERSONNEL = [
   {
     id: 'p1',
     initials: 'พจ',
-    color: 'linear-gradient(135deg, #0a0a0a, #333333)',
+    color: 'linear-gradient(135deg, #3b0764, #6d28d9)',
     name: 'ศ.ดร.พ่อโจ ภักดีเกษตร',
     role: 'อธิการบดีมหาวิทยาลัยพ่อโจ',
     dept: 'คณะผู้บริหาร',
@@ -138,7 +138,7 @@ const PERSONNEL = [
   {
     id: 'p2',
     initials: 'วพ',
-    color: 'linear-gradient(135deg, #171717, #404040)',
+    color: 'linear-gradient(135deg, #4c1d95, #7c3aed)',
     name: 'รศ.ดร.วิภาดา พัฒนากูล',
     role: 'รองอธิการบดีฝ่ายวิชาการและรับสมัคร',
     dept: 'คณะผู้บริหาร',
@@ -151,7 +151,7 @@ const PERSONNEL = [
   {
     id: 'p3',
     initials: 'สช',
-    color: 'linear-gradient(135deg, #1f1f1f, #4d4d4d)',
+    color: 'linear-gradient(135deg, #581c87, #8b5cf6)',
     name: 'ผศ.ดร.สมชาย ใจสะอาด',
     role: 'รองอธิการบดีฝ่ายวิจัยและนวัตกรรมสีเขียว',
     dept: 'คณะผู้บริหาร',
@@ -164,7 +164,7 @@ const PERSONNEL = [
   {
     id: 'p4',
     initials: 'กน',
-    color: 'linear-gradient(135deg, #262626, #525252)',
+    color: 'linear-gradient(135deg, #5b21b6, #9333ea)',
     name: 'รศ.ดร.กนกพร ศรีล้านนา',
     role: 'คณบดีคณะเกษตรนวัตกรรมและอาหาร',
     dept: 'เกษตรนวัตกรรม',
@@ -177,7 +177,7 @@ const PERSONNEL = [
   {
     id: 'p5',
     initials: 'ธน',
-    color: 'linear-gradient(135deg, #121212, #3b3b3b)',
+    color: 'linear-gradient(135deg, #312e81, #6366f1)',
     name: 'ผศ.ดร.ธนกฤต เทพดิจิทัล',
     role: 'คณบดีคณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
     dept: 'วิทย์-ดิจิทัล',
@@ -190,7 +190,7 @@ const PERSONNEL = [
   {
     id: 'p6',
     initials: 'ปว',
-    color: 'linear-gradient(135deg, #2b2b2b, #595959)',
+    color: 'linear-gradient(135deg, #6b21a8, #a855f7)',
     name: 'รศ.ดร.ปวีณ วิศวกรรักษ์',
     role: 'คณบดีคณะวิศวกรรมศาสตร์และอุตสาหกรรมเกษตร',
     dept: 'วิศวกรรมศาสตร์',
@@ -203,7 +203,7 @@ const PERSONNEL = [
   {
     id: 'p7',
     initials: 'นภ',
-    color: 'linear-gradient(135deg, #1a1a1a, #454545)',
+    color: 'linear-gradient(135deg, #701a75, #a21caf)',
     name: 'ผศ.ดร.นภัสสร การค้าเจริญ',
     role: 'คณบดีคณะบริหารธุรกิจและการประกอบการ',
     dept: 'บริหารธุรกิจ',
@@ -216,7 +216,7 @@ const PERSONNEL = [
   {
     id: 'p8',
     initials: 'อภ',
-    color: 'linear-gradient(135deg, #242424, #4f4f4f)',
+    color: 'linear-gradient(135deg, #4338ca, #7c3aed)',
     name: 'อ.ดร.อภิวัฒน์ ปฐพีรักษ์',
     role: 'อาจารย์ประจำสาขาเกษตรแม่นยำและสมาร์ทฟาร์ม',
     dept: 'เกษตรนวัตกรรม',
@@ -229,7 +229,7 @@ const PERSONNEL = [
   {
     id: 'p9',
     initials: 'ชญ',
-    color: 'linear-gradient(135deg, #141414, #3d3d3d)',
+    color: 'linear-gradient(135deg, #3b0764, #7e22ce)',
     name: 'อ.ชญานิศ โค้ดสร้างสรรค์',
     role: 'อาจารย์ประจำสาขาวิทยาการคอมพิวเตอร์และ AI',
     dept: 'วิทย์-ดิจิทัล',
@@ -242,7 +242,7 @@ const PERSONNEL = [
   {
     id: 'p10',
     initials: 'กษ',
-    color: 'linear-gradient(135deg, #2e2e2e, #5c5c5c)',
+    color: 'linear-gradient(135deg, #4c1d95, #9333ea)',
     name: 'ผศ.กษิดิศ กลไกนวัตกรรม',
     role: 'หัวหน้าสาขาวิศวกรรมพลังงานและระบบอัตโนมัติ',
     dept: 'วิศวกรรมศาสตร์',
@@ -255,7 +255,7 @@ const PERSONNEL = [
   {
     id: 'p11',
     initials: 'มธ',
-    color: 'linear-gradient(135deg, #1c1c1c, #474747)',
+    color: 'linear-gradient(135deg, #581c87, #a855f7)',
     name: 'อ.เมธาวี การตลาดใหม่',
     role: 'อาจารย์ประจำสาขาการตลาดดิจิทัลและอีคอมเมิร์ซ',
     dept: 'บริหารธุรกิจ',
@@ -268,7 +268,7 @@ const PERSONNEL = [
   {
     id: 'p12',
     initials: 'พช',
-    color: 'linear-gradient(135deg, #0a0a0a, #404040)',
+    color: 'linear-gradient(135deg, #2b0c4e, #7c3aed)',
     name: 'คุณพัชรี ยินดีต้อนรับ',
     role: 'หัวหน้างานรับสมัครนักศึกษาและแนะแนว (TCAS)',
     dept: 'งานรับสมัครและทะเบียน',

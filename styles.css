@@ -1,39 +1,39 @@
 /* =========================================================================
-   Phorjo University (มหาวิทยาลัยพ่อโจ) — Monochrome Black & White Theme
+   Phorjo University (มหาวิทยาลัยพ่อโจ) — Royal Purple & White Theme
    ========================================================================= */
 
 :root {
-  --green-900: #0a0a0a;
-  --green-800: #171717;
-  --green-700: #222222;
-  --green-600: #383838;
-  --green-500: #525252;
-  --green-100: #ededed;
-  --green-50: #f6f6f6;
+  --green-900: #2b0c4e;
+  --green-800: #431875;
+  --green-700: #5b21b6;
+  --green-600: #6d28d9;
+  --green-500: #7c3aed;
+  --green-100: #ede9fe;
+  --green-50: #f7f4ff;
 
-  --gold-600: #262626;
-  --gold-500: #404040;
-  --gold-400: #e5e5e5;
-  --gold-100: #f2f2f2;
+  --gold-600: #5b21b6;
+  --gold-500: #7c3aed;
+  --gold-400: #ddd6fe;
+  --gold-100: #f3efff;
 
-  --ink-900: #0a0a0a;
-  --ink-700: #2e2e2e;
-  --ink-500: #5c5c5c;
-  --ink-300: #8c8c8c;
+  --ink-900: #1b122b;
+  --ink-700: #3b2d54;
+  --ink-500: #65587c;
+  --ink-300: #998eb0;
 
   --bg-white: #ffffff;
-  --bg-tinted: #f5f5f5;
-  --border-light: #dcdcdc;
-  --border-subtle: #ebebeb;
+  --bg-tinted: #faf8ff;
+  --border-light: #e2daf5;
+  --border-subtle: #efeafd;
 
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
 
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.16);
+  --shadow-sm: 0 2px 8px rgba(67, 24, 117, 0.07);
+  --shadow-md: 0 10px 28px rgba(67, 24, 117, 0.11);
+  --shadow-lg: 0 20px 50px rgba(67, 24, 117, 0.16);
 
   --font-heading: 'Prompt', 'Noto Sans Thai', sans-serif;
   --font-body: 'Noto Sans Thai', 'Inter', sans-serif;
@@ -87,10 +87,10 @@ button, input, select, textarea {
    Top Utility Bar
    ========================================================================= */
 .top-bar {
-  background: #0a0a0a;
-  color: #e5e5e5;
+  background: var(--green-900);
+  color: #ede9fe;
   font-size: 0.82rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .top-bar-inner {
@@ -291,28 +291,28 @@ button, input, select, textarea {
 }
 
 .btn-primary {
-  background: #111111;
+  background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 6px 18px rgba(91, 33, 182, 0.28);
 }
 
 .btn-primary:hover {
-  background: #2b2b2b;
+  background: linear-gradient(135deg, #5b21b6 0%, #431875 100%);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 8px 22px rgba(91, 33, 182, 0.36);
 }
 
 .btn-gold {
   background: #ffffff;
-  color: #0a0a0a;
-  border-color: #111111;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+  color: var(--green-700);
+  border-color: var(--green-700);
+  box-shadow: 0 6px 18px rgba(67, 24, 117, 0.16);
 }
 
 .btn-gold:hover {
-  background: #f0f0f0;
+  background: var(--green-50);
   transform: translateY(-1px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 8px 24px rgba(67, 24, 117, 0.24);
 }
 
 .btn-outline {
@@ -372,7 +372,6 @@ button, input, select, textarea {
   height: 100%;
   object-fit: cover;
   object-position: center 40%;
-  filter: grayscale(100%) contrast(1.08);
 }
 
 .hero-overlay {
@@ -380,9 +379,9 @@ button, input, select, textarea {
   inset: 0;
   background: linear-gradient(
     100deg,
-    rgba(10, 10, 10, 0.92) 0%,
-    rgba(20, 20, 20, 0.78) 48%,
-    rgba(10, 10, 10, 0.45) 100%
+    rgba(43, 12, 78, 0.9) 0%,
+    rgba(76, 29, 149, 0.78) 48%,
+    rgba(43, 12, 78, 0.44) 100%
   );
 }
 
@@ -428,15 +427,13 @@ button, input, select, textarea {
 }
 
 .hero-title span {
-  color: #ffffff;
-  text-decoration: underline;
-  text-decoration-thickness: 3px;
-  text-underline-offset: 8px;
+  color: #e9d5ff;
+  text-decoration: none;
 }
 
 .hero-subtitle {
   font-size: 1.08rem;
-  color: #dcdcdc;
+  color: #f3e8ff;
   max-width: 640px;
   margin-bottom: 30px;
   font-weight: 400;
@@ -622,7 +619,6 @@ button, input, select, textarea {
   object-fit: cover;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
-  filter: grayscale(100%) contrast(1.06);
 }
 
 .about-floating-card {
@@ -1066,9 +1062,9 @@ button, input, select, textarea {
   border-radius: 999px;
 }
 
-.tag-gold { background: #ffffff; color: #0a0a0a; }
-.tag-green { background: #141414; color: #ffffff; }
-.tag-blue { background: #eaeaea; color: #141414; }
+.tag-gold { background: #ffffff; color: #431875; }
+.tag-green { background: #ede9fe; color: #4c1d95; }
+.tag-blue { background: #f3e8ff; color: #6b21a8; }
 
 .news-date {
   font-size: 0.8rem;
@@ -1101,7 +1097,7 @@ button, input, select, textarea {
    Admission & Portfolio Portal
    ========================================================================= */
 .admission-section {
-  background: linear-gradient(180deg, #ffffff 0%, #efefef 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #f3eeff 100%);
 }
 
 .tcas-timeline {
@@ -1148,9 +1144,9 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-.status-open { background: #141414; color: #ffffff; }
-.status-soon { background: #e6e6e6; color: #141414; }
-.status-upcoming { background: #f2f2f2; color: #666666; }
+.status-open { background: #5b21b6; color: #ffffff; }
+.status-soon { background: #ede9fe; color: #4c1d95; }
+.status-upcoming { background: #f5f3ff; color: #65587c; }
 
 .tcas-round h4 {
   font-family: var(--font-heading);
@@ -1323,8 +1319,8 @@ button, input, select, textarea {
 
 /* Upload Dropzone */
 .upload-dropzone {
-  border: 2px dashed #999999;
-  background: #f7f7f7;
+  border: 2px dashed #c4b5fd;
+  background: #faf8ff;
   border-radius: var(--radius-md);
   padding: 32px 24px;
   text-align: center;
@@ -1522,13 +1518,13 @@ button, input, select, textarea {
 }
 
 .stepper-item.done {
-  border-color: #141414;
-  background: #efefef;
+  border-color: #7c3aed;
+  background: #ede9fe;
 }
 
 .stepper-item.current {
-  border-color: #141414;
-  background: #141414;
+  border-color: #5b21b6;
+  background: #5b21b6;
   color: #ffffff;
 }
 
@@ -1593,7 +1589,7 @@ button, input, select, textarea {
   gap: 12px;
   flex-wrap: wrap;
   padding: 10px 24px;
-  background: #f4f4f4;
+  background: #f7f4ff;
   border-bottom: 1px solid var(--border-light);
   font-size: 0.82rem;
 }
@@ -1603,22 +1599,22 @@ button, input, select, textarea {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: #141414;
+  color: #431875;
 }
 
 .live-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #141414;
-  box-shadow: 0 0 0 0 rgba(20, 20, 20, 0.55);
+  background: #7c3aed;
+  box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.6);
   animation: livePulse 1.8s infinite;
 }
 
 @keyframes livePulse {
-  0% { box-shadow: 0 0 0 0 rgba(20, 20, 20, 0.55); }
-  70% { box-shadow: 0 0 0 7px rgba(20, 20, 20, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(20, 20, 20, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
 }
 
 .db-live-meta {
@@ -1695,8 +1691,8 @@ button, input, select, textarea {
    Footer
    ========================================================================= */
 .site-footer {
-  background: #0a0a0a;
-  color: #cccccc;
+  background: #2b0c4e;
+  color: #ddd6fe;
   padding-top: 64px;
 }
 
@@ -1711,7 +1707,7 @@ button, input, select, textarea {
   margin-top: 16px;
   font-size: 0.88rem;
   line-height: 1.75;
-  color: #b5b5b5;
+  color: #c4b5fd;
 }
 
 .site-footer h4 {
@@ -1730,7 +1726,7 @@ button, input, select, textarea {
 
 .footer-links a {
   font-size: 0.88rem;
-  color: #cccccc;
+  color: #ddd6fe;
   transition: color 0.2s;
 }
 
@@ -1740,15 +1736,15 @@ button, input, select, textarea {
 
 .footer-note {
   font-size: 0.88rem;
-  color: #b5b5b5;
+  color: #c4b5fd;
   margin-bottom: 16px;
 }
 
 .footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   padding: 18px 0;
   font-size: 0.82rem;
-  color: #999999;
+  color: #a78bfa;
 }
 
 .footer-bottom-inner {
@@ -1857,14 +1853,6 @@ button, input, select, textarea {
   gap: 10px;
   justify-content: flex-end;
   flex-wrap: wrap;
-}
-
-.quick-icon,
-.faculty-icon,
-.upload-icon,
-.portal-tab span,
-.receipt-check {
-  filter: grayscale(100%);
 }
 
 /* =========================================================================
