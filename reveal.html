@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>เปิดซองประกาศผลการคัดเลือก TCAS 70 | มหาวิทยาลัยพ่อโจ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@400;500;600&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="reveal">
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="top-bar no-print">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-pill"><span class="pulse-dot"></span> ระบบเปิดซองประกาศผลการคัดเลือก TCAS 70 · มหาวิทยาลัยพ่อโจ</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="index.html" class="top-link">หน้าแรก</a>
+        <a href="admission.html" class="top-link">ระบบรับสมัคร</a>
+        <a href="admission.html?tab=results" class="top-link">ประกาศผลสัมภาษณ์</a>
+        <span class="top-divider"></span>
+        <span class="top-hotline">☎ 053-873-999</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header no-print" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="52" height="52" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-th">มหาวิทยาลัยพ่อโจ</span>
+          <span class="brand-en">PHORJO UNIVERSITY</span>
+        </div>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
+        <a href="personnel.html" class="nav-link">บุคลากร</a>
+        <a href="admission.html" class="nav-link">สมัครเข้าศึกษา</a>
+        <a href="reveal.html" class="nav-link active">เปิดซองประกาศผล</a>
+      </nav>
+      <div class="header-actions">
+        <a href="admission.html" class="btn btn-primary btn-sm">สมัครเข้าศึกษา</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner no-print">
+      <div class="container">
+        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / เปิดซองประกาศผลการคัดเลือก</span>
+        <h1>เปิดซองประกาศผลการคัดเลือกเข้าศึกษา TCAS 70</h1>
+        <p>กรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก เพื่อรับซองหนังสือแจ้งผลการพิจารณาอย่างเป็นทางการ</p>
+      </div>
+    </section>
+
+    <section class="section reveal-section">
+      <div class="container">
+        <!-- Lookup Bar -->
+        <div class="reveal-lookup-card no-print" id="revealLookupCard">
+          <form id="revealSearchForm" class="reveal-search-form" novalidate>
+            <input type="text" id="revealQueryInput" placeholder="กรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก" required />
+            <button type="submit" class="btn btn-primary">ค้นหาซองประกาศผล</button>
+          </form>
+          <div class="form-error-msg hidden" id="revealErrorMsg" style="margin-top:12px;"></div>
+        </div>
+
+        <!-- Stage 1: Sealed Envelope (Clickable) -->
+        <div class="envelope-stage hidden no-print" id="envelopeStage">
+          <p class="envelope-hint">พบซองหนังสือแจ้งผลการคัดเลือกของท่านแล้ว คลิกที่ตราผนึกเพื่อเปิดซอง</p>
+
+          <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0" aria-label="เปิดซองประกาศผล">
+            <div class="envelope-body">
+              <div class="envelope-flap" id="envelopeFlap"></div>
+              <div class="envelope-letter-peek"></div>
+              <div class="envelope-front">
+                <div class="envelope-header">
+                  <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="42" height="42" />
+                  <div>
+                    <strong>มหาวิทยาลัยพ่อโจ</strong>
+                    <span>PHORJO UNIVERSITY · เอกสารลับเฉพาะบุคคล</span>
+                  </div>
+                </div>
+                <div class="envelope-recipient">
+                  <small>เรียน</small>
+                  <div class="env-name" id="envRecipientName">-</div>
+                  <div class="env-meta" id="envRecipientMeta">-</div>
+                </div>
+              </div>
+              <div class="wax-seal" id="waxSeal">
+                <span>PJU</span>
+                <small>เปิดซอง</small>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="btn btn-primary btn-lg" id="openEnvelopeBtn" style="margin-top:24px;">
+            เปิดผนึกซองประกาศผล
+          </button>
+        </div>
+
+        <!-- Stage 2: Official Revealed Letter -->
+        <div class="revealed-letter-wrap hidden" id="revealedLetterWrap">
+          <article class="official-letter" id="officialLetter">
+            <!-- Populated dynamically by app.js -->
+          </article>
+          <div class="letter-actions no-print">
+            <button type="button" class="btn btn-outline" id="closeLetterBtn">กลับไปหน้าซองเอกสาร</button>
+            <button type="button" class="btn btn-primary" id="printLetterBtn">พิมพ์ / บันทึกเป็น PDF</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-bottom-inner" style="padding: 28px 24px;">
+      <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University).</span>
+      <span><a href="index.html">หน้าแรก</a> · <a href="admission.html">ระบบรับสมัคร</a> · <a href="admission.html?tab=results">ประกาศผลสัมภาษณ์</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -323,6 +323,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  if (page === 'reveal') {
+    initRevealPage();
+  }
 });
 
 // =========================================================================
@@ -1112,6 +1116,9 @@ function searchApplicationStatus(query) {
       </div>
       ${interviewSlipHtml}
       ${reviewHtml}
+      <div style="margin-top:16px;">
+        <a href="reveal.html?app=${encodeURIComponent(found.appId)}" class="btn btn-primary btn-sm">เปิดซองหนังสือประกาศผลอย่างเป็นทางการ</a>
+      </div>
     </div>
   `;
 }
@@ -1497,4 +1504,241 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+// =========================================================================
+// Official Sealed Envelope Reveal Page (reveal.html)
+// =========================================================================
+let activeRevealApp = null;
+
+async function initRevealPage() {
+  await initRealtimeDatabase();
+
+  const form = document.getElementById('revealSearchForm');
+  const input = document.getElementById('revealQueryInput');
+  const wrapper = document.getElementById('envelopeWrapper');
+  const openBtn = document.getElementById('openEnvelopeBtn');
+  const closeLetterBtn = document.getElementById('closeLetterBtn');
+  const printBtn = document.getElementById('printLetterBtn');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    loadRevealEnvelope(input.value.trim());
+  });
+
+  const triggerOpen = () => openSealedEnvelope();
+  wrapper?.addEventListener('click', triggerOpen);
+  wrapper?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      triggerOpen();
+    }
+  });
+  openBtn?.addEventListener('click', triggerOpen);
+
+  closeLetterBtn?.addEventListener('click', () => {
+    document.getElementById('revealedLetterWrap')?.classList.add('hidden');
+    document.getElementById('envelopeStage')?.classList.remove('hidden');
+    document.getElementById('envelopeWrapper')?.classList.remove('opening');
+  });
+
+  printBtn?.addEventListener('click', () => window.print());
+
+  // Auto-load from URL (?app=PJU70-xxxxx) or logged-in student session
+  const params = new URLSearchParams(window.location.search);
+  const queryApp = params.get('app');
+  if (queryApp) {
+    input.value = queryApp;
+    loadRevealEnvelope(queryApp);
+    return;
+  }
+
+  try {
+    const saved = localStorage.getItem(AUTH_SESSION_KEY);
+    if (saved) {
+      const user = JSON.parse(saved);
+      if (user?.citizenId) {
+        const match = cachedApplications.find((a) => a.citizenId === user.citizenId);
+        if (match) {
+          input.value = match.appId;
+          loadRevealEnvelope(match.appId);
+        }
+      }
+    }
+  } catch {}
+}
+
+async function loadRevealEnvelope(query) {
+  const errEl = document.getElementById('revealErrorMsg');
+  const stageEl = document.getElementById('envelopeStage');
+  const letterWrap = document.getElementById('revealedLetterWrap');
+  errEl.classList.add('hidden');
+  letterWrap.classList.add('hidden');
+
+  if (!query) {
+    errEl.textContent = 'กรุณากรอกรหัสใบสมัคร (PJU70-xxxxx) หรือเลขประจำตัวประชาชน 13 หลัก';
+    errEl.classList.remove('hidden');
+    stageEl.classList.add('hidden');
+    return;
+  }
+
+  const norm = query.toUpperCase().replace(/\s+/g, '');
+  let found = cachedApplications.find((a) => a.appId.toUpperCase() === norm || a.citizenId === norm);
+
+  if (!found && apiAvailable) {
+    try {
+      const res = await fetch(`/api/applications/${encodeURIComponent(norm)}`);
+      if (res.ok) {
+        const json = await res.json();
+        found = json.application;
+      }
+    } catch {}
+  }
+
+  if (!found) {
+    errEl.textContent = `ไม่พบซองเอกสารประกาศผลสำหรับ "${query}" กรุณาตรวจสอบรหัสใบสมัครหรือยื่นสมัครในหน้าสมัครเข้าศึกษา`;
+    errEl.classList.remove('hidden');
+    stageEl.classList.add('hidden');
+    return;
+  }
+
+  activeRevealApp = found;
+  document.getElementById('envRecipientName').textContent = `${found.prefix}${found.fullName}`;
+  document.getElementById('envRecipientMeta').textContent = `รหัสใบสมัคร ${found.appId} · ${found.faculty}`;
+  document.getElementById('envelopeWrapper').classList.remove('opening');
+  stageEl.classList.remove('hidden');
+}
+
+function openSealedEnvelope() {
+  if (!activeRevealApp) return;
+  const wrapper = document.getElementById('envelopeWrapper');
+  if (wrapper.classList.contains('opening')) return;
+
+  wrapper.classList.add('opening');
+
+  setTimeout(() => {
+    renderOfficialLetter(activeRevealApp);
+    document.getElementById('envelopeStage').classList.add('hidden');
+    document.getElementById('revealedLetterWrap').classList.remove('hidden');
+    if (Number(activeRevealApp.stage) >= 3) {
+      launchCelebrationConfetti();
+    }
+  }, 850);
+}
+
+function renderOfficialLetter(app) {
+  const letterEl = document.getElementById('officialLetter');
+  const stageNum = Number(app.stage);
+
+  let bannerClass = 'pending';
+  let bannerTitle = 'อยู่ระหว่างการพิจารณาผลการคัดเลือก';
+  let bannerSub = 'คณะกรรมการประจำคณะกำลังตรวจสอบแฟ้มสะสมผลงานและคุณสมบัติของท่าน';
+  let bodyText = `มหาวิทยาลัยพ่อโจได้รับใบสมัครและแฟ้มสะสมผลงานของ <strong>${escapeHtml(app.prefix + app.fullName)}</strong> เรียบร้อยแล้ว ขณะนี้เอกสารของท่านอยู่ในขั้นตอนการพิจารณาของคณะกรรมการคัดเลือก กรุณาติดตามประกาศผลอย่างเป็นทางการอีกครั้ง`;
+
+  if (stageNum === 4) {
+    bannerClass = 'admitted';
+    bannerTitle = 'ขอแสดงความยินดี ท่านผ่านการคัดเลือกเข้าศึกษา';
+    bannerSub = 'ผู้มีสิทธิ์เข้าศึกษาต่อระดับปริญญาตรี มหาวิทยาลัยพ่อโจ ประจำปีการศึกษา 2570';
+    bodyText = `ตามที่ <strong>${escapeHtml(app.prefix + app.fullName)}</strong> ได้ยื่นสมัครเข้าศึกษาและเข้ารับการประเมินคัดเลือกในระบบ TCAS 70 คณะกรรมการคัดเลือกมหาวิทยาลัยพ่อโจมีมติเห็นชอบให้ท่าน <strong>ผ่านการคัดเลือกเข้าศึกษาต่อ</strong> ในคณะและสาขาวิชาดังรายละเอียดด้านล่างนี้ ขอต้อนรับท่านเข้าสู่รั้วมหาวิทยาลัยพ่อโจ`;
+  } else if (stageNum === 3) {
+    bannerClass = 'interview';
+    bannerTitle = 'ผ่านการคัดเลือกแฟ้มสะสมผลงาน — มีสิทธิ์สอบสัมภาษณ์';
+    bannerSub = 'กรุณาเข้ารับการสอบสัมภาษณ์ตามวัน เวลา และสถานที่ที่คณะกำหนด';
+    bodyText = `คณะกรรมการคัดเลือกมหาวิทยาลัยพ่อโจได้พิจารณาแฟ้มสะสมผลงานของ <strong>${escapeHtml(app.prefix + app.fullName)}</strong> แล้ว มีมติเห็นชอบให้ท่าน <strong>มีสิทธิ์เข้าสอบสัมภาษณ์</strong> เพื่อคัดเลือกเข้าศึกษาต่อในระดับปริญญาตรี กรุณาเตรียมบัตรประจำตัวประชาชนและแฟ้มสะสมผลงานตามกำหนดการด้านล่าง`;
+  }
+
+  const interviewRow = stageNum >= 3 && (app.interviewDate || app.interviewLocation)
+    ? `<tr><td>กำหนดการสอบสัมภาษณ์</td><td>${escapeHtml(app.interviewDate || '-')} · ${escapeHtml(app.interviewLocation || '-')}</td></tr>`
+    : '';
+  const scoreRow = app.reviewScore !== null && app.reviewScore !== undefined
+    ? `<tr><td>คะแนนประเมินพอร์ตโฟลิโอ</td><td><strong>${escapeHtml(app.reviewScore)} / 100 คะแนน</strong></td></tr>`
+    : '';
+  const noteRow = app.reviewNote
+    ? `<tr><td>ความเห็นคณะกรรมการ</td><td>${escapeHtml(app.reviewNote)}</td></tr>`
+    : '';
+
+  letterEl.innerHTML = `
+    <div class="letter-head">
+      <div class="letter-head-brand">
+        <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="54" height="54" />
+        <div>
+          <h2>มหาวิทยาลัยพ่อโจ</h2>
+          <span>สำนักบริหารและพัฒนาวิชาการ · PHORJO UNIVERSITY</span>
+        </div>
+      </div>
+      <div class="letter-doc-meta">
+        <div><strong>เลขที่อ้างอิง:</strong> ${escapeHtml(app.appId)}</div>
+        <div>ปีการศึกษา 2570</div>
+      </div>
+    </div>
+
+    <div class="letter-result-banner ${bannerClass}">
+      <h3>${bannerTitle}</h3>
+      <p style="font-size:0.9rem; opacity:0.92;">${bannerSub}</p>
+    </div>
+
+    <p class="letter-body-text">${bodyText}</p>
+
+    <table class="letter-details-table">
+      <tr><td>ชื่อ – นามสกุล</td><td><strong>${escapeHtml(app.prefix + app.fullName)}</strong></td></tr>
+      <tr><td>รหัสใบสมัคร</td><td>${escapeHtml(app.appId)}</td></tr>
+      <tr><td>รอบ / โครงการที่สมัคร</td><td>${escapeHtml(app.round)}</td></tr>
+      <tr><td>คณะ / วิทยาลัย</td><td>${escapeHtml(app.faculty)}</td></tr>
+      <tr><td>สาขาวิชา</td><td>${escapeHtml(app.major)}</td></tr>
+      <tr><td>สถานศึกษาเดิม / GPAX</td><td>${escapeHtml(app.school)} (GPAX ${escapeHtml(app.gpax)})</td></tr>
+      ${interviewRow}
+      ${scoreRow}
+      ${noteRow}
+    </table>
+
+    <div class="letter-signature">
+      <div class="sig-line">ศ.ดร.พ่อโจ ภักดีเกษตร</div>
+      <div>(ศาสตราจารย์ ดร.พ่อโจ ภักดีเกษตร)</div>
+      <div style="color:var(--ink-500); font-size:0.86rem;">อธิการบดีมหาวิทยาลัยพ่อโจ</div>
+    </div>
+  `;
+}
+
+function launchCelebrationConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#51237d', '#7543a6', '#c4b5fd', '#2a1044', '#e4ddf0'];
+  const pieces = Array.from({ length: 110 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 140,
+    w: 6 + Math.random() * 6,
+    h: 10 + Math.random() * 6,
+    vx: (Math.random() - 0.5) * 3.5,
+    vy: 2.5 + Math.random() * 4,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.14,
+    color: colors[Math.floor(Math.random() * colors.length)]
+  }));
+
+  let frames = 0;
+  function tick() {
+    frames++;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach((p) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vrot;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    if (frames < 170) {
+      requestAnimationFrame(tick);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  requestAnimationFrame(tick);
 }
