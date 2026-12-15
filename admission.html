@@ -323,28 +323,35 @@
                 <div class="form-section-title">
                   <span class="step-badge">3</span>
                   <div>
-                    <h3>อัปโหลดแฟ้มสะสมผลงาน (Portfolio) เพื่อส่งให้อาจารย์ตรวจ</h3>
-                    <p>รองรับไฟล์ PDF, JPG, PNG (แนะนำไม่เกิน 5 MB เพื่อให้อาจารย์เปิดดูพรีวิวได้ทันทีในระบบ)</p>
+                    <h3>อัปโหลดแฟ้มสะสมผลงาน (Portfolio) รูปแบบไฟล์ PDF</h3>
+                    <p>รองรับเฉพาะไฟล์ .PDF เท่านั้น (ขนาดไม่เกิน 20 MB) สามารถตั้งชื่อไฟล์ใหม่ก่อนส่งได้</p>
                   </div>
                 </div>
 
                 <div class="upload-dropzone" id="portfolioDropzone">
-                  <input type="file" id="portfolioFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
+                  <input type="file" id="portfolioFile" accept=".pdf,application/pdf" hidden />
                   <div class="upload-content" id="uploadPlaceholder">
                     <div class="upload-icon" aria-hidden="true">
                       <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                     </div>
-                    <h4>คลิกเพื่อเลือกไฟล์ Portfolio หรือลากไฟล์มาวางที่นี่</h4>
-                    <p>รองรับไฟล์ .PDF, .JPG, .PNG — อาจารย์สามารถเปิดดูและดาวน์โหลดไฟล์ได้ในหน้าตรวจพอร์ต</p>
-                    <button type="button" class="btn btn-outline btn-sm" id="selectFileBtn">เลือกไฟล์จากเครื่อง</button>
+                    <h4>คลิกเพื่อเลือกไฟล์ Portfolio (.PDF) หรือลากไฟล์มาวางที่นี่</h4>
+                    <p>รองรับเฉพาะไฟล์ .PDF เท่านั้น — อาจารย์สามารถเปิดดูและดาวน์โหลดไฟล์ได้ทันทีในระบบ</p>
+                    <button type="button" class="btn btn-outline btn-sm" id="selectFileBtn">เลือกไฟล์ PDF จากเครื่อง</button>
                   </div>
                   <div class="upload-file-preview hidden" id="uploadPreview">
-                    <div class="file-chip">
-                      <div class="file-chip-info">
-                        <strong id="fileNameDisplay">portfolio.pdf</strong>
-                        <span id="fileSizeDisplay">2.4 MB</span>
+                    <div class="file-chip-success">
+                      <div class="file-success-top">
+                        <span class="file-success-badge">✓ อัปโหลดไฟล์ PDF สำเร็จ</span>
+                        <span class="file-size-meta" id="fileSizeDisplay">0 KB</span>
+                        <button type="button" class="btn-icon-remove" id="removeFileBtn" title="ลบและเลือกไฟล์ใหม่">✕</button>
                       </div>
-                      <button type="button" class="btn-icon-remove" id="removeFileBtn" title="ลบไฟล์">✕</button>
+                      <div class="file-rename-row">
+                        <label for="portfolioCustomName">เปลี่ยนชื่อไฟล์พอร์ตโฟลิโอ:</label>
+                        <div class="rename-input-group">
+                          <input type="text" id="portfolioCustomName" placeholder="เช่น Portfolio_ชื่อนามสกุล" />
+                          <span class="pdf-ext-suffix">.pdf</span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>

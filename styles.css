@@ -1106,6 +1106,91 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .upload-dropzone.dragover { border-color: var(--green-700); background: var(--green-100); }
+.upload-dropzone.uploaded {
+  border: 1.5px solid #16a34a;
+  background: #f0fdf4;
+  cursor: default;
+}
+
+.file-chip-success {
+  max-width: 560px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 1.5px solid #16a34a;
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  text-align: left;
+}
+
+.file-success-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.file-success-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 3px;
+}
+
+.file-size-meta {
+  font-size: 0.82rem;
+  color: #15803d;
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.file-rename-row label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #166534;
+  margin-bottom: 6px;
+}
+
+.rename-input-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.rename-input-group input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1.5px solid #86efac;
+  border-right: none;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  font-size: 0.92rem;
+  color: var(--ink-900);
+  background: #ffffff;
+}
+
+.rename-input-group input:focus {
+  outline: none;
+  border-color: #16a34a;
+}
+
+.pdf-ext-suffix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #dcfce7;
+  border: 1.5px solid #86efac;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #166534;
+}
 .upload-icon { color: var(--green-700); margin: 0 auto 8px; display: flex; justify-content: center; }
 .upload-content h4 { font-family: var(--font-heading); font-size: 0.98rem; color: var(--green-900); margin-bottom: 4px; }
 .upload-content p { font-size: 0.85rem; color: var(--ink-500); margin-bottom: 12px; }

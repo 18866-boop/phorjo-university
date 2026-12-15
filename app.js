@@ -989,6 +989,13 @@ function initAdmissionForm() {
 
 function handleSelectedFile(file) {
   const errEl = document.getElementById('formErrorMsg');
+  const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+  if (!isPdf) {
+    errEl.textContent = 'รองรับเฉพาะไฟล์นามสกุล .PDF เท่านั้น กรุณาเลือกไฟล์ PDF ใหม่อีกครั้ง';
+    errEl.classList.remove('hidden');
+    clearSelectedFile();
+    return;
+  }
   if (file.size > 20 * 1024 * 1024) {
     errEl.textContent = 'ขนาดไฟล์พอร์ตโฟลิโอเกิน 20 MB กรุณาย่อขนาดไฟล์แล้วลองใหม่อีกครั้ง';
     errEl.classList.remove('hidden');
@@ -998,15 +1005,19 @@ function handleSelectedFile(file) {
   selectedPortfolioFile = file;
   selectedPortfolioDataUrl = '';
 
-  // Read file as DataURL (up to 4MB) so teachers can preview/download it directly
+  // Read PDF as DataURL (up to 4MB) so teachers can download/preview it directly
   if (file.size <= 4 * 1024 * 1024) {
     const reader = new FileReader();
     reader.onload = () => { selectedPortfolioDataUrl = String(reader.result || ''); };
     reader.readAsDataURL(file);
   }
 
-  document.getElementById('fileNameDisplay').textContent = file.name;
+  const baseName = file.name.replace(/\.pdf$/i, '');
+  const customInput = document.getElementById('portfolioCustomName');
+  if (customInput) customInput.value = baseName;
+
   document.getElementById('fileSizeDisplay').textContent = formatFileSize(file.size);
+  document.getElementById('portfolioDropzone')?.classList.add('uploaded');
   document.getElementById('uploadPlaceholder').classList.add('hidden');
   document.getElementById('uploadPreview').classList.remove('hidden');
 }
@@ -1016,6 +1027,9 @@ function clearSelectedFile() {
   selectedPortfolioDataUrl = '';
   const inp = document.getElementById('portfolioFile');
   if (inp) inp.value = '';
+  const customInput = document.getElementById('portfolioCustomName');
+  if (customInput) customInput.value = '';
+  document.getElementById('portfolioDropzone')?.classList.remove('uploaded');
   document.getElementById('uploadPlaceholder')?.classList.remove('hidden');
   document.getElementById('uploadPreview')?.classList.add('hidden');
 }
@@ -1056,10 +1070,16 @@ async function handleAdmissionSubmit(form) {
   }
   if (!consent) return showFormError('กรุณาติ๊กยืนยันความถูกต้องของข้อมูลก่อนส่งใบสมัคร');
 
+  let finalPortfolioName = 'แนบผ่านลิงก์ผลงานออนไลน์';
+  if (selectedPortfolioFile) {
+    const rawCustom = (document.getElementById('portfolioCustomName')?.value || '').trim().replace(/\.pdf$/i, '');
+    finalPortfolioName = rawCustom ? `${rawCustom}.pdf` : selectedPortfolioFile.name;
+  }
+
   const payload = {
     round, faculty, major, prefix, fullName, citizenId, email, phone,
     gpax: gpaxNum.toFixed(2), school, scholarship,
-    portfolioFileName: selectedPortfolioFile ? selectedPortfolioFile.name : 'แนบผ่านลิงก์ผลงานออนไลน์',
+    portfolioFileName: finalPortfolioName,
     portfolioFileSize: selectedPortfolioFile ? formatFileSize(selectedPortfolioFile.size) : '-',
     portfolioDataUrl: selectedPortfolioDataUrl,
     portfolioUrl, statement,
