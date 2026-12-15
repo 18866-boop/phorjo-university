@@ -286,7 +286,17 @@ function mapSupabaseRow(row) {
 
 const LOCAL_TEACHERS = [
   {
+    staffCode: 'PJU-000',
+    citizenId: '1509900000001',
+    name: 'ศ.ดร.พ่อโจ ภักดีเกษตร',
+    role: 'อธิการบดี / ประธานกรรมการรับสมัคร',
+    faculty: 'สำนักงานอธิการบดี มหาวิทยาลัยพ่อโจ',
+    email: 'president@pju.ac.th',
+    password: 'pju2570'
+  },
+  {
     staffCode: 'TCH-001',
+    citizenId: '1509900000002',
     name: 'อ.ชญานิศ โค้ดสร้างสรรค์',
     role: 'กรรมการตรวจพอร์ตโฟลิโอ',
     faculty: 'คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
@@ -295,6 +305,7 @@ const LOCAL_TEACHERS = [
   },
   {
     staffCode: 'ADM-001',
+    citizenId: '1509900000003',
     name: 'คุณพัชรี ยินดีต้อนรับ',
     role: 'หัวหน้างานรับสมัครนักศึกษา (TCAS)',
     faculty: 'สำนักบริหารและพัฒนาวิชาการ',
@@ -303,6 +314,7 @@ const LOCAL_TEACHERS = [
   },
   {
     staffCode: 'DEAN-001',
+    citizenId: '1509900000004',
     name: 'รศ.ดร.กนกพร ศรีล้านนา',
     role: 'คณบดีคณะเกษตรนวัตกรรมและอาหาร',
     faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
@@ -639,7 +651,7 @@ function initAuthSystem() {
     // Local fallback (GitHub Pages static mode): check Teacher accounts first, then Student accounts
     const norm = identifier.toLowerCase();
     const matchedTeacher = LOCAL_TEACHERS.find(
-      (t) => (t.email.toLowerCase() === norm || t.staffCode.toLowerCase() === norm) && t.password === password
+      (t) => (t.email.toLowerCase() === norm || t.staffCode.toLowerCase() === norm || t.citizenId === norm) && t.password === password
     );
     if (matchedTeacher) {
       const { password: _tpw, ...safeTeacher } = matchedTeacher;
