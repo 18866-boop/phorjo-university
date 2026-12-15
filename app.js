@@ -618,7 +618,7 @@ function initAuthSystem() {
         e.target.reset();
         return;
       } catch {
-        errEl.textContent = 'ไม่สามารถเชื่อมต่อระบบยืนยันตัวตน Supabase ได้ กรุณาลองใหม่อีกครั้ง';
+        errEl.textContent = 'ไม่สามารถเชื่อมต่อระบบได้ กรุณาลองใหม่อีกครั้ง';
         errEl.classList.remove('hidden');
         return;
       }
@@ -727,7 +727,7 @@ function initAuthSystem() {
         e.target.reset();
         return;
       } catch {
-        errEl.textContent = 'ไม่สามารถบันทึกบัญชีผู้สมัครลง Supabase ได้ กรุณาลองใหม่อีกครั้ง';
+        errEl.textContent = 'ไม่สามารถบันทึกข้อมูลลงทะเบียนได้ กรุณาลองใหม่อีกครั้ง';
         errEl.classList.remove('hidden');
         return;
       }
@@ -1099,7 +1099,7 @@ async function handleAdmissionSubmit(form) {
       appRecord = mapSupabaseRow(data);
       upsertCachedApplication(appRecord);
     } catch (err) {
-      return showFormError('ไม่สามารถบันทึกใบสมัครลง Supabase ได้: ' + (err?.message || 'กรุณาลองใหม่อีกครั้ง'));
+      return showFormError('ไม่สามารถบันทึกใบสมัครได้ กรุณาลองใหม่อีกครั้ง');
     }
   } else if (apiAvailable) {
     try {
