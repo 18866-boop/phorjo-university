@@ -485,7 +485,9 @@ function renderPersonnel() {
   emptyEl?.classList.add('hidden');
   grid.innerHTML = filtered.map((p) => `
     <article class="person-card">
-      <div class="person-avatar" style="background: ${p.color};">${p.initials}</div>
+      <div class="person-avatar person-avatar-photo" style="background: ${p.color};">
+        <img src="assets/staff/${p.id}.svg" alt="${p.name}" loading="lazy" />
+      </div>
       <span class="person-dept-badge">${p.dept}</span>
       <h3>${p.name}</h3>
       <div class="person-role">${p.role}</div>
@@ -526,8 +528,8 @@ function openPersonnelModal(person) {
   const body = document.getElementById('personnelModalBody');
   body.innerHTML = `
     <div class="modal-person-head">
-      <div class="person-avatar" style="background: ${person.color}; margin-bottom: 0; width: 72px; height: 72px; flex-shrink: 0;">
-        ${person.initials}
+      <div class="person-avatar person-avatar-photo" style="background: ${person.color}; margin-bottom: 0; width: 84px; height: 84px; flex-shrink: 0;">
+        <img src="assets/staff/${person.id}.svg" alt="${person.name}" />
       </div>
       <div>
         <span class="person-dept-badge">${person.dept}</span>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="bg_p9" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5F3FF"/>
+      <stop offset="100%" stop-color="#E9D5FF"/>
+    </linearGradient>
+    <clipPath id="clip_p9"><circle cx="120" cy="120" r="118"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip_p9)">
+    <rect width="240" height="240" fill="url(#bg_p9)"/>
+    <circle cx="120" cy="96" r="88" fill="#FFFFFF" opacity="0.35"/>
+    <path d="M68 92 C64 132 68 168 78 186 L162 186 C172 168 176 132 172 92 C170 58 148 40 120 40 C92 40 70 58 68 92 Z" fill="#1F1A24"/>
+    <!-- Shoulders & Academic Suit -->
+    <path d="M36 240 C40 192 70 166 102 164 L138 164 C170 166 200 192 204 240 Z" fill="#3B0764"/>
+    
+        <path d="M100 166 Q120 198 140 166 L136 218 L104 218 Z" fill="#FFFFFF"/>
+        <path d="M106 170 Q120 184 134 170 Q120 192 106 170 Z" fill="#A855F7"/>
+        
+    <!-- Lapels -->
+    <polygon points="102,164 84,186 108,214 116,192" fill="#3B0764" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <polygon points="138,164 156,186 132,214 124,192" fill="#3B0764" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+    <!-- PJU Gold/Purple Lapel Pin -->
+    <circle cx="147" cy="196" r="4" fill="#DDD6FE" stroke="#A855F7" stroke-width="1.5"/>
+    <!-- Neck -->
+    <rect x="106" y="138" width="28" height="32" rx="12" fill="#F4D1B8"/>
+    <path d="M106 150 Q120 160 134 150" fill="rgba(0,0,0,0.08)"/>
+    <!-- Ears -->
+    <circle cx="80" cy="108" r="8" fill="#F4D1B8"/>
+    <circle cx="160" cy="108" r="8" fill="#F4D1B8"/>
+    <!-- Head -->
+    <rect x="81" y="54" width="78" height="96" rx="38" fill="#F4D1B8"/>
+    <!-- Eyes & Brows -->
+    <path d="M94 94 Q102 90 110 94" stroke="#1F1A24" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M130 94 Q138 90 146 94" stroke="#1F1A24" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <circle cx="102" cy="104" r="3.5" fill="#1F1A24"/>
+    <circle cx="138" cy="104" r="3.5" fill="#1F1A24"/>
+    <circle cx="103.2" cy="102.8" r="1.1" fill="#FFFFFF"/>
+    <circle cx="139.2" cy="102.8" r="1.1" fill="#FFFFFF"/>
+    <!-- Soft Blush -->
+    <ellipse cx="94" cy="117" rx="7" ry="4" fill="#E88D8D" opacity="0.22"/>
+    <ellipse cx="146" cy="117" rx="7" ry="4" fill="#E88D8D" opacity="0.22"/>
+    <!-- Nose & Warm Smile -->
+    <path d="M120 106 L118 117 L123 118" stroke="rgba(0,0,0,0.18)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M108 128 Q120 137 132 128" stroke="#9D4E4E" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    
+        <g stroke="#2D1B4E" stroke-width="2.4" fill="rgba(255,255,255,0.18)">
+          <rect x="89" y="96" width="25" height="17" rx="5"/>
+          <rect x="126" y="96" width="25" height="17" rx="5"/>
+          <line x1="114" y1="104" x2="126" y2="104"/>
+        </g>
+    <path d="M76 92 C78 58 96 46 120 46 C144 46 162 58 164 92 C154 74 140 66 126 66 C110 66 90 74 76 92 Z" fill="#1F1A24"/>
+  </g>
+</svg>
