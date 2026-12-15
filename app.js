@@ -281,6 +281,17 @@ const PERSONNEL = [
 ];
 
 const STORAGE_KEY = 'pju_tcas70_applications_v1';
+const AUTH_SESSION_KEY = 'pju_auth_session_v1';
+const LOCAL_USERS_KEY = 'pju_local_users_v1';
+
+const DEMO_USER = {
+  prefix: 'นาย',
+  fullName: 'ต้นกล้า พ่อโจรักโลก',
+  citizenId: '1509900123456',
+  email: 'tonkla.pju@example.com',
+  phone: '089-123-4567',
+  school: 'โรงเรียนสันทรายวิทยาคม'
+};
 
 const SAMPLE_APPLICATION = {
   appId: 'PJU70-00001',
@@ -306,6 +317,7 @@ const SAMPLE_APPLICATION = {
 let selectedPortfolioFile = null;
 let cachedApplications = [];
 let apiAvailable = false;
+let currentUser = null;
 
 // =========================================================================
 // Initialize
@@ -316,6 +328,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFacultyFilters();
   renderPersonnel();
   initPersonnelControls();
+  initAuthSystem();
   initAdmissionForm();
   initPortalTabs();
   initModals();
@@ -406,6 +419,257 @@ function selectFacultyInForm(facultyName) {
   facSelect.value = facultyName;
   facSelect.dispatchEvent(new Event('change'));
   document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+  if (!currentUser) {
+    openAuthModal('login');
+  }
+}
+
+// =========================================================================
+// SWU-Style Applicant Auth System (Login / Sign Up / Session)
+// =========================================================================
+function initAuthSystem() {
+  // Restore session
+  try {
+    const saved = localStorage.getItem(AUTH_SESSION_KEY);
+    if (saved) currentUser = JSON.parse(saved);
+  } catch {}
+  syncAuthUI();
+
+  // Open auth modal triggers
+  document.getElementById('headerAuthBtn')?.addEventListener('click', () => openAuthModal('login'));
+  document.getElementById('heroAuthBtn')?.addEventListener('click', () => openAuthModal('signup'));
+  document.querySelectorAll('[data-open-auth]').forEach((btn) => {
+    btn.addEventListener('click', () => openAuthModal(btn.getAttribute('data-open-auth')));
+  });
+
+  // Gate "สมัครเข้าศึกษา" CTAs if not logged in
+  ['headerApplyBtn', 'heroApplyBtn'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', (e) => {
+      switchPortalTab('apply');
+      if (!currentUser) {
+        e.preventDefault();
+        document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+        openAuthModal('login');
+      }
+    });
+  });
+
+  // Switch tabs inside Auth Modal
+  document.querySelectorAll('[data-auth-tab]').forEach((tab) => {
+    tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
+  });
+
+  // Quick demo login buttons
+  document.getElementById('quickDemoLoginBtn')?.addEventListener('click', () => {
+    setLoggedInUser(DEMO_USER);
+  });
+  document.getElementById('modalDemoLoginBtn')?.addEventListener('click', () => {
+    document.getElementById('loginIdentifier').value = DEMO_USER.citizenId;
+    document.getElementById('loginPassword').value = 'pju123456';
+    setLoggedInUser(DEMO_USER);
+    closeAuthModal();
+  });
+
+  // Logout triggers
+  document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutUser);
+  document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutUser);
+
+  // Login submit
+  document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('loginErrorMsg');
+    errEl.classList.add('hidden');
+    const identifier = document.getElementById('loginIdentifier').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if (!identifier || !password) {
+      errEl.textContent = 'กรุณากรอกเลขประจำตัวประชาชน/อีเมล และรหัสผ่าน';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    if (apiAvailable) {
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          errEl.textContent = json.error || 'เข้าสู่ระบบไม่สำเร็จ';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        setLoggedInUser(json.user);
+        closeAuthModal();
+        return;
+      } catch {}
+    }
+
+    // Local fallback (GitHub Pages static mode)
+    const users = getLocalUsers();
+    const norm = identifier.toLowerCase();
+    const matched = users.find(
+      (u) => (u.email.toLowerCase() === norm || u.citizenId === identifier) && u.password === password
+    );
+    if (!matched) {
+      errEl.textContent = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง (ลองใช้บัญชีทดสอบ 1509900123456 / pju123456)';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    const { password: _pw, ...safeUser } = matched;
+    setLoggedInUser(safeUser);
+    closeAuthModal();
+  });
+
+  // Sign Up submit
+  document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('signupErrorMsg');
+    errEl.classList.add('hidden');
+
+    const payload = {
+      prefix: document.getElementById('suPrefix').value,
+      fullName: document.getElementById('suFullName').value.trim(),
+      citizenId: document.getElementById('suCitizenId').value.replace(/\D/g, ''),
+      phone: document.getElementById('suPhone').value.trim(),
+      email: document.getElementById('suEmail').value.trim().toLowerCase(),
+      school: document.getElementById('suSchool').value.trim(),
+      password: document.getElementById('suPassword').value
+    };
+
+    if (!payload.fullName || !payload.phone || !payload.email || !payload.school) {
+      errEl.textContent = 'กรุณากรอกข้อมูลการลงทะเบียนให้ครบถ้วน';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (payload.citizenId.length !== 13) {
+      errEl.textContent = 'เลขประจำตัวประชาชนต้องมี 13 หลัก';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    if (payload.password.length < 6) {
+      errEl.textContent = 'รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร';
+      errEl.classList.remove('hidden');
+      return;
+    }
+
+    if (apiAvailable) {
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          errEl.textContent = json.error || 'ลงทะเบียนไม่สำเร็จ';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        setLoggedInUser(json.user);
+        closeAuthModal();
+        e.target.reset();
+        return;
+      } catch {}
+    }
+
+    // Local fallback (GitHub Pages static mode)
+    const users = getLocalUsers();
+    if (users.some((u) => u.citizenId === payload.citizenId || u.email.toLowerCase() === payload.email)) {
+      errEl.textContent = 'เลขประจำตัวประชาชนหรืออีเมลนี้เคยลงทะเบียนแล้ว กรุณาเข้าสู่ระบบ';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    users.push(payload);
+    localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+    const { password: _pw, ...safeUser } = payload;
+    setLoggedInUser(safeUser);
+    closeAuthModal();
+    e.target.reset();
+  });
+}
+
+function getLocalUsers() {
+  try {
+    const raw = localStorage.getItem(LOCAL_USERS_KEY);
+    const list = raw ? JSON.parse(raw) : [];
+    if (!list.some((u) => u.citizenId === DEMO_USER.citizenId)) {
+      list.push({ ...DEMO_USER, password: 'pju123456' });
+      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(list));
+    }
+    return list;
+  } catch {
+    return [{ ...DEMO_USER, password: 'pju123456' }];
+  }
+}
+
+function openAuthModal(mode = 'login') {
+  switchAuthTab(mode);
+  document.getElementById('authModal').classList.remove('hidden');
+}
+
+function closeAuthModal() {
+  document.getElementById('authModal').classList.add('hidden');
+}
+
+function switchAuthTab(mode) {
+  const isLogin = mode === 'login';
+  document.getElementById('authTabLogin').classList.toggle('active', isLogin);
+  document.getElementById('authTabSignup').classList.toggle('active', !isLogin);
+  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
+  document.getElementById('signupForm').classList.toggle('hidden', isLogin);
+  document.getElementById('loginErrorMsg').classList.add('hidden');
+  document.getElementById('signupErrorMsg').classList.add('hidden');
+}
+
+function setLoggedInUser(user) {
+  currentUser = user;
+  localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(user));
+  syncAuthUI();
+}
+
+function logoutUser() {
+  currentUser = null;
+  localStorage.removeItem(AUTH_SESSION_KEY);
+  syncAuthUI();
+}
+
+function syncAuthUI() {
+  const headerAuthBtn = document.getElementById('headerAuthBtn');
+  const headerUserPill = document.getElementById('headerUserPill');
+  const headerUserName = document.getElementById('headerUserName');
+  const authGate = document.getElementById('admissionAuthGate');
+  const signedInBanner = document.getElementById('signedInBanner');
+  const admissionForm = document.getElementById('admissionForm');
+
+  if (currentUser) {
+    headerAuthBtn?.classList.add('hidden');
+    headerUserPill?.classList.remove('hidden');
+    if (headerUserName) headerUserName.textContent = `👤 ${currentUser.prefix}${currentUser.fullName}`;
+
+    authGate?.classList.add('hidden');
+    signedInBanner?.classList.remove('hidden');
+    admissionForm?.classList.remove('hidden');
+
+    document.getElementById('bannerUserName').textContent = `${currentUser.prefix}${currentUser.fullName}`;
+    document.getElementById('bannerUserMeta').textContent = ` (${currentUser.citizenId} · ${currentUser.school})`;
+
+    // Auto-fill application profile fields (like SWU Admission)
+    document.getElementById('appPrefix').value = currentUser.prefix || 'นาย';
+    document.getElementById('appFullName').value = currentUser.fullName || '';
+    document.getElementById('appCitizenId').value = currentUser.citizenId || '';
+    document.getElementById('appEmail').value = currentUser.email || '';
+    document.getElementById('appPhone').value = currentUser.phone || '';
+    document.getElementById('appSchool').value = currentUser.school || '';
+  } else {
+    headerAuthBtn?.classList.remove('hidden');
+    headerUserPill?.classList.add('hidden');
+    authGate?.classList.remove('hidden');
+    signedInBanner?.classList.add('hidden');
+    admissionForm?.classList.add('hidden');
+  }
 }
 
 // =========================================================================
@@ -1031,6 +1295,22 @@ function openReceiptModal(record) {
       <div><strong>เวลาที่ยื่นสมัคร:</strong> ${escapeHtml(record.submittedAt)}</div>
     </div>
 
+    <div class="payin-box">
+      <div class="payin-qr" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="58" height="58" fill="#2b0c4e">
+          <rect x="4" y="4" width="18" height="18" rx="2"/><rect x="8" y="8" width="10" height="10" fill="#fff"/><rect x="11" y="11" width="4" height="4"/>
+          <rect x="42" y="4" width="18" height="18" rx="2"/><rect x="46" y="8" width="10" height="10" fill="#fff"/><rect x="49" y="11" width="4" height="4"/>
+          <rect x="4" y="42" width="18" height="18" rx="2"/><rect x="8" y="46" width="10" height="10" fill="#fff"/><rect x="11" y="49" width="4" height="4"/>
+          <rect x="28" y="8" width="6" height="6"/><rect x="28" y="20" width="6" height="6"/><rect x="28" y="32" width="8" height="8"/>
+          <rect x="42" y="28" width="6" height="6"/><rect x="52" y="28" width="8" height="8"/><rect x="42" y="42" width="8" height="8"/><rect x="54" y="52" width="6" height="6"/>
+        </svg>
+      </div>
+      <div style="font-size:0.84rem; color:var(--ink-700);">
+        <strong style="color:var(--green-900); display:block;">ใบชำระค่าธรรมเนียมการสมัคร (Pay-in QR · 300 บาท)</strong>
+        <span>สแกนผ่าน Mobile Banking เพื่อยืนยันใบสมัครให้สมบูรณ์ (จำลองระบบรับสมัคร)</span>
+      </div>
+    </div>
+
     <div class="receipt-actions">
       <button type="button" class="btn btn-outline btn-sm" id="copyAppIdBtn">คัดลอกรหัสใบสมัคร</button>
       <button type="button" class="btn btn-primary btn-sm" id="goTrackAppBtn">ตรวจสอบสถานะทันที</button>
@@ -1058,11 +1338,13 @@ function openReceiptModal(record) {
 function initModals() {
   const pModal = document.getElementById('personnelModal');
   const rModal = document.getElementById('receiptModal');
+  const aModal = document.getElementById('authModal');
 
   document.getElementById('closePersonnelModal').addEventListener('click', () => pModal.classList.add('hidden'));
   document.getElementById('closeReceiptModal').addEventListener('click', () => rModal.classList.add('hidden'));
+  document.getElementById('closeAuthModal').addEventListener('click', () => aModal.classList.add('hidden'));
 
-  [pModal, rModal].forEach((modal) => {
+  [pModal, rModal, aModal].forEach((modal) => {
     modal.addEventListener('click', (e) => {
       if (e.target === modal) modal.classList.add('hidden');
     });
@@ -1072,6 +1354,7 @@ function initModals() {
     if (e.key === 'Escape') {
       pModal.classList.add('hidden');
       rModal.classList.add('hidden');
+      aModal.classList.add('hidden');
     }
   });
 }

@@ -1688,6 +1688,237 @@ button, input, select, textarea {
 }
 
 /* =========================================================================
+   SWU-Style Auth Gate, Modal & Pay-in Receipt
+   ========================================================================= */
+.user-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-100);
+  border: 1px solid var(--border-light);
+  padding: 5px 8px 5px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+.user-logout-btn {
+  border: none;
+  background: var(--green-700);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.user-logout-btn:hover {
+  background: var(--green-900);
+}
+
+.swu-steps-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.swu-step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-50);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--green-900);
+}
+
+.swu-step span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green-700);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+.auth-gate-card {
+  text-align: center;
+  background: linear-gradient(180deg, #faf8ff 0%, #f3eeff 100%);
+  border: 1.5px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 42px 28px;
+}
+
+.auth-gate-icon {
+  font-size: 2.6rem;
+  margin-bottom: 10px;
+}
+
+.auth-gate-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  color: var(--green-900);
+  margin-bottom: 10px;
+}
+
+.auth-gate-card p {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  font-size: 0.94rem;
+  color: var(--ink-500);
+}
+
+.auth-gate-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.auth-demo-hint {
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.signed-in-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--green-50);
+  border: 1.5px solid var(--green-500);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 26px;
+}
+
+.badge-auth-ok {
+  display: inline-block;
+  background: var(--green-700);
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-right: 8px;
+}
+
+.modal-auth {
+  max-width: 520px;
+}
+
+.auth-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.auth-modal-head h3 {
+  font-family: var(--font-heading);
+  font-size: 1.12rem;
+  color: var(--green-900);
+}
+
+.auth-modal-head p {
+  font-size: 0.82rem;
+  color: var(--ink-500);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--green-50);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.auth-tab {
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.auth-tab.active {
+  background: var(--green-700);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-helper-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.payin-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--green-50);
+  border: 1.5px dashed var(--green-500);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.payin-qr {
+  width: 74px;
+  height: 74px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .swu-steps-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* =========================================================================
    Footer
    ========================================================================= */
 .site-footer {

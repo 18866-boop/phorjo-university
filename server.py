@@ -5,10 +5,12 @@ Zero-dependency Python 3 server using built-in SQLite (100% free local DB)
 and Server-Sent Events (SSE) for real-time updates across all open tabs.
 """
 
+import hashlib
 import json
 import os
 import queue
 import random
+import secrets
 import sqlite3
 import threading
 from datetime import datetime
@@ -31,8 +33,55 @@ def get_db():
     return conn
 
 
+def hash_password(password, salt=None):
+    salt = salt or secrets.token_hex(16)
+    dk = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt.encode("utf-8"), 100000)
+    return f"{salt}${dk.hex()}"
+
+
+def verify_password(password, stored):
+    try:
+        salt, _ = stored.split("$", 1)
+        return secrets.compare_digest(hash_password(password, salt), stored)
+    except Exception:
+        return False
+
+
 def init_db():
     with get_db() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                prefix TEXT NOT NULL,
+                full_name TEXT NOT NULL,
+                citizen_id TEXT UNIQUE NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                phone TEXT NOT NULL,
+                school TEXT NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """
+        )
+        user_count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        if user_count == 0:
+            conn.execute(
+                """
+                INSERT INTO users (prefix, full_name, citizen_id, email, phone, school, password_hash, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    "นาย",
+                    "ต้นกล้า พ่อโจรักโลก",
+                    "1509900123456",
+                    "tonkla.pju@example.com",
+                    "089-123-4567",
+                    "โรงเรียนสันทรายวิทยาคม",
+                    hash_password("pju123456"),
+                    "15 ธ.ค. 2569 09:00 น.",
+                ),
+            )
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS applications (
@@ -227,8 +276,6 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        if parsed.path != "/api/applications":
-            return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -236,6 +283,77 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
             data = json.loads(raw.decode("utf-8"))
         except Exception:
             return self.send_json({"error": "Invalid JSON body"}, HTTPStatus.BAD_REQUEST)
+
+        if parsed.path == "/api/auth/signup":
+            required = ["prefix", "fullName", "citizenId", "email", "phone", "school", "password"]
+            missing = [k for k in required if not str(data.get(k, "")).strip()]
+            if missing:
+                return self.send_json({"error": "กรุณากรอกข้อมูลการลงทะเบียนให้ครบถ้วน"}, HTTPStatus.BAD_REQUEST)
+            citizen_id = "".join(ch for ch in str(data["citizenId"]) if ch.isdigit())
+            if len(citizen_id) != 13:
+                return self.send_json({"error": "เลขประจำตัวประชาชนต้องมี 13 หลัก"}, HTTPStatus.BAD_REQUEST)
+            if len(str(data["password"])) < 6:
+                return self.send_json({"error": "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร"}, HTTPStatus.BAD_REQUEST)
+            email = str(data["email"]).strip().lower()
+            created_at = datetime.now().strftime("%d/%m/%Y %H:%M น.")
+            try:
+                with get_db() as conn:
+                    conn.execute(
+                        """
+                        INSERT INTO users (prefix, full_name, citizen_id, email, phone, school, password_hash, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            data["prefix"],
+                            data["fullName"].strip(),
+                            citizen_id,
+                            email,
+                            data["phone"].strip(),
+                            data["school"].strip(),
+                            hash_password(str(data["password"])),
+                            created_at,
+                        ),
+                    )
+                    conn.commit()
+            except sqlite3.IntegrityError:
+                return self.send_json(
+                    {"error": "เลขประจำตัวประชาชนหรืออีเมลนี้เคยลงทะเบียนแล้ว กรุณาเข้าสู่ระบบ"},
+                    HTTPStatus.CONFLICT,
+                )
+            user_obj = {
+                "prefix": data["prefix"],
+                "fullName": data["fullName"].strip(),
+                "citizenId": citizen_id,
+                "email": email,
+                "phone": data["phone"].strip(),
+                "school": data["school"].strip(),
+            }
+            return self.send_json({"user": user_obj}, HTTPStatus.CREATED)
+
+        if parsed.path == "/api/auth/login":
+            identifier = str(data.get("identifier", "")).strip().lower()
+            password = str(data.get("password", ""))
+            if not identifier or not password:
+                return self.send_json({"error": "กรุณากรอกเลขบัตรประชาชน/อีเมล และรหัสผ่าน"}, HTTPStatus.BAD_REQUEST)
+            with get_db() as conn:
+                row = conn.execute(
+                    "SELECT * FROM users WHERE LOWER(email) = ? OR citizen_id = ?",
+                    (identifier, identifier),
+                ).fetchone()
+            if not row or not verify_password(password, row["password_hash"]):
+                return self.send_json({"error": "ข้อมูลเข้าสู่ระบบหรือรหัสผ่านไม่ถูกต้อง"}, HTTPStatus.UNAUTHORIZED)
+            user_obj = {
+                "prefix": row["prefix"],
+                "fullName": row["full_name"],
+                "citizenId": row["citizen_id"],
+                "email": row["email"],
+                "phone": row["phone"],
+                "school": row["school"],
+            }
+            return self.send_json({"user": user_obj})
+
+        if parsed.path != "/api/applications":
+            return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
 
         required = ["round", "faculty", "major", "prefix", "fullName", "citizenId", "email", "phone", "gpax", "school"]
         missing = [k for k in required if not str(data.get(k, "")).strip()]
