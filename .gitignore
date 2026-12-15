@@ -1,0 +1,7 @@
+# Local SQLite database & Python cache
+phorjo_admissions.db
+*.db
+__pycache__/
+*.pyc
+.DS_Store
+.env

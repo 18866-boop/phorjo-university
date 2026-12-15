@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""
+Phorjo University (มหาวิทยาลัยพ่อโจ) — Real-Time Admission Server
+Zero-dependency Python 3 server using built-in SQLite (100% free local DB)
+and Server-Sent Events (SSE) for real-time updates across all open tabs.
+"""
+
+import json
+import os
+import queue
+import random
+import sqlite3
+import threading
+from datetime import datetime
+from http import HTTPStatus
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_PATH = os.path.join(BASE_DIR, "phorjo_admissions.db")
+PORT = int(os.environ.get("PORT", "8765"))
+
+# Connected SSE clients for real-time broadcast
+sse_clients = []
+sse_lock = threading.Lock()
+
+
+def get_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db():
+    with get_db() as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS applications (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                app_id TEXT UNIQUE NOT NULL,
+                round TEXT NOT NULL,
+                faculty TEXT NOT NULL,
+                major TEXT NOT NULL,
+                prefix TEXT NOT NULL,
+                full_name TEXT NOT NULL,
+                citizen_id TEXT NOT NULL,
+                email TEXT NOT NULL,
+                phone TEXT NOT NULL,
+                gpax TEXT NOT NULL,
+                school TEXT NOT NULL,
+                scholarship TEXT,
+                portfolio_file_name TEXT,
+                portfolio_file_size TEXT,
+                portfolio_url TEXT,
+                statement TEXT,
+                submitted_at TEXT NOT NULL,
+                stage INTEGER NOT NULL DEFAULT 1
+            )
+            """
+        )
+        count = conn.execute("SELECT COUNT(*) FROM applications").fetchone()[0]
+        if count == 0:
+            samples = [
+                (
+                    "PJU70-00001",
+                    "รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)",
+                    "คณะเกษตรนวัตกรรมและอาหาร",
+                    "เกษตรแม่นยำและสมาร์ทฟาร์ม (วท.บ.)",
+                    "นาย",
+                    "ต้นกล้า พ่อโจรักษ์โลก",
+                    "1509900123456",
+                    "tonkla.pju@example.com",
+                    "089-123-4567",
+                    "3.68",
+                    "โรงเรียนสันทรายวิทยาคม",
+                    "ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)",
+                    "Portfolio_Tonkla_SmartFarm.pdf",
+                    "4.2 MB",
+                    "https://drive.google.com/example-portfolio",
+                    "มีความสนใจด้านเซนเซอร์เกษตรอัจฉริยะและเคยทำโครงงานโรงเรือนควบคุมความชื้นอัตโนมัติ",
+                    "15 ธ.ค. 2569 09:00 น.",
+                    2,
+                ),
+                (
+                    "PJU70-00002",
+                    "รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)",
+                    "คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล",
+                    "วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (วท.บ.)",
+                    "นางสาว",
+                    "ปภาดา โค้ดสร้างอนาคต",
+                    "1509900654321",
+                    "papada.dev@example.com",
+                    "081-555-2026",
+                    "3.89",
+                    "โรงเรียนยุพราชวิทยาลัย",
+                    "ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)",
+                    "Portfolio_Papada_AI.pdf",
+                    "3.1 MB",
+                    "https://github.com/papada-demo",
+                    "พัฒนาเว็บแอปตรวจโรคใบข้าวด้วย AI และชนะเลิศการแข่งขันโครงงานคอมพิวเตอร์ภาคเหนือ",
+                    "15 ธ.ค. 2569 09:05 น.",
+                    3,
+                ),
+            ]
+            conn.executemany(
+                """
+                INSERT INTO applications (
+                    app_id, round, faculty, major, prefix, full_name, citizen_id,
+                    email, phone, gpax, school, scholarship, portfolio_file_name,
+                    portfolio_file_size, portfolio_url, statement, submitted_at, stage
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                samples,
+            )
+            conn.commit()
+
+
+def row_to_dict(row):
+    return {
+        "appId": row["app_id"],
+        "round": row["round"],
+        "faculty": row["faculty"],
+        "major": row["major"],
+        "prefix": row["prefix"],
+        "fullName": row["full_name"],
+        "citizenId": row["citizen_id"],
+        "email": row["email"],
+        "phone": row["phone"],
+        "gpax": row["gpax"],
+        "school": row["school"],
+        "scholarship": row["scholarship"] or "ไม่ขอรับทุน",
+        "portfolioFileName": row["portfolio_file_name"] or "-",
+        "portfolioFileSize": row["portfolio_file_size"] or "-",
+        "portfolioUrl": row["portfolio_url"] or "",
+        "statement": row["statement"] or "",
+        "submittedAt": row["submitted_at"],
+        "stage": row["stage"],
+    }
+
+
+def broadcast_event(event_type, payload):
+    message = f"event: {event_type}\ndata: {json.dumps(payload, ensure_ascii=False)}\n\n"
+    dead = []
+    with sse_lock:
+        for q in sse_clients:
+            try:
+                q.put_nowait(message)
+            except queue.Full:
+                dead.append(q)
+        for q in dead:
+            if q in sse_clients:
+                sse_clients.remove(q)
+
+
+class PhorjoHandler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=BASE_DIR, **kwargs)
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+    def send_json(self, data, status=HTTPStatus.OK):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+
+        if path == "/api/health":
+            return self.send_json({"ok": True, "database": "SQLite (Free Local DB)"})
+
+        if path == "/api/applications":
+            with get_db() as conn:
+                rows = conn.execute(
+                    "SELECT * FROM applications ORDER BY id DESC"
+                ).fetchall()
+            return self.send_json({"applications": [row_to_dict(r) for r in rows]})
+
+        if path.startswith("/api/applications/"):
+            key = path.split("/api/applications/", 1)[1].strip()
+            with get_db() as conn:
+                row = conn.execute(
+                    "SELECT * FROM applications WHERE UPPER(app_id) = UPPER(?) OR citizen_id = ?",
+                    (key, key),
+                ).fetchone()
+            if not row:
+                return self.send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)
+            return self.send_json({"application": row_to_dict(row)})
+
+        if path == "/api/events":
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+            self.send_header("Connection", "keep-alive")
+            self.send_header("X-Accel-Buffering", "no")
+            self.end_headers()
+
+            client_q = queue.Queue(maxsize=50)
+            with sse_lock:
+                sse_clients.append(client_q)
+
+            try:
+                self.wfile.write(b"event: connected\ndata: {\"status\":\"live\"}\n\n")
+                self.wfile.flush()
+                while True:
+                    try:
+                        msg = client_q.get(timeout=20)
+                        self.wfile.write(msg.encode("utf-8"))
+                        self.wfile.flush()
+                    except queue.Empty:
+                        self.wfile.write(b": keepalive\n\n")
+                        self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                pass
+            finally:
+                with sse_lock:
+                    if client_q in sse_clients:
+                        sse_clients.remove(client_q)
+            return
+
+        return super().do_GET()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        if parsed.path != "/api/applications":
+            return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
+
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length)
+            data = json.loads(raw.decode("utf-8"))
+        except Exception:
+            return self.send_json({"error": "Invalid JSON body"}, HTTPStatus.BAD_REQUEST)
+
+        required = ["round", "faculty", "major", "prefix", "fullName", "citizenId", "email", "phone", "gpax", "school"]
+        missing = [k for k in required if not str(data.get(k, "")).strip()]
+        if missing:
+            return self.send_json({"error": f"Missing required fields: {', '.join(missing)}"}, HTTPStatus.BAD_REQUEST)
+
+        submitted_at = data.get("submittedAt") or datetime.now().strftime("%d/%m/%Y %H:%M น.")
+
+        with get_db() as conn:
+            # Generate unique PJU70-XXXXX code
+            app_id = None
+            for _ in range(20):
+                candidate = f"PJU70-{random.randint(10000, 99999)}"
+                exists = conn.execute("SELECT 1 FROM applications WHERE app_id = ?", (candidate,)).fetchone()
+                if not exists:
+                    app_id = candidate
+                    break
+
+            conn.execute(
+                """
+                INSERT INTO applications (
+                    app_id, round, faculty, major, prefix, full_name, citizen_id,
+                    email, phone, gpax, school, scholarship, portfolio_file_name,
+                    portfolio_file_size, portfolio_url, statement, submitted_at, stage
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+                """,
+                (
+                    app_id,
+                    data["round"],
+                    data["faculty"],
+                    data["major"],
+                    data["prefix"],
+                    data["fullName"].strip(),
+                    data["citizenId"].strip(),
+                    data["email"].strip(),
+                    data["phone"].strip(),
+                    str(data["gpax"]).strip(),
+                    data["school"].strip(),
+                    data.get("scholarship", "ไม่ขอรับทุน"),
+                    data.get("portfolioFileName", "แนบผ่านลิงก์ผลงานออนไลน์"),
+                    data.get("portfolioFileSize", "-"),
+                    data.get("portfolioUrl", ""),
+                    data.get("statement", ""),
+                    submitted_at,
+                ),
+            )
+            conn.commit()
+            row = conn.execute("SELECT * FROM applications WHERE app_id = ?", (app_id,)).fetchone()
+
+        record = row_to_dict(row)
+        broadcast_event("application_created", record)
+        return self.send_json({"application": record}, HTTPStatus.CREATED)
+
+    def do_PATCH(self):
+        parsed = urlparse(self.path)
+        if not parsed.path.startswith("/api/applications/") or not parsed.path.endswith("/stage"):
+            return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
+
+        app_id = parsed.path[len("/api/applications/") : -len("/stage")].strip("/")
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            data = json.loads(self.rfile.read(length).decode("utf-8"))
+            stage = int(data.get("stage", 1))
+            if stage < 1 or stage > 4:
+                raise ValueError("Invalid stage")
+        except Exception:
+            return self.send_json({"error": "Invalid stage (must be 1-4)"}, HTTPStatus.BAD_REQUEST)
+
+        with get_db() as conn:
+            cur = conn.execute("UPDATE applications SET stage = ? WHERE app_id = ?", (stage, app_id))
+            conn.commit()
+            if cur.rowcount == 0:
+                return self.send_json({"error": "Application not found"}, HTTPStatus.NOT_FOUND)
+            row = conn.execute("SELECT * FROM applications WHERE app_id = ?", (app_id,)).fetchone()
+
+        record = row_to_dict(row)
+        broadcast_event("application_updated", record)
+        return self.send_json({"application": record})
+
+
+if __name__ == "__main__":
+    init_db()
+    server = ThreadingHTTPServer(("0.0.0.0", PORT), PhorjoHandler)
+    print(f"Phorjo University Real-Time Server running at http://localhost:{PORT}")
+    print(f"SQLite Database: {DB_PATH}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        server.server_close()
