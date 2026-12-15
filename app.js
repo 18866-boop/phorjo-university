@@ -1,5 +1,7 @@
 /* =========================================================================
-   Phorjo University (มหาวิทยาลัยพ่อโจ) — Interactive Portal Script
+   Phorjo University (มหาวิทยาลัยพ่อโจ) — Multi-Page Portal Script
+   Supports: home, faculties, personnel, admission, teacher
+   Works with SQLite Realtime API (server.py) AND GitHub Pages (localStorage)
    ========================================================================= */
 
 const FACULTIES = [
@@ -123,165 +125,106 @@ const FACULTIES = [
 
 const PERSONNEL = [
   {
-    id: 'p1',
-    initials: 'พจ',
-    color: 'linear-gradient(135deg, #3b0764, #6d28d9)',
-    name: 'ศ.ดร.พ่อโจ ภักดีเกษตร',
-    role: 'อธิการบดีมหาวิทยาลัยพ่อโจ',
-    dept: 'คณะผู้บริหาร',
+    id: 'p1', initials: 'พจ', color: 'linear-gradient(135deg, #3b0764, #6d28d9)',
+    name: 'ศ.ดร.พ่อโจ ภักดีเกษตร', role: 'อธิการบดีมหาวิทยาลัยพ่อโจ', dept: 'คณะผู้บริหาร',
     expertise: 'นโยบายเกษตรยั่งยืน การบริหารอุดมศึกษา และนวัตกรรมสีเขียว',
     education: 'Ph.D. in Agricultural Systems, Kyoto University, Japan',
-    email: 'president@pju.ac.th',
-    office: 'อาคารสำนักงานอธิการบดี ชั้น 5 ห้อง 501',
+    email: 'president@pju.ac.th', office: 'อาคารสำนักงานอธิการบดี ชั้น 5 ห้อง 501',
     bio: 'ผู้ริเริ่มก่อตั้งมหาวิทยาลัยพ่อโจด้วยวิสัยทัศน์สร้างมหาวิทยาลัยนักปฏิบัติที่ทันสมัย ผสมผสานภูมิปัญญาเกษตรไทยกับเทคโนโลยีโลกยุคใหม่'
   },
   {
-    id: 'p2',
-    initials: 'วพ',
-    color: 'linear-gradient(135deg, #4c1d95, #7c3aed)',
-    name: 'รศ.ดร.วิภาดา พัฒนากูล',
-    role: 'รองอธิการบดีฝ่ายวิชาการและรับสมัคร',
-    dept: 'คณะผู้บริหาร',
+    id: 'p2', initials: 'วพ', color: 'linear-gradient(135deg, #4c1d95, #7c3aed)',
+    name: 'รศ.ดร.วิภาดา พัฒนากูล', role: 'รองอธิการบดีฝ่ายวิชาการและรับสมัคร', dept: 'คณะผู้บริหาร',
     expertise: 'การพัฒนาหลักสูตรยุคใหม่ ระบบ TCAS และการเรียนรู้เชิงปฏิบัติ',
     education: 'Ph.D. in Higher Education Innovation, University of Melbourne',
-    email: 'academic@pju.ac.th',
-    office: 'อาคารอำนวยการ ชั้น 3 ห้อง 304',
+    email: 'academic@pju.ac.th', office: 'อาคารอำนวยการ ชั้น 3 ห้อง 304',
     bio: 'ดูแลมาตรฐานหลักสูตรทั้ง 8 คณะ และกำกับดูแลระบบการรับสมัครนักศึกษา TCAS เพื่อเปิดโอกาสทางการศึกษาอย่างเท่าเทียม'
   },
   {
-    id: 'p3',
-    initials: 'สช',
-    color: 'linear-gradient(135deg, #581c87, #8b5cf6)',
-    name: 'ผศ.ดร.สมชาย ใจสะอาด',
-    role: 'รองอธิการบดีฝ่ายวิจัยและนวัตกรรมสีเขียว',
-    dept: 'คณะผู้บริหาร',
+    id: 'p3', initials: 'สช', color: 'linear-gradient(135deg, #581c87, #8b5cf6)',
+    name: 'ผศ.ดร.สมชาย ใจสะอาด', role: 'รองอธิการบดีฝ่ายวิจัยและนวัตกรรมสีเขียว', dept: 'คณะผู้บริหาร',
     expertise: 'เกษตรแม่นยำ IoT ในแปลงปลูก และเศรษฐกิจชีวภาพหมุนเวียน',
     education: 'Ph.D. in Precision Agriculture, Wageningen University, Netherlands',
-    email: 'research@pju.ac.th',
-    office: 'อาคารศูนย์นวัตกรรมพ่อโจ ชั้น 2',
+    email: 'research@pju.ac.th', office: 'อาคารศูนย์นวัตกรรมพ่อโจ ชั้น 2',
     bio: 'ผู้นำโครงการ Smart Farm 1,200 ไร่ และผลักดันงานวิจัยของนักศึกษาสู่สตาร์ทอัพเกษตรจริง'
   },
   {
-    id: 'p4',
-    initials: 'กน',
-    color: 'linear-gradient(135deg, #5b21b6, #9333ea)',
-    name: 'รศ.ดร.กนกพร ศรีล้านนา',
-    role: 'คณบดีคณะเกษตรนวัตกรรมและอาหาร',
-    dept: 'เกษตรนวัตกรรม',
+    id: 'p4', initials: 'กน', color: 'linear-gradient(135deg, #5b21b6, #9333ea)',
+    name: 'รศ.ดร.กนกพร ศรีล้านนา', role: 'คณบดีคณะเกษตรนวัตกรรมและอาหาร', dept: 'เกษตรนวัตกรรม',
     expertise: 'การปรับปรุงพันธุ์พืชเมืองหนาว และเทคโนโลยีแปรรูปอาหารฟังก์ชัน',
     education: 'Ph.D. in Plant Science, UC Davis, USA',
-    email: 'kanokporn@pju.ac.th',
-    office: 'อาคารเกษตรนวัตกรรม ห้อง 201',
+    email: 'dean.agro@pju.ac.th', office: 'อาคารเกษตรนวัตกรรม ห้อง 201',
     bio: 'นักวิจัยดีเด่นด้านพืชเศรษฐกิจภาคเหนือ ที่ปรึกษาโครงการโรงเรือนอัจฉริยะและห้องแล็บอาหารปลอดภัย'
   },
   {
-    id: 'p5',
-    initials: 'ธน',
-    color: 'linear-gradient(135deg, #312e81, #6366f1)',
-    name: 'ผศ.ดร.ธนกฤต เทพดิจิทัล',
-    role: 'คณบดีคณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
-    dept: 'วิทย์-ดิจิทัล',
+    id: 'p5', initials: 'ธน', color: 'linear-gradient(135deg, #312e81, #6366f1)',
+    name: 'ผศ.ดร.ธนกฤต เทพดิจิทัล', role: 'คณบดีคณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล', dept: 'วิทย์-ดิจิทัล',
     expertise: 'Artificial Intelligence, Computer Vision และ Data Science',
     education: 'Ph.D. in Computer Science, Imperial College London',
-    email: 'thanakrit@pju.ac.th',
-    office: 'อาคารเทคโนโลยีดิจิทัล ชั้น 4 ห้อง 402',
+    email: 'thanakrit@pju.ac.th', office: 'อาคารเทคโนโลยีดิจิทัล ชั้น 4 ห้อง 402',
     bio: 'ผู้พัฒนาแพลตฟอร์ม AI วิเคราะห์โรคพืชและอาจารย์ที่ปรึกษาชมรมเขียนโปรแกรมและ Hackathon ของมหาวิทยาลัย'
   },
   {
-    id: 'p6',
-    initials: 'ปว',
-    color: 'linear-gradient(135deg, #6b21a8, #a855f7)',
-    name: 'รศ.ดร.ปวีณ วิศวกรรักษ์',
-    role: 'คณบดีคณะวิศวกรรมศาสตร์และอุตสาหกรรมเกษตร',
-    dept: 'วิศวกรรมศาสตร์',
+    id: 'p6', initials: 'ปว', color: 'linear-gradient(135deg, #6b21a8, #a855f7)',
+    name: 'รศ.ดร.ปวีณ วิศวกรรักษ์', role: 'คณบดีคณะวิศวกรรมศาสตร์และอุตสาหกรรมเกษตร', dept: 'วิศวกรรมศาสตร์',
     expertise: 'หุ่นยนต์เกษตรอัตโนมัติ โดรนพ่นสารแม่นยำ และระบบควบคุมอัจฉริยะ',
     education: 'Ph.D. in Robotics Engineering, Tokyo Institute of Technology',
-    email: 'paween@pju.ac.th',
-    office: 'อาคารปฏิบัติการวิศวกรรม ห้อง 105',
+    email: 'paween@pju.ac.th', office: 'อาคารปฏิบัติการวิศวกรรม ห้อง 105',
     bio: 'โค้ชทีมนักศึกษาพ่อโจเจ้าของรางวัลชนะเลิศโดรนเกษตรอัตโนมัติระดับอาเซียน'
   },
   {
-    id: 'p7',
-    initials: 'นภ',
-    color: 'linear-gradient(135deg, #701a75, #a21caf)',
-    name: 'ผศ.ดร.นภัสสร การค้าเจริญ',
-    role: 'คณบดีคณะบริหารธุรกิจและการประกอบการ',
-    dept: 'บริหารธุรกิจ',
+    id: 'p7', initials: 'นภ', color: 'linear-gradient(135deg, #701a75, #a21caf)',
+    name: 'ผศ.ดร.นภัสสร การค้าเจริญ', role: 'คณบดีคณะบริหารธุรกิจและการประกอบการ', dept: 'บริหารธุรกิจ',
     expertise: 'สตาร์ทอัพเกษตร การตลาดดิจิทัล และการสร้างแบรนด์ชุมชนสู่ตลาดโลก',
     education: 'Ph.D. in Business Administration, Chulalongkorn University',
-    email: 'napassorn@pju.ac.th',
-    office: 'อาคารบริหารธุรกิจ ชั้น 3 ห้อง 301',
+    email: 'napassorn@pju.ac.th', office: 'อาคารบริหารธุรกิจ ชั้น 3 ห้อง 301',
     bio: 'ผลักดันโครงการ Phorjo Startup Incubator ช่วยให้นักศึกษาสร้างธุรกิจจริงตั้งแต่ยังเรียนไม่จบ'
   },
   {
-    id: 'p8',
-    initials: 'อภ',
-    color: 'linear-gradient(135deg, #4338ca, #7c3aed)',
-    name: 'อ.ดร.อภิวัฒน์ ปฐพีรักษ์',
-    role: 'อาจารย์ประจำสาขาเกษตรแม่นยำและสมาร์ทฟาร์ม',
-    dept: 'เกษตรนวัตกรรม',
+    id: 'p8', initials: 'อภ', color: 'linear-gradient(135deg, #4338ca, #7c3aed)',
+    name: 'อ.ดร.อภิวัฒน์ ปฐพีรักษ์', role: 'อาจารย์ประจำสาขาเกษตรแม่นยำและสมาร์ทฟาร์ม', dept: 'เกษตรนวัตกรรม',
     expertise: 'ระบบน้ำอัจฉริยะ Hydroponics และเซนเซอร์วิเคราะห์ดิน',
     education: 'ปร.ด. เกษตรศาสตร์, มหาวิทยาลัยเกษตรศาสตร์',
-    email: 'apiwat@pju.ac.th',
-    office: 'ศูนย์เรียนรู้โรงเรือนอัจฉริยะ ห้อง 102',
+    email: 'apiwat@pju.ac.th', office: 'ศูนย์เรียนรู้โรงเรือนอัจฉริยะ ห้อง 102',
     bio: 'อาจารย์สายลงมือปฏิบัติที่พานักศึกษาสร้างโรงเรือนควบคุมผ่านมือถือด้วยงบประมาณที่เกษตรกรจับต้องได้'
   },
   {
-    id: 'p9',
-    initials: 'ชญ',
-    color: 'linear-gradient(135deg, #3b0764, #7e22ce)',
-    name: 'อ.ชญานิศ โค้ดสร้างสรรค์',
-    role: 'อาจารย์ประจำสาขาวิทยาการคอมพิวเตอร์และ AI',
-    dept: 'วิทย์-ดิจิทัล',
+    id: 'p9', initials: 'ชญ', color: 'linear-gradient(135deg, #3b0764, #7e22ce)',
+    name: 'อ.ชญานิศ โค้ดสร้างสรรค์', role: 'อาจารย์ประจำสาขาวิทยาการคอมพิวเตอร์และ AI', dept: 'วิทย์-ดิจิทัล',
     expertise: 'Full-Stack Web Development, UX/UI Design และ Cloud Systems',
     education: 'วท.ม. วิทยาการคอมพิวเตอร์, มหาวิทยาลัยเชียงใหม่',
-    email: 'chayanis@pju.ac.th',
-    office: 'อาคารเทคโนโลยีดิจิทัล ชั้น 3 ห้อง 310',
-    bio: 'ผู้ดูแลรายวิชาพัฒนาเว็บและแอปพลิเคชัน พร้อมให้คำปรึกษาน้องๆ ที่เตรียมยื่นพอร์ตสายไอที'
+    email: 'teacher@pju.ac.th', office: 'อาคารเทคโนโลยีดิจิทัล ชั้น 3 ห้อง 310',
+    bio: 'กรรมการตรวจพอร์ตโฟลิโอและอาจารย์ผู้ดูแลรายวิชาพัฒนาเว็บและแอปพลิเคชัน'
   },
   {
-    id: 'p10',
-    initials: 'กษ',
-    color: 'linear-gradient(135deg, #4c1d95, #9333ea)',
-    name: 'ผศ.กษิดิศ กลไกนวัตกรรม',
-    role: 'หัวหน้าสาขาวิศวกรรมพลังงานและระบบอัตโนมัติ',
-    dept: 'วิศวกรรมศาสตร์',
+    id: 'p10', initials: 'กษ', color: 'linear-gradient(135deg, #4c1d95, #9333ea)',
+    name: 'ผศ.กษิดิศ กลไกนวัตกรรม', role: 'หัวหน้าสาขาวิศวกรรมพลังงานและระบบอัตโนมัติ', dept: 'วิศวกรรมศาสตร์',
     expertise: 'โซลาร์เซลล์เพื่อการเกษตร Microgrid และระบบประหยัดพลังงาน',
     education: 'วศ.ม. วิศวกรรมไฟฟ้า, มจธ.',
-    email: 'kasidit@pju.ac.th',
-    office: 'อาคารปฏิบัติการวิศวกรรม ห้อง 208',
+    email: 'kasidit@pju.ac.th', office: 'อาคารปฏิบัติการวิศวกรรม ห้อง 208',
     bio: 'เชี่ยวชาญการออกแบบระบบพลังงานสะอาดสำหรับฟาร์มและชุมชนต้นแบบปลอดคาร์บอน'
   },
   {
-    id: 'p11',
-    initials: 'มธ',
-    color: 'linear-gradient(135deg, #581c87, #a855f7)',
-    name: 'อ.เมธาวี การตลาดใหม่',
-    role: 'อาจารย์ประจำสาขาการตลาดดิจิทัลและอีคอมเมิร์ซ',
-    dept: 'บริหารธุรกิจ',
+    id: 'p11', initials: 'มธ', color: 'linear-gradient(135deg, #581c87, #a855f7)',
+    name: 'อ.เมธาวี การตลาดใหม่', role: 'อาจารย์ประจำสาขาการตลาดดิจิทัลและอีคอมเมิร์ซ', dept: 'บริหารธุรกิจ',
     expertise: 'Content Marketing, Live Commerce และ Digital Branding',
     education: 'บธ.ม. การตลาด, มหาวิทยาลัยธรรมศาสตร์',
-    email: 'methawee@pju.ac.th',
-    office: 'อาคารบริหารธุรกิจ ชั้น 2 ห้อง 212',
+    email: 'methawee@pju.ac.th', office: 'อาคารบริหารธุรกิจ ชั้น 2 ห้อง 212',
     bio: 'ที่ปรึกษาด้านการขายออนไลน์และปั้นแบรนด์สินค้าเกษตรอินทรีย์ของนักศึกษาพ่อโจ'
   },
   {
-    id: 'p12',
-    initials: 'พช',
-    color: 'linear-gradient(135deg, #2b0c4e, #7c3aed)',
-    name: 'คุณพัชรี ยินดีต้อนรับ',
-    role: 'หัวหน้างานรับสมัครนักศึกษาและแนะแนว (TCAS)',
-    dept: 'งานรับสมัครและทะเบียน',
+    id: 'p12', initials: 'พช', color: 'linear-gradient(135deg, #2b0c4e, #7c3aed)',
+    name: 'คุณพัชรี ยินดีต้อนรับ', role: 'หัวหน้างานรับสมัครนักศึกษาและแนะแนว (TCAS)', dept: 'งานรับสมัครและทะเบียน',
     expertise: 'การยื่นพอร์ต TCAS 70 การเทียบโอนหน่วยกิต และทุนการศึกษา',
     education: 'ศศ.ม. การบริหารการศึกษา, มหาวิทยาลัยเชียงใหม่',
-    email: 'admission@pju.ac.th',
-    office: 'สำนักบริหารและพัฒนาวิชาการ ชั้น 1 เคาน์เตอร์รับสมัคร',
+    email: 'admission@pju.ac.th', office: 'สำนักบริหารและพัฒนาวิชาการ ชั้น 1 เคาน์เตอร์รับสมัคร',
     bio: 'พร้อมตอบทุกคำถามเรื่องเกณฑ์การรับสมัคร การจัดทำแฟ้มสะสมผลงาน และการขอรับทุนการศึกษาของมหาวิทยาลัยพ่อโจ'
   }
 ];
 
 const STORAGE_KEY = 'pju_tcas70_applications_v1';
 const AUTH_SESSION_KEY = 'pju_auth_session_v1';
+const TEACHER_SESSION_KEY = 'pju_teacher_session_v1';
 const LOCAL_USERS_KEY = 'pju_local_users_v1';
 
 const DEMO_USER = {
@@ -293,46 +236,142 @@ const DEMO_USER = {
   school: 'โรงเรียนสันทรายวิทยาคม'
 };
 
-const SAMPLE_APPLICATION = {
-  appId: 'PJU70-00001',
-  round: 'รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)',
-  faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
-  major: 'เกษตรแม่นยำและสมาร์ทฟาร์ม (วท.บ.)',
-  prefix: 'นาย',
-  fullName: 'ต้นกล้า พ่อโจรักษ์โลก',
-  citizenId: '1509900123456',
-  email: 'tonkla.pju@example.com',
-  phone: '089-123-4567',
-  gpax: '3.68',
-  school: 'โรงเรียนสันทรายวิทยาคม',
-  scholarship: 'ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)',
-  portfolioFileName: 'Portfolio_Tonkla_SmartFarm.pdf',
-  portfolioFileSize: '4.2 MB',
-  portfolioUrl: 'https://drive.google.com/example-portfolio',
-  statement: 'มีความสนใจด้านเซนเซอร์เกษตรอัจฉริยะและเคยทำโครงงานโรงเรือนควบคุมความชื้นอัตโนมัติระดับโรงเรียน',
-  submittedAt: '15 ธ.ค. 2569 09:00 น.',
-  stage: 2 // 1: รับใบสมัครแล้ว, 2: กำลังตรวจพอร์ต, 3: ประกาศผลสัมภาษณ์, 4: ยืนยันสิทธิ์
+const LOCAL_TEACHERS = [
+  {
+    staffCode: 'TCH-001',
+    name: 'อ.ชญานิศ โค้ดสร้างสรรค์',
+    role: 'กรรมการตรวจพอร์ตโฟลิโอ',
+    faculty: 'คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
+    email: 'teacher@pju.ac.th',
+    password: 'teacher123'
+  },
+  {
+    staffCode: 'ADM-001',
+    name: 'คุณพัชรี ยินดีต้อนรับ',
+    role: 'หัวหน้างานรับสมัครนักศึกษา (TCAS)',
+    faculty: 'สำนักบริหารและพัฒนาวิชาการ',
+    email: 'admission@pju.ac.th',
+    password: 'admin123'
+  },
+  {
+    staffCode: 'DEAN-001',
+    name: 'รศ.ดร.กนกพร ศรีล้านนา',
+    role: 'คณบดีคณะเกษตรนวัตกรรมและอาหาร',
+    faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
+    email: 'dean.agro@pju.ac.th',
+    password: 'dean123'
+  }
+];
+
+const SAMPLE_APPLICATIONS = [
+  {
+    appId: 'PJU70-00001',
+    round: 'รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)',
+    faculty: 'คณะเกษตรนวัตกรรมและอาหาร',
+    major: 'เกษตรแม่นยำและสมาร์ทฟาร์ม (วท.บ.)',
+    prefix: 'นาย',
+    fullName: 'ต้นกล้า พ่อโจรักโลก',
+    citizenId: '1509900123456',
+    email: 'tonkla.pju@example.com',
+    phone: '089-123-4567',
+    gpax: '3.68',
+    school: 'โรงเรียนสันทรายวิทยาคม',
+    scholarship: 'ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)',
+    portfolioFileName: 'Portfolio_Tonkla_SmartFarm.pdf',
+    portfolioFileSize: '4.2 MB',
+    portfolioDataUrl: '',
+    portfolioUrl: 'https://drive.google.com/example-portfolio',
+    statement: 'มีความสนใจด้านเซนเซอร์เกษตรอัจฉริยะและเคยทำโครงงานโรงเรือนควบคุมความชื้นอัตโนมัติระดับโรงเรียน',
+    submittedAt: '15 ธ.ค. 2569 09:00 น.',
+    stage: 2,
+    reviewScore: 88,
+    reviewNote: 'โครงงานสมาร์ทฟาร์มมีรายละเอียดครบถ้วน เหมาะสมเข้าสัมภาษณ์',
+    reviewedBy: 'รศ.ดร.กนกพร ศรีล้านนา'
+  },
+  {
+    appId: 'PJU70-00002',
+    round: 'รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)',
+    faculty: 'คณะวิทยาศาสตร์และเทคโนโลยีดิจิทัล',
+    major: 'วิทยาการคอมพิวเตอร์และปัญญาประดิษฐ์ (วท.บ.)',
+    prefix: 'นางสาว',
+    fullName: 'ปภาดา โค้ดสร้างอนาคต',
+    citizenId: '1509900654321',
+    email: 'papada.dev@example.com',
+    phone: '081-555-2026',
+    gpax: '3.89',
+    school: 'โรงเรียนยุพราชวิทยาลัย',
+    scholarship: 'ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)',
+    portfolioFileName: 'Portfolio_Papada_AI.pdf',
+    portfolioFileSize: '3.1 MB',
+    portfolioDataUrl: '',
+    portfolioUrl: 'https://github.com/papada-demo',
+    statement: 'พัฒนาเว็บแอปตรวจโรคใบข้าวด้วย AI และชนะเลิศการแข่งขันโครงงานคอมพิวเตอร์ภาคเหนือ',
+    submittedAt: '15 ธ.ค. 2569 09:05 น.',
+    stage: 3,
+    reviewScore: 94,
+    reviewNote: 'ผลงาน AI โดดเด่นมาก ผ่านเกณฑ์เรียกสัมภาษณ์รอบที่ 1',
+    reviewedBy: 'อ.ชญานิศ โค้ดสร้างสรรค์'
+  }
+];
+
+const STAGE_LABELS = {
+  1: '1. ส่งใบสมัครแล้ว',
+  2: '2. กำลังตรวจพอร์ต',
+  3: '3. ประกาศสิทธิ์สัมภาษณ์',
+  4: '4. ยืนยันสิทธิ์เข้าศึกษา'
 };
 
 let selectedPortfolioFile = null;
+let selectedPortfolioDataUrl = '';
 let cachedApplications = [];
 let apiAvailable = false;
 let currentUser = null;
+let currentTeacher = null;
 
 // =========================================================================
-// Initialize
+// Page-Aware Bootstrap
 // =========================================================================
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderEffects();
-  renderFaculties('all');
-  initFacultyFilters();
-  renderPersonnel();
-  initPersonnelControls();
-  initAuthSystem();
-  initAdmissionForm();
-  initPortalTabs();
-  initModals();
-  initRealtimeDatabase();
+  const page = document.body.getAttribute('data-page') || 'home';
+
+  if (page === 'faculties') {
+    renderFaculties('all');
+    initFacultyFilters();
+  }
+
+  if (page === 'personnel') {
+    renderPersonnel();
+    initPersonnelControls();
+    initModalClose('personnelModal', 'closePersonnelModal');
+  }
+
+  if (page === 'admission') {
+    initAuthSystem();
+    initAdmissionForm();
+    initPortalTabs();
+    initModalClose('authModal', 'closeAuthModal');
+    initModalClose('receiptModal', 'closeReceiptModal');
+    initRealtimeDatabase().then(() => {
+      const params = new URLSearchParams(window.location.search);
+      const preFaculty = params.get('faculty');
+      const tab = params.get('tab');
+      if (tab === 'track') switchPortalTab('track');
+      if (preFaculty) {
+        const facSelect = document.getElementById('appFaculty');
+        if (facSelect) {
+          facSelect.value = preFaculty;
+          facSelect.dispatchEvent(new Event('change'));
+        }
+      }
+    });
+  }
+
+  if (page === 'teacher') {
+    initTeacherPortal();
+    initModalClose('reviewModal', 'closeReviewModal');
+    initRealtimeDatabase();
+  }
 });
 
 // =========================================================================
@@ -342,32 +381,40 @@ function initHeaderEffects() {
   const header = document.getElementById('siteHeader');
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mainNav = document.getElementById('mainNav');
+  if (!header) return;
 
   window.addEventListener('scroll', () => {
     header.classList.toggle('scrolled', window.scrollY > 12);
   });
 
-  mobileBtn.addEventListener('click', () => {
-    const isOpen = mainNav.classList.toggle('open');
-    mobileBtn.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  mainNav.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mainNav.classList.remove('open');
-      mobileBtn.setAttribute('aria-expanded', 'false');
+  if (mobileBtn && mainNav) {
+    mobileBtn.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      mobileBtn.setAttribute('aria-expanded', String(isOpen));
     });
+  }
+}
+
+function initModalClose(modalId, closeBtnId) {
+  const modal = document.getElementById(modalId);
+  const closeBtn = document.getElementById(closeBtnId);
+  if (!modal) return;
+  closeBtn?.addEventListener('click', () => modal.classList.add('hidden'));
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal.classList.add('hidden');
   });
 }
 
 // =========================================================================
-// Faculties Section
+// Faculties Page
 // =========================================================================
 function renderFaculties(category) {
   const grid = document.getElementById('facultyGrid');
-  const filtered = category === 'all'
-    ? FACULTIES
-    : FACULTIES.filter((f) => f.category === category);
+  if (!grid) return;
+  const filtered = category === 'all' ? FACULTIES : FACULTIES.filter((f) => f.category === category);
 
   grid.innerHTML = filtered.map((fac) => `
     <article class="faculty-card">
@@ -387,23 +434,17 @@ function renderFaculties(category) {
           ค่าบำรุงการศึกษา
           <strong>${fac.tuition}</strong>
         </div>
-        <button type="button" class="btn-apply-faculty" data-select-faculty="${fac.name}">
+        <a href="admission.html?faculty=${encodeURIComponent(fac.name)}" class="btn-apply-faculty">
           สมัครคณะนี้
-        </button>
+        </a>
       </div>
     </article>
   `).join('');
-
-  grid.querySelectorAll('[data-select-faculty]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const facName = btn.getAttribute('data-select-faculty');
-      selectFacultyInForm(facName);
-    });
-  });
 }
 
 function initFacultyFilters() {
   const container = document.getElementById('facultyLevelFilters');
+  if (!container) return;
   container.querySelectorAll('.pill').forEach((pill) => {
     pill.addEventListener('click', () => {
       container.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
@@ -413,68 +454,127 @@ function initFacultyFilters() {
   });
 }
 
-function selectFacultyInForm(facultyName) {
-  switchPortalTab('apply');
-  const facSelect = document.getElementById('appFaculty');
-  facSelect.value = facultyName;
-  facSelect.dispatchEvent(new Event('change'));
-  document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
-  if (!currentUser) {
-    openAuthModal('login');
+// =========================================================================
+// Personnel Page
+// =========================================================================
+let currentDeptFilter = 'all';
+let currentPersonnelQuery = '';
+
+function renderPersonnel() {
+  const grid = document.getElementById('personnelGrid');
+  const emptyEl = document.getElementById('personnelEmpty');
+  if (!grid) return;
+  const q = currentPersonnelQuery.trim().toLowerCase();
+
+  const filtered = PERSONNEL.filter((p) => {
+    const matchDept = currentDeptFilter === 'all' || p.dept === currentDeptFilter;
+    const matchQuery = !q ||
+      p.name.toLowerCase().includes(q) ||
+      p.role.toLowerCase().includes(q) ||
+      p.dept.toLowerCase().includes(q) ||
+      p.expertise.toLowerCase().includes(q);
+    return matchDept && matchQuery;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = '';
+    emptyEl?.classList.remove('hidden');
+    return;
   }
+
+  emptyEl?.classList.add('hidden');
+  grid.innerHTML = filtered.map((p) => `
+    <article class="person-card">
+      <div class="person-avatar" style="background: ${p.color};">${p.initials}</div>
+      <span class="person-dept-badge">${p.dept}</span>
+      <h3>${p.name}</h3>
+      <div class="person-role">${p.role}</div>
+      <p class="person-expertise">${p.expertise}</p>
+      <button type="button" class="btn-person-detail" data-person-id="${p.id}">
+        ดูประวัติและช่องทางติดต่อ
+      </button>
+    </article>
+  `).join('');
+
+  grid.querySelectorAll('[data-person-id]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const person = PERSONNEL.find((item) => item.id === btn.getAttribute('data-person-id'));
+      if (person) openPersonnelModal(person);
+    });
+  });
+}
+
+function initPersonnelControls() {
+  const searchInput = document.getElementById('personnelSearch');
+  const deptContainer = document.getElementById('personnelDeptFilters');
+  searchInput?.addEventListener('input', (e) => {
+    currentPersonnelQuery = e.target.value;
+    renderPersonnel();
+  });
+  deptContainer?.querySelectorAll('.pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      deptContainer.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentDeptFilter = pill.getAttribute('data-dept');
+      renderPersonnel();
+    });
+  });
+}
+
+function openPersonnelModal(person) {
+  const modal = document.getElementById('personnelModal');
+  const body = document.getElementById('personnelModalBody');
+  body.innerHTML = `
+    <div class="modal-person-head">
+      <div class="person-avatar" style="background: ${person.color}; margin-bottom: 0; width: 72px; height: 72px; flex-shrink: 0;">
+        ${person.initials}
+      </div>
+      <div>
+        <span class="person-dept-badge">${person.dept}</span>
+        <h3 id="modalPersonName" style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--green-900); margin-top: 4px;">
+          ${person.name}
+        </h3>
+        <div style="color: var(--gold-600); font-weight: 600; font-size: 0.9rem;">${person.role}</div>
+      </div>
+    </div>
+    <p style="font-size: 0.93rem; color: var(--ink-700); line-height: 1.65;">${person.bio}</p>
+    <ul class="modal-info-list">
+      <li><strong>ความเชี่ยวชาญ:</strong> ${person.expertise}</li>
+      <li><strong>วุฒิการศึกษา:</strong> ${person.education}</li>
+      <li><strong>อีเมลติดต่อ:</strong> <a href="mailto:${person.email}" style="color: var(--green-700); text-decoration: underline;">${person.email}</a></li>
+      <li><strong>ห้องทำงาน:</strong> ${person.office}</li>
+    </ul>
+  `;
+  modal.classList.remove('hidden');
 }
 
 // =========================================================================
-// SWU-Style Applicant Auth System (Login / Sign Up / Session)
+// Admission Page: Student Auth (SWU-Style)
 // =========================================================================
 function initAuthSystem() {
-  // Restore session
   try {
     const saved = localStorage.getItem(AUTH_SESSION_KEY);
     if (saved) currentUser = JSON.parse(saved);
   } catch {}
   syncAuthUI();
 
-  // Open auth modal triggers
   document.getElementById('headerAuthBtn')?.addEventListener('click', () => openAuthModal('login'));
-  document.getElementById('heroAuthBtn')?.addEventListener('click', () => openAuthModal('signup'));
   document.querySelectorAll('[data-open-auth]').forEach((btn) => {
     btn.addEventListener('click', () => openAuthModal(btn.getAttribute('data-open-auth')));
   });
-
-  // Gate "สมัครเข้าศึกษา" CTAs if not logged in
-  ['headerApplyBtn', 'heroApplyBtn'].forEach((id) => {
-    document.getElementById(id)?.addEventListener('click', (e) => {
-      switchPortalTab('apply');
-      if (!currentUser) {
-        e.preventDefault();
-        document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
-        openAuthModal('login');
-      }
-    });
-  });
-
-  // Switch tabs inside Auth Modal
   document.querySelectorAll('[data-auth-tab]').forEach((tab) => {
     tab.addEventListener('click', () => switchAuthTab(tab.getAttribute('data-auth-tab')));
   });
 
-  // Quick demo login buttons
-  document.getElementById('quickDemoLoginBtn')?.addEventListener('click', () => {
-    setLoggedInUser(DEMO_USER);
-  });
+  document.getElementById('quickDemoLoginBtn')?.addEventListener('click', () => setLoggedInUser(DEMO_USER));
   document.getElementById('modalDemoLoginBtn')?.addEventListener('click', () => {
-    document.getElementById('loginIdentifier').value = DEMO_USER.citizenId;
-    document.getElementById('loginPassword').value = 'pju123456';
     setLoggedInUser(DEMO_USER);
-    closeAuthModal();
+    document.getElementById('authModal').classList.add('hidden');
   });
 
-  // Logout triggers
   document.getElementById('headerLogoutBtn')?.addEventListener('click', logoutUser);
   document.getElementById('bannerLogoutBtn')?.addEventListener('click', logoutUser);
 
-  // Login submit
   document.getElementById('loginForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('loginErrorMsg');
@@ -502,28 +602,24 @@ function initAuthSystem() {
           return;
         }
         setLoggedInUser(json.user);
-        closeAuthModal();
+        document.getElementById('authModal').classList.add('hidden');
         return;
       } catch {}
     }
 
-    // Local fallback (GitHub Pages static mode)
     const users = getLocalUsers();
     const norm = identifier.toLowerCase();
-    const matched = users.find(
-      (u) => (u.email.toLowerCase() === norm || u.citizenId === identifier) && u.password === password
-    );
+    const matched = users.find((u) => (u.email.toLowerCase() === norm || u.citizenId === identifier) && u.password === password);
     if (!matched) {
-      errEl.textContent = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง (ลองใช้บัญชีทดสอบ 1509900123456 / pju123456)';
+      errEl.textContent = 'ไม่พบบัญชีหรือรหัสผ่านไม่ถูกต้อง (บัญชีทดสอบ: 1509900123456 / pju123456)';
       errEl.classList.remove('hidden');
       return;
     }
     const { password: _pw, ...safeUser } = matched;
     setLoggedInUser(safeUser);
-    closeAuthModal();
+    document.getElementById('authModal').classList.add('hidden');
   });
 
-  // Sign Up submit
   document.getElementById('signupForm')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const errEl = document.getElementById('signupErrorMsg');
@@ -569,13 +665,12 @@ function initAuthSystem() {
           return;
         }
         setLoggedInUser(json.user);
-        closeAuthModal();
+        document.getElementById('authModal').classList.add('hidden');
         e.target.reset();
         return;
       } catch {}
     }
 
-    // Local fallback (GitHub Pages static mode)
     const users = getLocalUsers();
     if (users.some((u) => u.citizenId === payload.citizenId || u.email.toLowerCase() === payload.email)) {
       errEl.textContent = 'เลขประจำตัวประชาชนหรืออีเมลนี้เคยลงทะเบียนแล้ว กรุณาเข้าสู่ระบบ';
@@ -586,7 +681,7 @@ function initAuthSystem() {
     localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
     const { password: _pw, ...safeUser } = payload;
     setLoggedInUser(safeUser);
-    closeAuthModal();
+    document.getElementById('authModal').classList.add('hidden');
     e.target.reset();
   });
 }
@@ -607,21 +702,17 @@ function getLocalUsers() {
 
 function openAuthModal(mode = 'login') {
   switchAuthTab(mode);
-  document.getElementById('authModal').classList.remove('hidden');
-}
-
-function closeAuthModal() {
-  document.getElementById('authModal').classList.add('hidden');
+  document.getElementById('authModal')?.classList.remove('hidden');
 }
 
 function switchAuthTab(mode) {
   const isLogin = mode === 'login';
-  document.getElementById('authTabLogin').classList.toggle('active', isLogin);
-  document.getElementById('authTabSignup').classList.toggle('active', !isLogin);
-  document.getElementById('loginForm').classList.toggle('hidden', !isLogin);
-  document.getElementById('signupForm').classList.toggle('hidden', isLogin);
-  document.getElementById('loginErrorMsg').classList.add('hidden');
-  document.getElementById('signupErrorMsg').classList.add('hidden');
+  document.getElementById('authTabLogin')?.classList.toggle('active', isLogin);
+  document.getElementById('authTabSignup')?.classList.toggle('active', !isLogin);
+  document.getElementById('loginForm')?.classList.toggle('hidden', !isLogin);
+  document.getElementById('signupForm')?.classList.toggle('hidden', isLogin);
+  document.getElementById('loginErrorMsg')?.classList.add('hidden');
+  document.getElementById('signupErrorMsg')?.classList.add('hidden');
 }
 
 function setLoggedInUser(user) {
@@ -648,21 +739,22 @@ function syncAuthUI() {
     headerAuthBtn?.classList.add('hidden');
     headerUserPill?.classList.remove('hidden');
     if (headerUserName) headerUserName.textContent = `👤 ${currentUser.prefix}${currentUser.fullName}`;
-
     authGate?.classList.add('hidden');
     signedInBanner?.classList.remove('hidden');
     admissionForm?.classList.remove('hidden');
 
-    document.getElementById('bannerUserName').textContent = `${currentUser.prefix}${currentUser.fullName}`;
-    document.getElementById('bannerUserMeta').textContent = ` (${currentUser.citizenId} · ${currentUser.school})`;
+    const bName = document.getElementById('bannerUserName');
+    const bMeta = document.getElementById('bannerUserMeta');
+    if (bName) bName.textContent = `${currentUser.prefix}${currentUser.fullName}`;
+    if (bMeta) bMeta.textContent = ` (${currentUser.citizenId} · ${currentUser.school})`;
 
-    // Auto-fill application profile fields (like SWU Admission)
-    document.getElementById('appPrefix').value = currentUser.prefix || 'นาย';
-    document.getElementById('appFullName').value = currentUser.fullName || '';
-    document.getElementById('appCitizenId').value = currentUser.citizenId || '';
-    document.getElementById('appEmail').value = currentUser.email || '';
-    document.getElementById('appPhone').value = currentUser.phone || '';
-    document.getElementById('appSchool').value = currentUser.school || '';
+    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+    setVal('appPrefix', currentUser.prefix || 'นาย');
+    setVal('appFullName', currentUser.fullName);
+    setVal('appCitizenId', currentUser.citizenId);
+    setVal('appEmail', currentUser.email);
+    setVal('appPhone', currentUser.phone);
+    setVal('appSchool', currentUser.school);
   } else {
     headerAuthBtn?.classList.remove('hidden');
     headerUserPill?.classList.add('hidden');
@@ -673,130 +765,22 @@ function syncAuthUI() {
 }
 
 // =========================================================================
-// Personnel Directory
-// =========================================================================
-let currentDeptFilter = 'all';
-let currentPersonnelQuery = '';
-
-function renderPersonnel() {
-  const grid = document.getElementById('personnelGrid');
-  const emptyEl = document.getElementById('personnelEmpty');
-  const q = currentPersonnelQuery.trim().toLowerCase();
-
-  const filtered = PERSONNEL.filter((p) => {
-    const matchDept = currentDeptFilter === 'all' || p.dept === currentDeptFilter;
-    const matchQuery = !q ||
-      p.name.toLowerCase().includes(q) ||
-      p.role.toLowerCase().includes(q) ||
-      p.dept.toLowerCase().includes(q) ||
-      p.expertise.toLowerCase().includes(q);
-    return matchDept && matchQuery;
-  });
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    emptyEl.classList.remove('hidden');
-    return;
-  }
-
-  emptyEl.classList.add('hidden');
-  grid.innerHTML = filtered.map((p) => `
-    <article class="person-card">
-      <div class="person-avatar" style="background: ${p.color};">${p.initials}</div>
-      <span class="person-dept-badge">${p.dept}</span>
-      <h3>${p.name}</h3>
-      <div class="person-role">${p.role}</div>
-      <p class="person-expertise">${p.expertise}</p>
-      <button type="button" class="btn-person-detail" data-person-id="${p.id}">
-        ดูประวัติและช่องทางติดต่อ
-      </button>
-    </article>
-  `).join('');
-
-  grid.querySelectorAll('[data-person-id]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const person = PERSONNEL.find((item) => item.id === btn.getAttribute('data-person-id'));
-      if (person) openPersonnelModal(person);
-    });
-  });
-}
-
-function initPersonnelControls() {
-  const searchInput = document.getElementById('personnelSearch');
-  const deptContainer = document.getElementById('personnelDeptFilters');
-
-  searchInput.addEventListener('input', (e) => {
-    currentPersonnelQuery = e.target.value;
-    renderPersonnel();
-  });
-
-  deptContainer.querySelectorAll('.pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      deptContainer.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      currentDeptFilter = pill.getAttribute('data-dept');
-      renderPersonnel();
-    });
-  });
-}
-
-function openPersonnelModal(person) {
-  const modal = document.getElementById('personnelModal');
-  const body = document.getElementById('personnelModalBody');
-
-  body.innerHTML = `
-    <div class="modal-person-head">
-      <div class="person-avatar" style="background: ${person.color}; margin-bottom: 0; width: 72px; height: 72px; flex-shrink: 0;">
-        ${person.initials}
-      </div>
-      <div>
-        <span class="person-dept-badge">${person.dept}</span>
-        <h3 id="modalPersonName" style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--green-900); margin-top: 4px;">
-          ${person.name}
-        </h3>
-        <div style="color: var(--gold-600); font-weight: 600; font-size: 0.9rem;">${person.role}</div>
-      </div>
-    </div>
-    <p style="font-size: 0.93rem; color: var(--ink-700); line-height: 1.65;">${person.bio}</p>
-    <ul class="modal-info-list">
-      <li><strong>ความเชี่ยวชาญ:</strong> ${person.expertise}</li>
-      <li><strong>วุฒิการศึกษา:</strong> ${person.education}</li>
-      <li><strong>อีเมลติดต่อ:</strong> <a href="mailto:${person.email}" style="color: var(--green-700); text-decoration: underline;">${person.email}</a></li>
-      <li><strong>ห้องทำงาน:</strong> ${person.office}</li>
-    </ul>
-  `;
-
-  modal.classList.remove('hidden');
-}
-
-// =========================================================================
-// Admission & Portfolio Portal
+// Admission Page: Form, File Upload (with DataURL for Teacher Preview) & Track
 // =========================================================================
 function initPortalTabs() {
   document.querySelectorAll('[data-portal-tab]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      switchPortalTab(btn.getAttribute('data-portal-tab'));
-    });
+    btn.addEventListener('click', () => switchPortalTab(btn.getAttribute('data-portal-tab')));
   });
 
-  document.querySelectorAll('[data-tab-jump]').forEach((link) => {
-    link.addEventListener('click', () => {
-      switchPortalTab(link.getAttribute('data-tab-jump'));
-    });
+  document.getElementById('trackSearchBtn')?.addEventListener('click', () => {
+    searchApplicationStatus(document.getElementById('trackInput').value.trim());
   });
-
-  document.getElementById('trackSearchBtn').addEventListener('click', () => {
-    const query = document.getElementById('trackInput').value.trim();
-    searchApplicationStatus(query);
-  });
-
-  document.getElementById('trackInput').addEventListener('keydown', (e) => {
+  document.getElementById('trackInput')?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
       e.preventDefault();
       searchApplicationStatus(e.target.value.trim());
     }
   });
-
   document.querySelectorAll('[data-fill-track]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const code = btn.getAttribute('data-fill-track');
@@ -807,27 +791,17 @@ function initPortalTabs() {
 }
 
 function switchPortalTab(tabName) {
-  const tabs = {
-    apply: { btn: document.getElementById('tabApplyBtn'), panel: document.getElementById('panelApply') },
-    track: { btn: document.getElementById('tabTrackBtn'), panel: document.getElementById('panelTrack') },
-    admin: { btn: document.getElementById('tabAdminBtn'), panel: document.getElementById('panelAdmin') }
-  };
-
-  Object.entries(tabs).forEach(([key, pair]) => {
-    const active = key === tabName;
-    if (pair.btn) {
-      pair.btn.classList.toggle('active', active);
-      pair.btn.setAttribute('aria-selected', String(active));
-    }
-    if (pair.panel) {
-      pair.panel.classList.toggle('active', active);
-    }
-  });
+  const isApply = tabName === 'apply';
+  document.getElementById('tabApplyBtn')?.classList.toggle('active', isApply);
+  document.getElementById('tabTrackBtn')?.classList.toggle('active', !isApply);
+  document.getElementById('panelApply')?.classList.toggle('active', isApply);
+  document.getElementById('panelTrack')?.classList.toggle('active', !isApply);
 }
 
 function initAdmissionForm() {
   const facSelect = document.getElementById('appFaculty');
   const majorSelect = document.getElementById('appMajor');
+  if (!facSelect) return;
 
   FACULTIES.forEach((f) => {
     const opt = document.createElement('option');
@@ -854,67 +828,50 @@ function initAdmissionForm() {
     });
   });
 
-  // File Dropzone
   const dropzone = document.getElementById('portfolioDropzone');
   const fileInput = document.getElementById('portfolioFile');
-  const selectFileBtn = document.getElementById('selectFileBtn');
-  const removeFileBtn = document.getElementById('removeFileBtn');
-
-  selectFileBtn.addEventListener('click', (e) => {
+  document.getElementById('selectFileBtn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     fileInput.click();
   });
-
-  dropzone.addEventListener('click', () => {
-    if (!selectedPortfolioFile) fileInput.click();
-  });
-
-  fileInput.addEventListener('change', () => {
-    if (fileInput.files && fileInput.files[0]) {
-      handleSelectedFile(fileInput.files[0]);
-    }
-  });
-
-  dropzone.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    dropzone.classList.add('dragover');
-  });
-
-  dropzone.addEventListener('dragleave', () => {
-    dropzone.classList.remove('dragover');
-  });
-
-  dropzone.addEventListener('drop', (e) => {
+  dropzone?.addEventListener('click', () => { if (!selectedPortfolioFile) fileInput.click(); });
+  fileInput?.addEventListener('change', () => { if (fileInput.files?.[0]) handleSelectedFile(fileInput.files[0]); });
+  dropzone?.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+  dropzone?.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone?.addEventListener('drop', (e) => {
     e.preventDefault();
     dropzone.classList.remove('dragover');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-      handleSelectedFile(e.dataTransfer.files[0]);
-    }
+    if (e.dataTransfer.files?.[0]) handleSelectedFile(e.dataTransfer.files[0]);
   });
-
-  removeFileBtn.addEventListener('click', (e) => {
+  document.getElementById('removeFileBtn')?.addEventListener('click', (e) => {
     e.stopPropagation();
     clearSelectedFile();
   });
 
-  // Form Submission
-  const form = document.getElementById('admissionForm');
-  form.addEventListener('submit', (e) => {
+  document.getElementById('admissionForm')?.addEventListener('submit', (e) => {
     e.preventDefault();
-    handleAdmissionSubmit(form);
+    handleAdmissionSubmit(e.target);
   });
 }
 
 function handleSelectedFile(file) {
-  const maxBytes = 20 * 1024 * 1024;
   const errEl = document.getElementById('formErrorMsg');
-  if (file.size > maxBytes) {
+  if (file.size > 20 * 1024 * 1024) {
     errEl.textContent = 'ขนาดไฟล์พอร์ตโฟลิโอเกิน 20 MB กรุณาย่อขนาดไฟล์แล้วลองใหม่อีกครั้ง';
     errEl.classList.remove('hidden');
     return;
   }
   errEl.classList.add('hidden');
   selectedPortfolioFile = file;
+  selectedPortfolioDataUrl = '';
+
+  // Read file as DataURL (up to 4MB) so teachers can preview/download it directly
+  if (file.size <= 4 * 1024 * 1024) {
+    const reader = new FileReader();
+    reader.onload = () => { selectedPortfolioDataUrl = String(reader.result || ''); };
+    reader.readAsDataURL(file);
+  }
+
   document.getElementById('fileNameDisplay').textContent = file.name;
   document.getElementById('fileSizeDisplay').textContent = formatFileSize(file.size);
   document.getElementById('uploadPlaceholder').classList.add('hidden');
@@ -923,9 +880,11 @@ function handleSelectedFile(file) {
 
 function clearSelectedFile() {
   selectedPortfolioFile = null;
-  document.getElementById('portfolioFile').value = '';
-  document.getElementById('uploadPlaceholder').classList.remove('hidden');
-  document.getElementById('uploadPreview').classList.add('hidden');
+  selectedPortfolioDataUrl = '';
+  const inp = document.getElementById('portfolioFile');
+  if (inp) inp.value = '';
+  document.getElementById('uploadPlaceholder')?.classList.remove('hidden');
+  document.getElementById('uploadPreview')?.classList.add('hidden');
 }
 
 function formatFileSize(bytes) {
@@ -953,49 +912,24 @@ async function handleAdmissionSubmit(form) {
   const statement = document.getElementById('appStatement').value.trim();
   const consent = document.getElementById('appConsent').checked;
 
-  if (!faculty || !major) {
-    return showFormError('กรุณาเลือกคณะและสาขาวิชาที่ต้องการสมัคร');
-  }
-  if (!fullName || !email || !phone || !school) {
-    return showFormError('กรุณากรอกข้อมูลส่วนตัวและโรงเรียนเดิมให้ครบถ้วน');
-  }
-  if (citizenId.length !== 13) {
-    return showFormError('กรุณากรอกเลขประจำตัวประชาชนให้ครบ 13 หลัก (ตัวเลขเท่านั้น)');
-  }
+  if (!faculty || !major) return showFormError('กรุณาเลือกคณะและสาขาวิชาที่ต้องการสมัคร');
+  if (!fullName || !email || !phone || !school) return showFormError('กรุณากรอกข้อมูลส่วนตัวและโรงเรียนเดิมให้ครบถ้วน');
+  if (citizenId.length !== 13) return showFormError('กรุณากรอกเลขประจำตัวประชาชนให้ครบ 13 หลัก');
   const gpaxNum = parseFloat(gpax);
-  if (isNaN(gpaxNum) || gpaxNum < 0 || gpaxNum > 4) {
-    return showFormError('กรุณากรอกเกรดเฉลี่ยสะสม (GPAX) ระหว่าง 0.00 – 4.00');
-  }
+  if (isNaN(gpaxNum) || gpaxNum < 0 || gpaxNum > 4) return showFormError('กรุณากรอกเกรดเฉลี่ยสะสม (GPAX) ระหว่าง 0.00 – 4.00');
   if (round.includes('Portfolio') && !selectedPortfolioFile && !portfolioUrl) {
     return showFormError('สำหรับการสมัครรอบ Portfolio กรุณาอัปโหลดไฟล์พอร์ตโฟลิโอ หรือระบุลิงก์ผลงานอย่างน้อย 1 ช่องทาง');
   }
-  if (!consent) {
-    return showFormError('กรุณาติ๊กยืนยันความถูกต้องของข้อมูลก่อนส่งใบสมัคร');
-  }
+  if (!consent) return showFormError('กรุณาติ๊กยืนยันความถูกต้องของข้อมูลก่อนส่งใบสมัคร');
 
   const payload = {
-    round,
-    faculty,
-    major,
-    prefix,
-    fullName,
-    citizenId,
-    email,
-    phone,
-    gpax: gpaxNum.toFixed(2),
-    school,
-    scholarship,
+    round, faculty, major, prefix, fullName, citizenId, email, phone,
+    gpax: gpaxNum.toFixed(2), school, scholarship,
     portfolioFileName: selectedPortfolioFile ? selectedPortfolioFile.name : 'แนบผ่านลิงก์ผลงานออนไลน์',
     portfolioFileSize: selectedPortfolioFile ? formatFileSize(selectedPortfolioFile.size) : '-',
-    portfolioUrl,
-    statement,
-    submittedAt: new Date().toLocaleString('th-TH', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    })
+    portfolioDataUrl: selectedPortfolioDataUrl,
+    portfolioUrl, statement,
+    submittedAt: new Date().toLocaleString('th-TH', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
   };
 
   let appRecord;
@@ -1007,9 +941,7 @@ async function handleAdmissionSubmit(form) {
         body: JSON.stringify(payload)
       });
       const json = await res.json();
-      if (!res.ok) {
-        return showFormError(json.error || 'เกิดข้อผิดพลาดในการบันทึกใบสมัครลงฐานข้อมูล');
-      }
+      if (!res.ok) return showFormError(json.error || 'เกิดข้อผิดพลาดในการบันทึกใบสมัคร');
       appRecord = json.application;
       upsertCachedApplication(appRecord);
     } catch {
@@ -1017,13 +949,14 @@ async function handleAdmissionSubmit(form) {
     }
   } else {
     const randomCode = Math.floor(10000 + Math.random() * 89999);
-    appRecord = { ...payload, appId: `PJU70-${randomCode}`, stage: 1 };
+    // Avoid exceeding localStorage quota with very large base64 strings
+    const safeDataUrl = payload.portfolioDataUrl.length <= 1_500_000 ? payload.portfolioDataUrl : '';
+    appRecord = { ...payload, portfolioDataUrl: safeDataUrl, appId: `PJU70-${randomCode}`, stage: 1, reviewScore: null, reviewNote: '', reviewedBy: '' };
     saveApplicationLocal(appRecord);
     upsertCachedApplication(appRecord);
   }
 
   renderSavedApplications();
-  renderAdminTable();
   openReceiptModal(appRecord);
   form.reset();
   clearSelectedFile();
@@ -1038,252 +971,16 @@ function showFormError(msg) {
   errEl.classList.remove('hidden');
 }
 
-// =========================================================================
-// Realtime SQLite Database API + SSE + Local Fallback
-// =========================================================================
-async function initRealtimeDatabase() {
-  const badge = document.getElementById('dbStatusBadge');
-  try {
-    const res = await fetch('/api/applications');
-    if (!res.ok) throw new Error('API unavailable');
-    const json = await res.json();
-    apiAvailable = true;
-    cachedApplications = json.applications || [];
-    if (badge) {
-      badge.innerHTML = '<span class="live-dot"></span> เชื่อมต่อฐานข้อมูล SQLite (Free DB) · ออนไลน์ Realtime';
-    }
-    renderSavedApplications();
-    renderAdminTable();
-    connectSSE();
-  } catch {
-    apiAvailable = false;
-    ensureSampleApplication();
-    cachedApplications = getSavedApplicationsLocal();
-    if (badge) {
-      badge.innerHTML = '<span class="live-dot" style="background:#d4a017;"></span> โหมดออฟไลน์ (LocalStorage)';
-    }
-    renderSavedApplications();
-    renderAdminTable();
-  }
-}
-
-function connectSSE() {
-  if (typeof EventSource === 'undefined') return;
-  const es = new EventSource('/api/events');
-
-  es.addEventListener('application_created', (event) => {
-    try {
-      const record = JSON.parse(event.data);
-      upsertCachedApplication(record);
-      renderSavedApplications();
-      renderAdminTable();
-    } catch {}
-  });
-
-  es.addEventListener('application_updated', (event) => {
-    try {
-      const record = JSON.parse(event.data);
-      upsertCachedApplication(record);
-      renderSavedApplications();
-      renderAdminTable();
-      // If currently viewing this application in the tracker, refresh live!
-      const currentTrack = document.getElementById('trackInput')?.value.trim().toUpperCase();
-      if (currentTrack && (currentTrack === record.appId.toUpperCase() || currentTrack === record.citizenId)) {
-        searchApplicationStatus(currentTrack);
-      }
-    } catch {}
-  });
-}
-
-function upsertCachedApplication(record) {
-  const idx = cachedApplications.findIndex((a) => a.appId === record.appId);
-  if (idx >= 0) {
-    cachedApplications[idx] = record;
-  } else {
-    cachedApplications.unshift(record);
-  }
-}
-
-function getSavedApplicationsLocal() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
-    return [];
-  }
-}
-
-function ensureSampleApplication() {
-  const apps = getSavedApplicationsLocal();
-  if (!apps.some((a) => a.appId === SAMPLE_APPLICATION.appId)) {
-    apps.push(SAMPLE_APPLICATION);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-  }
-}
-
-function saveApplicationLocal(record) {
-  const apps = getSavedApplicationsLocal();
-  apps.unshift(record);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-}
-
-function getSavedApplications() {
-  return cachedApplications;
-}
-
-function renderSavedApplications() {
-  const apps = getSavedApplications();
-  document.getElementById('savedAppsCount').textContent = apps.length;
-  const adminTotal = document.getElementById('adminTotalCount');
-  if (adminTotal) adminTotal.textContent = apps.length;
-  const listEl = document.getElementById('savedAppsList');
-
-  listEl.innerHTML = apps.map((a) => `
-    <div class="saved-app-item" data-view-app="${a.appId}">
-      <div>
-        <strong>${escapeHtml(a.appId)} · ${escapeHtml(a.prefix + a.fullName)}</strong>
-        <span>${escapeHtml(a.faculty)} — ${escapeHtml(a.major)}</span>
-      </div>
-      <span class="round-status status-open">ดูสถานะ</span>
-    </div>
-  `).join('');
-
-  listEl.querySelectorAll('[data-view-app]').forEach((item) => {
-    item.addEventListener('click', () => {
-      const id = item.getAttribute('data-view-app');
-      document.getElementById('trackInput').value = id;
-      searchApplicationStatus(id);
-    });
-  });
-}
-
-function renderAdminTable() {
-  const tbody = document.getElementById('adminTableBody');
-  if (!tbody) return;
-  const apps = getSavedApplications();
-
-  tbody.innerHTML = apps.map((a) => `
-    <tr>
-      <td><strong style="color:var(--green-800); font-family:'Inter',sans-serif;">${escapeHtml(a.appId)}</strong><br/><small style="color:var(--ink-300);">${escapeHtml(a.submittedAt)}</small></td>
-      <td><strong>${escapeHtml(a.prefix + a.fullName)}</strong><br/><small style="color:var(--ink-500);">${escapeHtml(a.school)}</small></td>
-      <td>${escapeHtml(a.faculty)}<br/><small style="color:var(--ink-500);">${escapeHtml(a.major)}</small></td>
-      <td><strong>GPAX ${escapeHtml(a.gpax)}</strong><br/><small style="color:var(--ink-500);">${escapeHtml(a.portfolioFileName)}</small></td>
-      <td>
-        <select class="stage-select" data-stage-app="${escapeHtml(a.appId)}" aria-label="เปลี่ยนสถานะ ${escapeHtml(a.appId)}">
-          <option value="1" ${Number(a.stage) === 1 ? 'selected' : ''}>1. ส่งใบสมัครแล้ว</option>
-          <option value="2" ${Number(a.stage) === 2 ? 'selected' : ''}>2. กำลังตรวจพอร์ต</option>
-          <option value="3" ${Number(a.stage) === 3 ? 'selected' : ''}>3. ประกาศสิทธิ์สัมภาษณ์</option>
-          <option value="4" ${Number(a.stage) === 4 ? 'selected' : ''}>4. ยืนยันสิทธิ์เข้าศึกษา</option>
-        </select>
-      </td>
-    </tr>
-  `).join('');
-
-  tbody.querySelectorAll('[data-stage-app]').forEach((sel) => {
-    sel.addEventListener('change', async () => {
-      const appId = sel.getAttribute('data-stage-app');
-      const stage = Number(sel.value);
-      if (apiAvailable) {
-        try {
-          const res = await fetch(`/api/applications/${encodeURIComponent(appId)}/stage`, {
-            method: 'PATCH',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ stage })
-          });
-          if (res.ok) {
-            const json = await res.json();
-            upsertCachedApplication(json.application);
-          }
-        } catch {}
-      } else {
-        const idx = cachedApplications.findIndex((x) => x.appId === appId);
-        if (idx >= 0) cachedApplications[idx].stage = stage;
-      }
-    });
-  });
-}
-
-function searchApplicationStatus(query) {
-  const container = document.getElementById('trackResultContainer');
-  if (!query) {
-    container.innerHTML = '<div class="form-error-msg" style="margin-bottom:20px;">กรุณากรอกรหัสใบสมัคร หรือเลขประจำตัวประชาชน 13 หลัก</div>';
-    return;
-  }
-
-  const normalized = query.toUpperCase().replace(/\s+/g, '');
-  const apps = getSavedApplications();
-  const found = apps.find(
-    (a) => a.appId.toUpperCase() === normalized || a.citizenId === normalized
-  );
-
-  if (!found) {
-    container.innerHTML = `
-      <div class="form-error-msg" style="margin-bottom:20px;">
-        ไม่พบข้อมูลใบสมัครสำหรับ "${escapeHtml(query)}" กรุณาตรวจสอบรหัสใบสมัครอีกครั้ง หรือลองใช้รหัสตัวอย่าง PJU70-00001
-      </div>
-    `;
-    return;
-  }
-
-  const stages = [
-    { step: 1, title: '1. ส่งใบสมัครแล้ว', desc: 'ระบบได้รับข้อมูลและพอร์ตโฟลิโอเรียบร้อย' },
-    { step: 2, title: '2. ตรวจเอกสาร/พอร์ต', desc: 'คณะกรรมการสาขากำลังพิจารณาผลงาน' },
-    { step: 3, title: '3. ประกาศสิทธิ์สัมภาษณ์', desc: 'ประกาศรายชื่อผู้มีสิทธิ์สอบสัมภาษณ์' },
-    { step: 4, title: '4. ยืนยันสิทธิ์เข้าศึกษา', desc: 'ขึ้นทะเบียนเป็นนักศึกษาใหม่ ม.พ่อโจ' }
-  ];
-
-  container.innerHTML = `
-    <div class="status-card">
-      <div class="status-card-header">
-        <div>
-          <span class="app-code-badge">${escapeHtml(found.appId)}</span>
-          <h3 style="font-family:var(--font-heading); margin-top:8px; color:var(--green-900);">
-            ${escapeHtml(found.prefix + found.fullName)}
-          </h3>
-          <div style="font-size:0.88rem; color:var(--ink-700);">
-            ${escapeHtml(found.faculty)} · สาขา${escapeHtml(found.major)}
-          </div>
-        </div>
-        <div style="text-align:right; font-size:0.84rem; color:var(--ink-500);">
-          <div><strong>${escapeHtml(found.round)}</strong></div>
-          <div>ยื่นสมัครเมื่อ: ${escapeHtml(found.submittedAt)}</div>
-          <div>ไฟล์พอร์ต: ${escapeHtml(found.portfolioFileName)}</div>
-        </div>
-      </div>
-
-      <div class="status-stepper">
-        ${stages.map((s) => {
-          const cls = s.step < found.stage ? 'done' : s.step === found.stage ? 'current' : '';
-          const icon = s.step < found.stage ? '✓ ' : s.step === found.stage ? '● ' : '○ ';
-          return `
-            <div class="stepper-item ${cls}">
-              <strong>${icon}${s.title}</strong>
-              <span style="color:var(--ink-500);">${s.desc}</span>
-            </div>
-          `;
-        }).join('')}
-      </div>
-
-      <div style="font-size:0.84rem; color:var(--ink-700); display:flex; gap:18px; flex-wrap:wrap;">
-        <span><strong>โรงเรียนเดิม:</strong> ${escapeHtml(found.school)}</span>
-        <span><strong>GPAX:</strong> ${escapeHtml(found.gpax)}</span>
-        <span><strong>ทุนการศึกษา:</strong> ${escapeHtml(found.scholarship)}</span>
-      </div>
-    </div>
-  `;
-}
-
 function openReceiptModal(record) {
   const modal = document.getElementById('receiptModal');
   const body = document.getElementById('receiptModalBody');
-
   body.innerHTML = `
     <div class="receipt-banner">
       <div class="receipt-check">✅</div>
       <h3 id="receiptTitle" style="font-family:var(--font-heading); font-size:1.25rem; margin-bottom:4px;">
         ยื่นใบสมัครและพอร์ตโฟลิโอสำเร็จ!
       </h3>
-      <p style="font-size:0.88rem; color:#d9f2e4;">รหัสใบสมัครของคุณคือ <strong style="color:#F2C94C; font-size:1.08rem;">${escapeHtml(record.appId)}</strong></p>
+      <p style="font-size:0.88rem; color:#ede9fe;">รหัสใบสมัครของคุณคือ <strong style="color:#ffffff; font-size:1.08rem;">${escapeHtml(record.appId)}</strong></p>
     </div>
 
     <div class="receipt-summary">
@@ -1293,7 +990,6 @@ function openReceiptModal(record) {
       <div><strong>สาขาวิชา:</strong> ${escapeHtml(record.major)}</div>
       <div><strong>GPAX / โรงเรียน:</strong> ${escapeHtml(record.gpax)} (${escapeHtml(record.school)})</div>
       <div><strong>เอกสารพอร์ตโฟลิโอ:</strong> ${escapeHtml(record.portfolioFileName)}</div>
-      <div><strong>เวลาที่ยื่นสมัคร:</strong> ${escapeHtml(record.submittedAt)}</div>
     </div>
 
     <div class="payin-box">
@@ -1308,7 +1004,7 @@ function openReceiptModal(record) {
       </div>
       <div style="font-size:0.84rem; color:var(--ink-700);">
         <strong style="color:var(--green-900); display:block;">ใบชำระค่าธรรมเนียมการสมัคร (Pay-in QR · 300 บาท)</strong>
-        <span>สแกนผ่าน Mobile Banking เพื่อยืนยันใบสมัครให้สมบูรณ์ (จำลองระบบรับสมัคร)</span>
+        <span>สแกนผ่าน Mobile Banking เพื่อยืนยันใบสมัครให้สมบูรณ์ (อาจารย์จะตรวจพอร์ตในหน้า Teacher Portal)</span>
       </div>
     </div>
 
@@ -1317,14 +1013,11 @@ function openReceiptModal(record) {
       <button type="button" class="btn btn-primary btn-sm" id="goTrackAppBtn">ตรวจสอบสถานะทันที</button>
     </div>
   `;
-
   modal.classList.remove('hidden');
-
   document.getElementById('copyAppIdBtn').addEventListener('click', (e) => {
     navigator.clipboard?.writeText(record.appId);
     e.target.textContent = 'คัดลอกแล้ว ✓';
   });
-
   document.getElementById('goTrackAppBtn').addEventListener('click', () => {
     modal.classList.add('hidden');
     switchPortalTab('track');
@@ -1333,30 +1026,467 @@ function openReceiptModal(record) {
   });
 }
 
-// =========================================================================
-// Modals & Helpers
-// =========================================================================
-function initModals() {
-  const pModal = document.getElementById('personnelModal');
-  const rModal = document.getElementById('receiptModal');
-  const aModal = document.getElementById('authModal');
+function searchApplicationStatus(query) {
+  const container = document.getElementById('trackResultContainer');
+  if (!container) return;
+  if (!query) {
+    container.innerHTML = '<div class="form-error-msg" style="margin-bottom:20px;">กรุณากรอกรหัสใบสมัคร หรือเลขประจำตัวประชาชน 13 หลัก</div>';
+    return;
+  }
 
-  document.getElementById('closePersonnelModal').addEventListener('click', () => pModal.classList.add('hidden'));
-  document.getElementById('closeReceiptModal').addEventListener('click', () => rModal.classList.add('hidden'));
-  document.getElementById('closeAuthModal').addEventListener('click', () => aModal.classList.add('hidden'));
+  const normalized = query.toUpperCase().replace(/\s+/g, '');
+  const found = cachedApplications.find((a) => a.appId.toUpperCase() === normalized || a.citizenId === normalized);
+  if (!found) {
+    container.innerHTML = `<div class="form-error-msg" style="margin-bottom:20px;">ไม่พบข้อมูลใบสมัครสำหรับ "${escapeHtml(query)}"</div>`;
+    return;
+  }
 
-  [pModal, rModal, aModal].forEach((modal) => {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) modal.classList.add('hidden');
+  const stages = [
+    { step: 1, title: '1. ส่งใบสมัครแล้ว', desc: 'ระบบได้รับข้อมูลและพอร์ตโฟลิโอเรียบร้อย' },
+    { step: 2, title: '2. ตรวจเอกสาร/พอร์ต', desc: 'อาจารย์ประจำสาขากำลังพิจารณาผลงาน' },
+    { step: 3, title: '3. ประกาศสิทธิ์สัมภาษณ์', desc: 'ผ่านเกณฑ์พอร์ตโฟลิโอ มีสิทธิ์สอบสัมภาษณ์' },
+    { step: 4, title: '4. ยืนยันสิทธิ์เข้าศึกษา', desc: 'ขึ้นทะเบียนเป็นนักศึกษาใหม่ ม.พ่อโจ' }
+  ];
+
+  const reviewHtml = (found.reviewScore !== null && found.reviewScore !== undefined) || found.reviewNote
+    ? `<div style="margin-top:14px; padding:12px 14px; background:#ffffff; border:1px solid var(--border-light); border-radius:10px; font-size:0.86rem;">
+        <strong style="color:var(--green-800);">ผลการประเมินจากอาจารย์ผู้ตรวจพอร์ต:</strong>
+        ${found.reviewScore !== null && found.reviewScore !== undefined ? `<span class="round-status status-open" style="margin-left:8px;">คะแนน ${escapeHtml(found.reviewScore)} / 100</span>` : ''}
+        ${found.reviewNote ? `<p style="margin-top:6px; color:var(--ink-700);">ความเห็น: ${escapeHtml(found.reviewNote)}</p>` : ''}
+        ${found.reviewedBy ? `<small style="color:var(--ink-500);">ผู้ประเมิน: ${escapeHtml(found.reviewedBy)}</small>` : ''}
+      </div>`
+    : '';
+
+  container.innerHTML = `
+    <div class="status-card">
+      <div class="status-card-header">
+        <div>
+          <span class="app-code-badge">${escapeHtml(found.appId)}</span>
+          <h3 style="font-family:var(--font-heading); margin-top:8px; color:var(--green-900);">${escapeHtml(found.prefix + found.fullName)}</h3>
+          <div style="font-size:0.88rem; color:var(--ink-700);">${escapeHtml(found.faculty)} · สาขา${escapeHtml(found.major)}</div>
+        </div>
+        <div style="text-align:right; font-size:0.84rem; color:var(--ink-500);">
+          <div><strong>${escapeHtml(found.round)}</strong></div>
+          <div>ยื่นสมัครเมื่อ: ${escapeHtml(found.submittedAt)}</div>
+          <div>ไฟล์พอร์ต: ${escapeHtml(found.portfolioFileName)}</div>
+        </div>
+      </div>
+
+      <div class="status-stepper">
+        ${stages.map((s) => {
+          const cls = s.step < found.stage ? 'done' : s.step === found.stage ? 'current' : '';
+          const icon = s.step < found.stage ? '✓ ' : s.step === found.stage ? '● ' : '○ ';
+          return `<div class="stepper-item ${cls}"><strong>${icon}${s.title}</strong><span style="color:var(--ink-500);">${s.desc}</span></div>`;
+        }).join('')}
+      </div>
+      ${reviewHtml}
+    </div>
+  `;
+}
+
+// =========================================================================
+// Teacher Portal (Role-Protected Portfolio Review)
+// =========================================================================
+function initTeacherPortal() {
+  try {
+    const saved = localStorage.getItem(TEACHER_SESSION_KEY);
+    if (saved) currentTeacher = JSON.parse(saved);
+  } catch {}
+
+  const facFilter = document.getElementById('teacherFacultyFilter');
+  if (facFilter) {
+    FACULTIES.forEach((f) => {
+      const opt = document.createElement('option');
+      opt.value = f.name;
+      opt.textContent = f.name;
+      facFilter.appendChild(opt);
+    });
+    facFilter.addEventListener('change', renderTeacherDashboard);
+  }
+
+  document.getElementById('teacherStageFilter')?.addEventListener('change', renderTeacherDashboard);
+  document.getElementById('teacherSearchInput')?.addEventListener('input', renderTeacherDashboard);
+
+  document.getElementById('teacherHeaderLogout')?.addEventListener('click', logoutTeacher);
+  document.getElementById('teacherBannerLogout')?.addEventListener('click', logoutTeacher);
+
+  // Quick demo teacher login chips
+  document.querySelectorAll('[data-teacher-demo]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.getElementById('teacherIdentifier').value = btn.getAttribute('data-teacher-demo');
+      document.getElementById('teacherPassword').value = btn.getAttribute('data-teacher-pass');
+      document.getElementById('teacherLoginForm').dispatchEvent(new Event('submit'));
     });
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      pModal.classList.add('hidden');
-      rModal.classList.add('hidden');
-      aModal.classList.add('hidden');
+  document.getElementById('teacherLoginForm')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const errEl = document.getElementById('teacherLoginError');
+    errEl.classList.add('hidden');
+    const identifier = document.getElementById('teacherIdentifier').value.trim();
+    const password = document.getElementById('teacherPassword').value;
+
+    if (!identifier || !password) {
+      errEl.textContent = 'กรุณากรอกอีเมล/รหัสอาจารย์ และรหัสผ่าน';
+      errEl.classList.remove('hidden');
+      return;
     }
+
+    if (apiAvailable) {
+      try {
+        const res = await fetch('/api/auth/teacher-login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier, password })
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          errEl.textContent = json.error || 'เข้าสู่ระบบอาจารย์ไม่สำเร็จ';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        setLoggedInTeacher(json.teacher);
+        return;
+      } catch {}
+    }
+
+    // Local fallback (GitHub Pages)
+    const norm = identifier.toLowerCase();
+    const matched = LOCAL_TEACHERS.find(
+      (t) => (t.email.toLowerCase() === norm || t.staffCode.toLowerCase() === norm) && t.password === password
+    );
+    if (!matched) {
+      errEl.textContent = 'อีเมล/รหัสอาจารย์ หรือรหัสผ่านไม่ถูกต้อง (สามารถคลิกบัญชีอาจารย์ด้านล่างเพื่อเข้าสู่ระบบได้)';
+      errEl.classList.remove('hidden');
+      return;
+    }
+    const { password: _pw, ...safeTeacher } = matched;
+    setLoggedInTeacher(safeTeacher);
+  });
+
+  syncTeacherUI();
+}
+
+function setLoggedInTeacher(teacher) {
+  currentTeacher = teacher;
+  localStorage.setItem(TEACHER_SESSION_KEY, JSON.stringify(teacher));
+  syncTeacherUI();
+  renderTeacherDashboard();
+}
+
+function logoutTeacher() {
+  currentTeacher = null;
+  localStorage.removeItem(TEACHER_SESSION_KEY);
+  syncTeacherUI();
+}
+
+function syncTeacherUI() {
+  const loginSec = document.getElementById('teacherLoginSection');
+  const dashSec = document.getElementById('teacherDashboardSection');
+  const headerPill = document.getElementById('teacherHeaderPill');
+  if (!loginSec || !dashSec) return;
+
+  if (currentTeacher) {
+    loginSec.classList.add('hidden');
+    dashSec.classList.remove('hidden');
+    headerPill?.classList.remove('hidden');
+    document.getElementById('teacherHeaderName').textContent = `👩‍🏫 ${currentTeacher.name}`;
+    document.getElementById('teacherBannerName').textContent = `${currentTeacher.name} (${currentTeacher.staffCode})`;
+    document.getElementById('teacherBannerMeta').textContent = ` · ${currentTeacher.role} — ${currentTeacher.faculty}`;
+    renderTeacherDashboard();
+  } else {
+    loginSec.classList.remove('hidden');
+    dashSec.classList.add('hidden');
+    headerPill?.classList.add('hidden');
+  }
+}
+
+function renderTeacherDashboard() {
+  const tbody = document.getElementById('teacherTableBody');
+  if (!tbody || !currentTeacher) return;
+
+  const all = cachedApplications;
+  document.getElementById('kpiTotal').textContent = all.length;
+  document.getElementById('kpiPending').textContent = all.filter((a) => Number(a.stage) <= 2).length;
+  document.getElementById('kpiInterview').textContent = all.filter((a) => Number(a.stage) === 3).length;
+  document.getElementById('kpiConfirmed').textContent = all.filter((a) => Number(a.stage) === 4).length;
+
+  const q = (document.getElementById('teacherSearchInput')?.value || '').trim().toLowerCase();
+  const fac = document.getElementById('teacherFacultyFilter')?.value || 'all';
+  const stage = document.getElementById('teacherStageFilter')?.value || 'all';
+
+  const filtered = all.filter((a) => {
+    const matchFac = fac === 'all' || a.faculty === fac;
+    const matchStage = stage === 'all' || String(a.stage) === stage;
+    const matchQ = !q ||
+      a.appId.toLowerCase().includes(q) ||
+      a.fullName.toLowerCase().includes(q) ||
+      a.school.toLowerCase().includes(q) ||
+      a.major.toLowerCase().includes(q);
+    return matchFac && matchStage && matchQ;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--ink-500);">ไม่พบรายการใบสมัครที่ตรงกับเงื่อนไข</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((a) => {
+    const scoreBadge = a.reviewScore !== null && a.reviewScore !== undefined
+      ? `<span class="round-status status-open" style="margin-top:4px; display:inline-block;">คะแนน ${escapeHtml(a.reviewScore)}/100</span>`
+      : '<span class="round-status status-upcoming" style="margin-top:4px; display:inline-block;">ยังไม่ให้คะแนน</span>';
+    return `
+      <tr>
+        <td>
+          <strong style="color:var(--green-800); font-family:'Inter',sans-serif;">${escapeHtml(a.appId)}</strong><br/>
+          <small style="color:var(--ink-300);">${escapeHtml(a.submittedAt)}</small>
+        </td>
+        <td>
+          <strong>${escapeHtml(a.prefix + a.fullName)}</strong><br/>
+          <small style="color:var(--ink-500);">${escapeHtml(a.school)}</small>
+        </td>
+        <td>
+          ${escapeHtml(a.faculty)}<br/>
+          <small style="color:var(--ink-500);">${escapeHtml(a.major)}</small>
+        </td>
+        <td>
+          <strong>GPAX ${escapeHtml(a.gpax)}</strong><br/>
+          ${scoreBadge}
+        </td>
+        <td>
+          <span class="round-status ${Number(a.stage) >= 3 ? 'status-open' : 'status-soon'}">${escapeHtml(STAGE_LABELS[a.stage] || 'รอตรวจ')}</span>
+        </td>
+        <td>
+          <button type="button" class="btn btn-primary btn-sm" data-open-review="${escapeHtml(a.appId)}">
+            👁️ ดูพอร์ต / ประเมิน
+          </button>
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  tbody.querySelectorAll('[data-open-review]').forEach((btn) => {
+    btn.addEventListener('click', () => openPortfolioReviewModal(btn.getAttribute('data-open-review')));
+  });
+}
+
+async function openPortfolioReviewModal(appId) {
+  let app = cachedApplications.find((a) => a.appId === appId);
+  if (apiAvailable) {
+    try {
+      const res = await fetch(`/api/applications/${encodeURIComponent(appId)}`);
+      if (res.ok) {
+        const json = await res.json();
+        app = json.application;
+        upsertCachedApplication(app);
+      }
+    } catch {}
+  }
+  if (!app) return;
+
+  const modal = document.getElementById('reviewModal');
+  const body = document.getElementById('reviewModalBody');
+
+  let previewContent = `<p style="font-size:0.86rem; color:var(--ink-500);">ชื่อไฟล์ที่อัปโหลด: <strong>${escapeHtml(app.portfolioFileName)}</strong> (${escapeHtml(app.portfolioFileSize)})</p>`;
+  if (app.portfolioDataUrl) {
+    if (app.portfolioDataUrl.startsWith('data:image/')) {
+      previewContent += `<img src="${app.portfolioDataUrl}" alt="ภาพพอร์ตโฟลิโอ" class="portfolio-preview-img" />`;
+    } else if (app.portfolioDataUrl.startsWith('data:application/pdf')) {
+      previewContent += `<div style="margin-top:10px;"><a href="${app.portfolioDataUrl}" download="${escapeHtml(app.portfolioFileName)}" class="btn btn-outline btn-sm">📥 ดาวน์โหลดไฟล์ PDF พอร์ตโฟลิโอ</a></div>`;
+    }
+  }
+  if (app.portfolioUrl) {
+    previewContent += `<div style="margin-top:10px;"><a href="${escapeHtml(app.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">🔗 เปิดลิงก์พอร์ตโฟลิโอออนไลน์ ↗</a></div>`;
+  }
+
+  body.innerHTML = `
+    <div style="margin-bottom:14px;">
+      <span class="app-code-badge">${escapeHtml(app.appId)}</span>
+      <h3 id="reviewModalTitle" style="font-family:var(--font-heading); font-size:1.25rem; color:var(--green-900); margin-top:8px;">
+        ${escapeHtml(app.prefix + app.fullName)}
+      </h3>
+      <p style="font-size:0.88rem; color:var(--ink-500);">${escapeHtml(app.faculty)} · ${escapeHtml(app.major)}</p>
+    </div>
+
+    <div class="receipt-summary" style="margin-bottom:12px;">
+      <div><strong>โรงเรียนเดิม:</strong> ${escapeHtml(app.school)} · <strong>GPAX:</strong> ${escapeHtml(app.gpax)}</div>
+      <div><strong>ติดต่อผู้สมัคร:</strong> ${escapeHtml(app.phone)} · ${escapeHtml(app.email)}</div>
+      <div><strong>ทุนการศึกษาที่ขอ:</strong> ${escapeHtml(app.scholarship)}</div>
+      <div><strong>เหตุผลและผลงานเด่น:</strong> ${escapeHtml(app.statement || '-')}</div>
+    </div>
+
+    <div class="portfolio-preview-box">
+      <strong style="color:var(--green-900); display:block; margin-bottom:6px;">📁 แฟ้มสะสมผลงาน (Portfolio) ของผู้สมัคร</strong>
+      ${previewContent}
+    </div>
+
+    <form id="teacherReviewForm" class="review-form-box">
+      <h4 style="font-family:var(--font-heading); color:var(--green-900); margin-bottom:12px;">บันทึกผลการตรวจพอร์ตโดยอาจารย์</h4>
+      <div class="form-grid-2" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label for="revStage">อัปเดตสถานะการพิจารณา</label>
+          <select id="revStage">
+            <option value="1" ${Number(app.stage) === 1 ? 'selected' : ''}>1. ส่งใบสมัครแล้ว</option>
+            <option value="2" ${Number(app.stage) === 2 ? 'selected' : ''}>2. กำลังตรวจพอร์ต</option>
+            <option value="3" ${Number(app.stage) === 3 ? 'selected' : ''}>3. ประกาศสิทธิ์สัมภาษณ์</option>
+            <option value="4" ${Number(app.stage) === 4 ? 'selected' : ''}>4. ยืนยันสิทธิ์เข้าศึกษา</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="revScore">คะแนนพอร์ตโฟลิโอ (0 – 100)</label>
+          <input type="number" id="revScore" min="0" max="100" value="${app.reviewScore !== null && app.reviewScore !== undefined ? escapeHtml(app.reviewScore) : ''}" placeholder="เช่น 90" />
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="revNote">ความเห็นคณะกรรมการ / ข้อเสนอแนะ</label>
+        <textarea id="revNote" rows="2" placeholder="ระบุความเห็นจากการตรวจแฟ้มสะสมผลงาน...">${escapeHtml(app.reviewNote || '')}</textarea>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <small style="color:var(--ink-500);">ผู้ประเมิน: <strong>${escapeHtml(currentTeacher?.name || '-')}</strong></small>
+        <button type="submit" class="btn btn-primary btn-sm">บันทึกผลประเมิน (Realtime)</button>
+      </div>
+    </form>
+  `;
+
+  modal.classList.remove('hidden');
+
+  document.getElementById('teacherReviewForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const stage = Number(document.getElementById('revStage').value);
+    const scoreRaw = document.getElementById('revScore').value.trim();
+    const reviewScore = scoreRaw === '' ? null : Math.max(0, Math.min(100, Number(scoreRaw)));
+    const reviewNote = document.getElementById('revNote').value.trim();
+    const reviewedBy = currentTeacher?.name || 'อาจารย์ผู้ตรวจ';
+
+    if (apiAvailable) {
+      try {
+        const res = await fetch(`/api/applications/${encodeURIComponent(app.appId)}/review`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ stage, reviewScore, reviewNote, reviewedBy })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          upsertCachedApplication(json.application);
+        }
+      } catch {}
+    } else {
+      const updated = { ...app, stage, reviewScore, reviewNote, reviewedBy };
+      upsertCachedApplication(updated);
+      saveAllLocalApplications(cachedApplications);
+    }
+
+    renderTeacherDashboard();
+    modal.classList.add('hidden');
+  });
+}
+
+// =========================================================================
+// Realtime SQLite API + SSE + LocalStorage Sync
+// =========================================================================
+async function initRealtimeDatabase() {
+  const badge = document.getElementById('dbStatusBadge');
+  try {
+    const res = await fetch('/api/applications');
+    if (!res.ok) throw new Error('API unavailable');
+    const json = await res.json();
+    apiAvailable = true;
+    cachedApplications = json.applications || [];
+    if (badge) badge.innerHTML = '<span class="live-dot"></span> เชื่อมต่อฐานข้อมูล SQLite · ออนไลน์ Realtime';
+    renderSavedApplications();
+    renderTeacherDashboard();
+    connectSSE();
+  } catch {
+    apiAvailable = false;
+    ensureSampleApplicationsLocal();
+    cachedApplications = getSavedApplicationsLocal();
+    if (badge) badge.innerHTML = '<span class="live-dot"></span> พร้อมใช้งาน (โหมดเว็บสาธารณะ LocalStorage)';
+    renderSavedApplications();
+    renderTeacherDashboard();
+  }
+}
+
+function connectSSE() {
+  if (typeof EventSource === 'undefined') return;
+  const es = new EventSource('/api/events');
+  const handleUpdate = (event) => {
+    try {
+      const record = JSON.parse(event.data);
+      upsertCachedApplication(record);
+      renderSavedApplications();
+      renderTeacherDashboard();
+    } catch {}
+  };
+  es.addEventListener('application_created', handleUpdate);
+  es.addEventListener('application_updated', handleUpdate);
+}
+
+function upsertCachedApplication(record) {
+  const idx = cachedApplications.findIndex((a) => a.appId === record.appId);
+  if (idx >= 0) {
+    // Keep existing dataUrl if SSE omitted it
+    const existingDataUrl = cachedApplications[idx].portfolioDataUrl || '';
+    cachedApplications[idx] = { ...cachedApplications[idx], ...record, portfolioDataUrl: record.portfolioDataUrl || existingDataUrl };
+  } else {
+    cachedApplications.unshift(record);
+  }
+}
+
+function getSavedApplicationsLocal() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAllLocalApplications(list) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  } catch {}
+}
+
+function ensureSampleApplicationsLocal() {
+  const apps = getSavedApplicationsLocal();
+  let changed = false;
+  SAMPLE_APPLICATIONS.forEach((sample) => {
+    if (!apps.some((a) => a.appId === sample.appId)) {
+      apps.push(sample);
+      changed = true;
+    }
+  });
+  if (changed) saveAllLocalApplications(apps);
+}
+
+function saveApplicationLocal(record) {
+  const apps = getSavedApplicationsLocal();
+  apps.unshift(record);
+  saveAllLocalApplications(apps);
+}
+
+function renderSavedApplications() {
+  const countEl = document.getElementById('savedAppsCount');
+  if (countEl) countEl.textContent = cachedApplications.length;
+  const listEl = document.getElementById('savedAppsList');
+  if (!listEl) return;
+
+  listEl.innerHTML = cachedApplications.map((a) => `
+    <div class="saved-app-item" data-view-app="${escapeHtml(a.appId)}">
+      <div>
+        <strong>${escapeHtml(a.appId)} · ${escapeHtml(a.prefix + a.fullName)}</strong>
+        <span>${escapeHtml(a.faculty)} — ${escapeHtml(a.major)}</span>
+      </div>
+      <span class="round-status status-open">ดูสถานะ</span>
+    </div>
+  `).join('');
+
+  listEl.querySelectorAll('[data-view-app]').forEach((item) => {
+    item.addEventListener('click', () => {
+      const id = item.getAttribute('data-view-app');
+      document.getElementById('trackInput').value = id;
+      searchApplicationStatus(id);
+    });
   });
 }
 

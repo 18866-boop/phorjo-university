@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คณะและหลักสูตร | มหาวิทยาลัยพ่อโจ (Phorjo University)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="faculties">
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-pill"><span class="pulse-dot"></span> เปิดสอน 8 คณะ/วิทยาลัย กว่า 65 หลักสูตรทันสมัย</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="admission.html" class="top-link">ระบบรับสมัคร (Admission)</a>
+        <a href="teacher.html" class="top-link">ระบบอาจารย์ / ตรวจพอร์ต</a>
+        <a href="personnel.html" class="top-link">ทำเนียบบุคลากร</a>
+        <span class="top-divider"></span>
+        <span class="top-hotline">☎ 053-873-999</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="52" height="52" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-th">มหาวิทยาลัยพ่อโจ</span>
+          <span class="brand-en">PHORJO UNIVERSITY</span>
+        </div>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="faculties.html" class="nav-link active">คณะและหลักสูตร</a>
+        <a href="personnel.html" class="nav-link">บุคลากร</a>
+        <a href="admission.html" class="nav-link">สมัครเข้าศึกษา</a>
+        <a href="teacher.html" class="nav-link">ระบบอาจารย์</a>
+      </nav>
+      <div class="header-actions">
+        <a href="teacher.html" class="btn btn-outline btn-sm">เข้าสู่ระบบอาจารย์</a>
+        <a href="admission.html" class="btn btn-primary btn-sm">สมัครเข้าศึกษา</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / คณะและหลักสูตร</span>
+        <h1>คณะและหลักสูตรที่เปิดสอน</h1>
+        <p>เลือกเส้นทางอนาคตที่ใช่ ครบทั้งระดับปริญญาตรี ปริญญาโท และปริญญาเอก พร้อมกดสมัครเรียนได้ทันที</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">หลักสูตร TCAS 70</span>
+            <h2 class="section-title">8 คณะ / วิทยาลัย มหาวิทยาลัยพ่อโจ</h2>
+          </div>
+          <div class="filter-pills" id="facultyLevelFilters" role="tablist" aria-label="กรองตามกลุ่มสาขา">
+            <button class="pill active" data-level="all">ทั้งหมด (8 คณะ)</button>
+            <button class="pill" data-level="เกษตรและสิ่งแวดล้อม">เกษตร &amp; สิ่งแวดล้อม</button>
+            <button class="pill" data-level="เทคโนโลยีและวิศวกรรม">เทคโนโลยี &amp; วิศวกรรม</button>
+            <button class="pill" data-level="บริหารและการออกแบบ">บริหาร &amp; ออกแบบ</button>
+          </div>
+        </div>
+
+        <div class="faculty-grid" id="facultyGrid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner" style="padding: 28px 24px;">
+      <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University).</span>
+      <span><a href="index.html">หน้าแรก</a> · <a href="admission.html">สมัครเข้าศึกษา</a> · <a href="teacher.html">ระบบอาจารย์</a></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

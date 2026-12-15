@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบรับสมัครนักศึกษาและยื่นพอร์ต TCAS 70 | มหาวิทยาลัยพ่อโจ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admission">
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-pill"><span class="pulse-dot"></span> PJU Admission Portal · ระบบรับสมัครนักศึกษาใหม่ TCAS 70</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="index.html" class="top-link">กลับหน้าหลักมหาวิทยาลัย</a>
+        <a href="teacher.html" class="top-link">เข้าสู่ระบบอาจารย์ตรวจพอร์ต</a>
+        <span class="top-divider"></span>
+        <span class="top-hotline">☎ 053-873-999</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="52" height="52" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-th">มหาวิทยาลัยพ่อโจ</span>
+          <span class="brand-en">PJU ADMISSION</span>
+        </div>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
+        <a href="personnel.html" class="nav-link">บุคลากร</a>
+        <a href="admission.html" class="nav-link active">สมัครเข้าศึกษา</a>
+        <a href="teacher.html" class="nav-link">ระบบอาจารย์</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm" id="headerAuthBtn">เข้าสู่ระบบ / ลงทะเบียน</button>
+        <div class="user-nav-pill hidden" id="headerUserPill">
+          <span class="user-nav-name" id="headerUserName">ผู้สมัคร</span>
+          <button type="button" class="user-logout-btn" id="headerLogoutBtn">ออก</button>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / ระบบรับสมัครนักศึกษา (TCAS 70)</span>
+        <h1>ระบบรับสมัครเข้าศึกษาและยื่นพอร์ตโฟลิโอ</h1>
+        <p>ลงทะเบียนผู้สมัคร เข้าสู่ระบบ ยื่นแฟ้มสะสมผลงาน (Portfolio) และตรวจสอบผลการพิจารณาจากคณะกรรมการได้ทันที</p>
+      </div>
+    </section>
+
+    <section class="section admission-section" id="admission">
+      <div class="container">
+        <!-- TCAS Rounds Timeline -->
+        <div class="tcas-timeline">
+          <div class="tcas-round active">
+            <div class="round-header">
+              <span class="round-num">รอบที่ 1</span>
+              <span class="round-status status-open">เปิดรับสมัครอยู่</span>
+            </div>
+            <h4>Portfolio (แฟ้มสะสมผลงาน)</h4>
+            <p>15 ธ.ค. 69 – 31 ม.ค. 70</p>
+            <small>คัดเลือกจากผลงานและสัมภาษณ์ ไม่ใช้คะแนนสอบกลาง</small>
+          </div>
+          <div class="tcas-round">
+            <div class="round-header">
+              <span class="round-num">รอบที่ 2</span>
+              <span class="round-status status-soon">เร็วๆ นี้</span>
+            </div>
+            <h4>Quota (โควตาภาคเหนือและทายาทเกษตร)</h4>
+            <p>15 ก.พ. – 31 มี.ค. 70</p>
+            <small>สำหรับนักเรียนในเขตพื้นที่และโครงการพิเศษ</small>
+          </div>
+          <div class="tcas-round">
+            <div class="round-header">
+              <span class="round-num">รอบที่ 3</span>
+              <span class="round-status status-upcoming">พ.ค. 70</span>
+            </div>
+            <h4>Admission (รับกลางร่วมกัน)</h4>
+            <p>6 – 12 พ.ค. 70</p>
+            <small>ใช้คะแนน TGAT / TPAT / A-Level ตามเกณฑ์สาขา</small>
+          </div>
+          <div class="tcas-round">
+            <div class="round-header">
+              <span class="round-num">รอบที่ 4</span>
+              <span class="round-status status-upcoming">มิ.ย. 70</span>
+            </div>
+            <h4>Direct Admission (รับตรงอิสระ)</h4>
+            <p>1 – 15 มิ.ย. 70</p>
+            <small>เปิดรับเพิ่มเติมในสาขาที่ยังมีที่นั่งว่าง</small>
+          </div>
+        </div>
+
+        <!-- Portal Card (Student Only — Teacher Review is on teacher.html) -->
+        <div class="portal-card">
+          <div class="portal-tabs" role="tablist">
+            <button class="portal-tab active" id="tabApplyBtn" data-portal-tab="apply" role="tab" aria-selected="true">
+              <span>📝</span> สมัครเข้าศึกษา / ยื่นพอร์ตออนไลน์
+            </button>
+            <button class="portal-tab" id="tabTrackBtn" data-portal-tab="track" role="tab" aria-selected="false">
+              <span>🔎</span> ตรวจสอบสถานะการสมัคร (<span id="savedAppsCount">0</span>)
+            </button>
+          </div>
+          <div class="db-status-bar">
+            <span class="db-live-pill" id="dbStatusBadge">
+              <span class="live-dot"></span> กำลังเชื่อมต่อระบบฐานข้อมูล...
+            </span>
+            <span class="db-live-meta">
+              สำหรับอาจารย์/กรรมการตรวจพอร์ต: <a href="teacher.html" style="color:var(--green-700); font-weight:700; text-decoration:underline;">เข้าสู่ระบบอาจารย์ →</a>
+            </span>
+          </div>
+
+          <!-- TAB 1: Application & Portfolio Form (SWU-Style Auth Gated) -->
+          <div class="portal-panel active" id="panelApply">
+            <div class="swu-steps-bar">
+              <div class="swu-step"><span>1</span> ลงทะเบียนบัญชี</div>
+              <div class="swu-step"><span>2</span> เข้าสู่ระบบ</div>
+              <div class="swu-step"><span>3</span> สมัคร &amp; ยื่นพอร์ต</div>
+              <div class="swu-step"><span>4</span> ชำระค่าสมัคร QR</div>
+              <div class="swu-step"><span>5</span> รออาจารย์ตรวจผล</div>
+            </div>
+
+            <div class="auth-gate-card" id="admissionAuthGate">
+              <div class="auth-gate-icon">🔐</div>
+              <h3>กรุณาเข้าสู่ระบบหรือลงทะเบียนผู้สมัครใหม่ก่อนสมัครเข้าศึกษา</h3>
+              <p>
+                ระบบรับสมัครนักศึกษามหาวิทยาลัยพ่อโจ กำหนดให้ผู้สมัครสร้างบัญชีด้วยเลขประจำตัวประชาชน 13 หลักและรหัสผ่าน
+                เพื่อยื่นพอร์ตโฟลิโอส่งให้คณะกรรมการอาจารย์ตรวจพิจารณา และติดตามผลคะแนน/สิทธิ์สัมภาษณ์ได้ตลอดเวลา
+              </p>
+              <div class="auth-gate-actions">
+                <button type="button" class="btn btn-primary btn-lg" data-open-auth="login">เข้าสู่ระบบผู้สมัคร (Log In)</button>
+                <button type="button" class="btn btn-outline btn-lg" data-open-auth="signup">ลงทะเบียนผู้สมัครใหม่ (Sign Up)</button>
+              </div>
+              <div class="auth-demo-hint">
+                ทดลองเข้าสู่ระบบด่วนด้วยบัญชีตัวอย่าง:
+                <button type="button" class="link-chip" id="quickDemoLoginBtn">เข้าสู่ระบบทันที (ต้นกล้า · 1509900123456)</button>
+              </div>
+            </div>
+
+            <div class="signed-in-banner hidden" id="signedInBanner">
+              <div>
+                <span class="badge-auth-ok">✓ เข้าสู่ระบบผู้สมัครแล้ว</span>
+                <strong id="bannerUserName">-</strong>
+                <span id="bannerUserMeta" style="color:var(--ink-500); font-size:0.86rem;"></span>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm" id="bannerLogoutBtn">ออกจากระบบ</button>
+            </div>
+
+            <form id="admissionForm" class="hidden" novalidate>
+              <div class="form-section">
+                <div class="form-section-title">
+                  <span class="step-badge">1</span>
+                  <div>
+                    <h3>เลือกรอบการรับสมัคร คณะ และสาขาวิชา</h3>
+                    <p>เลือกคณะและหลักสูตรที่ต้องการยื่นสมัครเข้าศึกษาต่อ</p>
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="appRound">รอบการรับสมัคร <span class="req">*</span></label>
+                    <select id="appRound" name="round" required>
+                      <option value="รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)">รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)</option>
+                      <option value="รอบที่ 2 Quota (โควตาพื้นที่และโครงการพิเศษ)">รอบที่ 2 Quota (โควตาพื้นที่)</option>
+                      <option value="รอบที่ 3 Admission">รอบที่ 3 Admission</option>
+                      <option value="รอบที่ 4 Direct Admission">รอบที่ 4 Direct Admission</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="appFaculty">คณะ / วิทยาลัย <span class="req">*</span></label>
+                    <select id="appFaculty" name="faculty" required>
+                      <option value="">-- เลือกคณะ --</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="appMajor">สาขาวิชาที่ต้องการสมัคร <span class="req">*</span></label>
+                    <select id="appMajor" name="major" required disabled>
+                      <option value="">-- กรุณาเลือกคณะก่อน --</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-section-title">
+                  <span class="step-badge">2</span>
+                  <div>
+                    <h3>ข้อมูลส่วนตัวและการศึกษาของผู้สมัคร</h3>
+                    <p>ระบบดึงข้อมูลจากบัญชีผู้สมัครให้อัตโนมัติ สามารถตรวจสอบและกรอกเกรดเฉลี่ยเพิ่มเติมได้</p>
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="appPrefix">คำนำหน้า <span class="req">*</span></label>
+                    <select id="appPrefix" name="prefix" required>
+                      <option value="นาย">นาย</option>
+                      <option value="นางสาว">นางสาว</option>
+                      <option value="นาง">นาง</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="appFullName">ชื่อ – นามสกุล <span class="req">*</span></label>
+                    <input type="text" id="appFullName" name="fullName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="appCitizenId">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label>
+                    <input type="text" id="appCitizenId" name="citizenId" maxlength="13" inputmode="numeric" required />
+                  </div>
+                </div>
+                <div class="form-grid-3">
+                  <div class="form-group">
+                    <label for="appEmail">อีเมลติดต่อ <span class="req">*</span></label>
+                    <input type="email" id="appEmail" name="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="appPhone">เบอร์โทรศัพท์มือถือ <span class="req">*</span></label>
+                    <input type="tel" id="appPhone" name="phone" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="appGpax">เกรดเฉลี่ยสะสม (GPAX) <span class="req">*</span></label>
+                    <input type="number" id="appGpax" name="gpax" step="0.01" min="0" max="4" placeholder="เช่น 3.55" required />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label for="appSchool">โรงเรียน / สถานศึกษาเดิม <span class="req">*</span></label>
+                    <input type="text" id="appSchool" name="school" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="appScholarship">ความประสงค์ขอรับทุนการศึกษา</label>
+                    <select id="appScholarship" name="scholarship">
+                      <option value="ไม่ขอรับทุน">ไม่ขอรับทุนการศึกษา</option>
+                      <option value="ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)">ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)</option>
+                      <option value="ทุนทายาทเกษตรกรรุ่นใหม่">ทุนทายาทเกษตรกรรุ่นใหม่</option>
+                      <option value="ทุนสนับสนุนการศึกษา / กยศ.">ทุนสนับสนุนการศึกษา / กยศ.</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section">
+                <div class="form-section-title">
+                  <span class="step-badge">3</span>
+                  <div>
+                    <h3>อัปโหลดแฟ้มสะสมผลงาน (Portfolio) เพื่อส่งให้อาจารย์ตรวจ</h3>
+                    <p>รองรับไฟล์ PDF, JPG, PNG (แนะนำไม่เกิน 5 MB เพื่อให้อาจารย์เปิดดูพรีวิวได้ทันทีในระบบ)</p>
+                  </div>
+                </div>
+
+                <div class="upload-dropzone" id="portfolioDropzone">
+                  <input type="file" id="portfolioFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
+                  <div class="upload-content" id="uploadPlaceholder">
+                    <div class="upload-icon">📄</div>
+                    <h4>คลิกเพื่อเลือกไฟล์ Portfolio หรือลากไฟล์มาวางที่นี่</h4>
+                    <p>รองรับไฟล์ .PDF, .JPG, .PNG — อาจารย์สามารถเปิดดูและดาวน์โหลดไฟล์ได้ในหน้าตรวจพอร์ต</p>
+                    <button type="button" class="btn btn-outline btn-sm" id="selectFileBtn">เลือกไฟล์จากเครื่อง</button>
+                  </div>
+                  <div class="upload-file-preview hidden" id="uploadPreview">
+                    <div class="file-chip">
+                      <span class="file-chip-icon">📎</span>
+                      <div class="file-chip-info">
+                        <strong id="fileNameDisplay">portfolio.pdf</strong>
+                        <span id="fileSizeDisplay">2.4 MB</span>
+                      </div>
+                      <button type="button" class="btn-icon-remove" id="removeFileBtn" title="ลบไฟล์">✕</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid-2" style="margin-top: 18px;">
+                  <div class="form-group">
+                    <label for="appPortfolioUrl">ลิงก์ผลงานเพิ่มเติม (Google Drive / Canva / GitHub / YouTube)</label>
+                    <input type="url" id="appPortfolioUrl" name="portfolioUrl" placeholder="https://..." />
+                  </div>
+                  <div class="form-group">
+                    <label for="appStatement">เหตุผลที่เลือกเรียนมหาวิทยาลัยพ่อโจ / ผลงานที่ภาคภูมิใจ</label>
+                    <textarea id="appStatement" name="statement" rows="2" placeholder="เล่าความสนใจ ผลงานเด่น หรือเป้าหมายในอนาคตของคุณสั้นๆ..."></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="appConsent" required />
+                  <span>ข้าพเจ้ารับรองว่าข้อมูลและแฟ้มสะสมผลงานที่ยื่นสมัครเป็นความจริงทุกประการ</span>
+                </label>
+                <div class="form-error-msg hidden" id="formErrorMsg"></div>
+                <button type="submit" class="btn btn-primary btn-lg">ส่งใบสมัครและยื่นพอร์ตโฟลิโอ</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- TAB 2: Track Application Status -->
+          <div class="portal-panel" id="panelTrack">
+            <div class="track-search-bar">
+              <div class="track-input-wrap">
+                <input type="text" id="trackInput" placeholder="กรอกรหัสใบสมัคร (เช่น PJU70-00001) หรือเลขบัตรประชาชน 13 หลัก" />
+                <button type="button" class="btn btn-primary" id="trackSearchBtn">ตรวจสอบสถานะ</button>
+              </div>
+              <div class="track-sample-hint">
+                ทดลองตรวจสอบด้วยรหัสตัวอย่าง:
+                <button type="button" class="link-chip" data-fill-track="PJU70-00001">PJU70-00001</button>
+                <button type="button" class="link-chip" data-fill-track="PJU70-00002">PJU70-00002</button>
+              </div>
+            </div>
+
+            <div id="trackResultContainer"></div>
+
+            <div class="saved-apps-section">
+              <h4>รายการใบสมัครของคุณ / ใบสมัครล่าสุดในระบบ</h4>
+              <div class="saved-apps-list" id="savedAppsList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner" style="padding: 28px 24px;">
+      <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University).</span>
+      <span><a href="index.html">หน้าแรก</a> · <a href="faculties.html">คณะและหลักสูตร</a> · <a href="teacher.html">ระบบอาจารย์</a></span>
+    </div>
+  </footer>
+
+  <!-- Student Auth Modal -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card modal-auth">
+      <button class="modal-close" id="closeAuthModal" aria-label="ปิดหน้าต่าง">✕</button>
+      <div class="auth-modal-head">
+        <img src="assets/phorjo-logo.svg?v=purple" alt="มหาวิทยาลัยพ่อโจ" width="52" height="52" />
+        <div>
+          <h3 id="authModalTitle">ระบบรับสมัครเข้าศึกษา มหาวิทยาลัยพ่อโจ</h3>
+          <p>PJU Admission Account · เข้าสู่ระบบหรือลงทะเบียนผู้สมัครใหม่</p>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" id="authTabLogin" data-auth-tab="login">เข้าสู่ระบบ (Log In)</button>
+        <button type="button" class="auth-tab" id="authTabSignup" data-auth-tab="signup">ลงทะเบียนใหม่ (Sign Up)</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <div class="form-group">
+          <label for="loginIdentifier">เลขประจำตัวประชาชน 13 หลัก หรือ อีเมล <span class="req">*</span></label>
+          <input type="text" id="loginIdentifier" placeholder="1509900123456 หรือ tonkla.pju@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">รหัสผ่าน <span class="req">*</span></label>
+          <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่านของคุณ" required />
+        </div>
+        <div class="form-error-msg hidden" id="loginErrorMsg"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบเพื่อสมัครเข้าศึกษา</button>
+        <div class="auth-helper-row">
+          <span>บัญชีทดสอบ: <code>1509900123456</code> / <code>pju123456</code></span>
+          <button type="button" class="link-chip" id="modalDemoLoginBtn">เข้าสู่ระบบด่วน</button>
+        </div>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden" novalidate>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="suPrefix">คำนำหน้า <span class="req">*</span></label>
+            <select id="suPrefix" required>
+              <option value="นาย">นาย</option>
+              <option value="นางสาว">นางสาว</option>
+              <option value="นาง">นาง</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="suFullName">ชื่อ – นามสกุล <span class="req">*</span></label>
+            <input type="text" id="suFullName" placeholder="เช่น พิมพ์ชนก ใจดี" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="suCitizenId">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label>
+            <input type="text" id="suCitizenId" maxlength="13" inputmode="numeric" placeholder="1509900xxxxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="suPhone">เบอร์โทรศัพท์มือถือ <span class="req">*</span></label>
+            <input type="tel" id="suPhone" placeholder="08x-xxx-xxxx" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="suEmail">อีเมล <span class="req">*</span></label>
+            <input type="email" id="suEmail" placeholder="you@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="suSchool">โรงเรียน / สถานศึกษาเดิม <span class="req">*</span></label>
+            <input type="text" id="suSchool" placeholder="เช่น โรงเรียนสาธิตพ่อโจ" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="suPassword">ตั้งรหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <span class="req">*</span></label>
+          <input type="password" id="suPassword" placeholder="อย่างน้อย 6 ตัวอักษร" required />
+        </div>
+        <div class="form-error-msg hidden" id="signupErrorMsg"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">สร้างบัญชีผู้สมัครและเข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Receipt Modal -->
+  <div class="modal-backdrop hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+    <div class="modal-card modal-receipt">
+      <button class="modal-close" id="closeReceiptModal" aria-label="ปิดหน้าต่าง">✕</button>
+      <div id="receiptModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

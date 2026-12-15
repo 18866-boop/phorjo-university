@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>มหาวิทยาลัยพ่อโจ | Phorjo University (PJU) — มหาวิทยาลัยแห่งนวัตกรรมและชีวิตสีเขียว</title>
-  <meta name="description" content="เว็บไซต์ทางการมหาวิทยาลัยพ่อโจ (Phorjo University) คณะและหลักสูตร บุคลากร ข่าวประชาสัมพันธ์ และระบบรับสมัครนักศึกษา ยื่นพอร์ตโฟลิโอ TCAS 70" />
+  <title>มหาวิทยาลัยพ่อโจ | Phorjo University (PJU) — หน้าแรก</title>
+  <meta name="description" content="เว็บไซต์ทางการมหาวิทยาลัยพ่อโจ (Phorjo University) คณะและหลักสูตร บุคลากร ข่าวประชาสัมพันธ์ ระบบรับสมัครนักศึกษา TCAS 70 และระบบอาจารย์ตรวจพอร์ตโฟลิโอ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="home">
   <!-- Top Utility Bar -->
   <div class="top-bar">
     <div class="container top-bar-inner">
@@ -22,10 +22,9 @@
         </span>
       </div>
       <div class="top-bar-right">
-        <a href="#admission" class="top-link">ระบบรับสมัคร (Admission)</a>
-        <a href="#personnel" class="top-link">ทำเนียบบุคลากร</a>
-        <a href="#faculties" class="top-link">หลักสูตรที่เปิดสอน</a>
-        <a href="#contact" class="top-link">ติดต่อมหาวิทยาลัย</a>
+        <a href="admission.html" class="top-link">ระบบรับสมัคร (Admission)</a>
+        <a href="teacher.html" class="top-link">ระบบอาจารย์ / ตรวจพอร์ต</a>
+        <a href="personnel.html" class="top-link">ทำเนียบบุคลากร</a>
         <span class="top-divider"></span>
         <span class="top-hotline">☎ 053-873-999</span>
       </div>
@@ -35,7 +34,7 @@
   <!-- Main Header / Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
-      <a href="#home" class="brand" aria-label="มหาวิทยาลัยพ่อโจ หน้าแรก">
+      <a href="index.html" class="brand" aria-label="มหาวิทยาลัยพ่อโจ หน้าแรก">
         <div class="brand-crest" aria-hidden="true">
           <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="52" height="52" />
         </div>
@@ -46,21 +45,16 @@
       </a>
 
       <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
-        <a href="#home" class="nav-link active">หน้าแรก</a>
-        <a href="#about" class="nav-link">เกี่ยวกับมหาลัย</a>
-        <a href="#faculties" class="nav-link">คณะและหลักสูตร</a>
-        <a href="#personnel" class="nav-link">บุคลากร</a>
-        <a href="#news" class="nav-link">ข่าวสาร</a>
-        <a href="#admission" class="nav-link">รับสมัคร / ยื่นพอร์ต</a>
+        <a href="index.html" class="nav-link active">หน้าแรก</a>
+        <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
+        <a href="personnel.html" class="nav-link">บุคลากร</a>
+        <a href="admission.html" class="nav-link">สมัครเข้าศึกษา</a>
+        <a href="teacher.html" class="nav-link">ระบบอาจารย์</a>
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-outline btn-sm" id="headerAuthBtn">เข้าสู่ระบบ / ลงทะเบียน</button>
-        <a href="#admission" class="btn btn-primary btn-sm" id="headerApplyBtn">สมัครเข้าศึกษา</a>
-        <div class="user-nav-pill hidden" id="headerUserPill">
-          <span class="user-nav-name" id="headerUserName">ผู้สมัคร</span>
-          <button type="button" class="user-logout-btn" id="headerLogoutBtn" title="ออกจากระบบ">ออก</button>
-        </div>
+        <a href="teacher.html" class="btn btn-outline btn-sm">เข้าสู่ระบบอาจารย์</a>
+        <a href="admission.html" class="btn btn-primary btn-sm">สมัครเข้าศึกษา</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
@@ -70,7 +64,7 @@
 
   <main>
     <!-- Hero Section -->
-    <section class="hero" id="home">
+    <section class="hero">
       <div class="hero-bg">
         <img src="assets/campus-hero.jpg" alt="บรรยากาศมหาวิทยาลัยพ่อโจ" class="hero-img" />
         <div class="hero-overlay"></div>
@@ -89,44 +83,44 @@
           เปิดรับสมัครนักศึกษาใหม่ ประจำปีการศึกษา 2570 ทั้งรอบ Portfolio, Quota และ Admission แล้ววันนี้
         </p>
         <div class="hero-cta-group">
-          <a href="#admission" class="btn btn-gold btn-lg" id="heroApplyBtn">
+          <a href="admission.html" class="btn btn-gold btn-lg">
             <span>สมัครเข้าศึกษา (TCAS 70)</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
           </a>
-          <button type="button" class="btn btn-outline-light btn-lg" id="heroAuthBtn">เข้าสู่ระบบ / ลงทะเบียนผู้สมัคร</button>
-          <a href="#faculties" class="btn btn-glass btn-lg">สำรวจคณะและหลักสูตร</a>
+          <a href="faculties.html" class="btn btn-outline-light btn-lg">สำรวจคณะและหลักสูตร</a>
+          <a href="teacher.html" class="btn btn-glass btn-lg">ระบบอาจารย์ตรวจพอร์ต</a>
         </div>
       </div>
 
       <!-- Floating Quick Access Cards -->
       <div class="container hero-quick-wrap">
         <div class="hero-quick-grid">
-          <a href="#admission" class="quick-card" data-tab-jump="apply">
-            <div class="quick-icon">📁</div>
+          <a href="admission.html" class="quick-card">
+            <div class="quick-icon">📝</div>
             <div>
-              <h3>ยื่นพอร์ตออนไลน์</h3>
-              <p>อัปโหลดแฟ้มสะสมผลงาน รอบ 1 Portfolio</p>
+              <h3>สมัครเข้าศึกษา / ยื่นพอร์ต</h3>
+              <p>ลงทะเบียนผู้สมัครและอัปโหลด Portfolio</p>
             </div>
           </a>
-          <a href="#admission" class="quick-card" data-tab-jump="track">
-            <div class="quick-icon">🔍</div>
-            <div>
-              <h3>เช็กสถานะใบสมัคร</h3>
-              <p>ติดตามผลการพิจารณาด้วยรหัส PJU70</p>
-            </div>
-          </a>
-          <a href="#faculties" class="quick-card">
+          <a href="faculties.html" class="quick-card">
             <div class="quick-icon">🎓</div>
             <div>
               <h3>8 คณะ 65+ หลักสูตร</h3>
-              <p>ปริญญาตรี ปริญญาโท และปริญญาเอก</p>
+              <p>ดูรายละเอียดสาขาและค่าบำรุงการศึกษา</p>
             </div>
           </a>
-          <a href="#personnel" class="quick-card">
+          <a href="personnel.html" class="quick-card">
             <div class="quick-icon">👨‍🏫</div>
             <div>
-              <h3>ผู้บริหารและคณาจารย์</h3>
-              <p>ค้นหาอาจารย์ที่ปรึกษาและบุคลากร</p>
+              <h3>ทำเนียบผู้บริหารและคณาจารย์</h3>
+              <p>ค้นหาอาจารย์ที่ปรึกษาและฝ่ายรับสมัคร</p>
+            </div>
+          </a>
+          <a href="teacher.html" class="quick-card">
+            <div class="quick-icon">🔐</div>
+            <div>
+              <h3>ระบบอาจารย์ (ตรวจพอร์ต)</h3>
+              <p>สำหรับอาจารย์เปิดดูพอร์ตและให้คะแนน</p>
             </div>
           </a>
         </div>
@@ -159,13 +153,13 @@
           <div class="about-media">
             <img src="assets/campus-innovation.jpg" alt="นักศึกษามหาวิทยาลัยพ่อโจในห้องปฏิบัติการนวัตกรรม" class="about-img" />
             <div class="about-floating-card">
-              <span class="floating-badge">Green Campus #1</span>
+              <span class="floating-badge">Innovation Campus</span>
               <p>เน้นปฏิบัติจริง 70% ลงแปลงทดลองและห้องแล็บตั้งแต่วันแรก</p>
             </div>
           </div>
           <div class="about-text">
             <span class="section-eyebrow">เกี่ยวกับมหาวิทยาลัยพ่อโจ</span>
-            <h2 class="section-title">ลูกพ่อโจ สู้งาน เก่งเทคโนโลยี หัวใจสีเขียว</h2>
+            <h2 class="section-title">ลูกพ่อโจ สู้งาน เก่งเทคโนโลยี หัวใจสร้างสรรค์</h2>
             <p class="section-desc">
               มหาวิทยาลัยพ่อโจ ก่อตั้งขึ้นด้วยปณิธานในการผลิตบัณฑิตนักปฏิบัติที่มีความเชี่ยวชาญทั้งด้านเกษตรนวัตกรรม
               วิทยาศาสตร์ดิจิทัล วิศวกรรมสมัยใหม่ และการประกอบการธุรกิจอย่างยั่งยืน
@@ -195,67 +189,10 @@
               </li>
             </ul>
             <div class="about-actions">
-              <a href="#admission" class="btn btn-primary">สมัครเป็นลูกพ่อโจ รุ่นใหม่</a>
-              <a href="#personnel" class="btn btn-outline">พบกับคณะผู้บริหาร</a>
+              <a href="admission.html" class="btn btn-primary">สมัครเข้าศึกษา TCAS 70</a>
+              <a href="personnel.html" class="btn btn-outline">พบกับคณะผู้บริหารและอาจารย์</a>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Faculties & Programs Section -->
-    <section class="section section-tinted" id="faculties">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">คณะและหลักสูตร</span>
-            <h2 class="section-title">เลือกเส้นทางอนาคตที่ใช่สำหรับคุณ</h2>
-            <p class="section-desc">เปิดสอนครบทั้งระดับปริญญาตรี ปริญญาโท และปริญญาเอก พร้อมสาขานวัตกรรมยุคใหม่</p>
-          </div>
-          <div class="filter-pills" id="facultyLevelFilters" role="tablist" aria-label="กรองตามระดับการศึกษา">
-            <button class="pill active" data-level="all">ทั้งหมด (8 คณะ)</button>
-            <button class="pill" data-level="เกษตรและสิ่งแวดล้อม">เกษตร &amp; สิ่งแวดล้อม</button>
-            <button class="pill" data-level="เทคโนโลยีและวิศวกรรม">เทคโนโลยี &amp; วิศวกรรม</button>
-            <button class="pill" data-level="บริหารและการออกแบบ">บริหาร &amp; ออกแบบ</button>
-          </div>
-        </div>
-
-        <div class="faculty-grid" id="facultyGrid">
-          <!-- Rendered dynamically by app.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- Personnel Directory Section -->
-    <section class="section" id="personnel">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">ทำเนียบบุคลากรและคณาจารย์</span>
-          <h2 class="section-title">คณะผู้บริหาร คณาจารย์ และบุคลากร</h2>
-          <p class="section-desc">ทีมผู้บริหารผู้ทรงคุณวุฒิ คณาจารย์ผู้เชี่ยวชาญ และเจ้าหน้าที่ฝ่ายรับสมัครที่พร้อมดูแลนักศึกษาทุกคนอย่างใกล้ชิด</p>
-        </div>
-
-        <div class="personnel-toolbar">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            <input type="text" id="personnelSearch" placeholder="ค้นหาชื่อบุคลากร, ตำแหน่ง, คณะ หรือความเชี่ยวชาญ..." aria-label="ค้นหาบุคลากร" />
-          </div>
-          <div class="filter-pills" id="personnelDeptFilters">
-            <button class="pill active" data-dept="all">ทั้งหมด</button>
-            <button class="pill" data-dept="คณะผู้บริหาร">คณะผู้บริหาร</button>
-            <button class="pill" data-dept="เกษตรนวัตกรรม">เกษตรนวัตกรรม</button>
-            <button class="pill" data-dept="วิทย์-ดิจิทัล">วิทย์-ดิจิทัล</button>
-            <button class="pill" data-dept="วิศวกรรมศาสตร์">วิศวกรรมศาสตร์</button>
-            <button class="pill" data-dept="บริหารธุรกิจ">บริหารธุรกิจ</button>
-            <button class="pill" data-dept="งานรับสมัครและทะเบียน">งานรับสมัคร</button>
-          </div>
-        </div>
-
-        <div class="personnel-grid" id="personnelGrid">
-          <!-- Rendered dynamically by app.js -->
-        </div>
-        <div class="empty-state hidden" id="personnelEmpty">
-          <p>ไม่พบข้อมูลบุคลากรที่ตรงกับคำค้นหา กรุณาลองเปลี่ยนคำค้นหรือหมวดหมู่</p>
         </div>
       </div>
     </section>
@@ -268,7 +205,7 @@
             <span class="section-eyebrow">ข่าวประชาสัมพันธ์และกิจกรรม</span>
             <h2 class="section-title">ความเคลื่อนไหวในรั้วพ่อโจ</h2>
           </div>
-          <a href="#admission" class="btn btn-outline btn-sm">ดูกำหนดการ TCAS 70 →</a>
+          <a href="admission.html" class="btn btn-outline btn-sm">ไปหน้ารับสมัคร TCAS 70 →</a>
         </div>
 
         <div class="news-grid">
@@ -277,10 +214,10 @@
             <time class="news-date">15 ธันวาคม 2569</time>
             <h3>เปิดรับสมัครนักศึกษาใหม่ TCAS 70 รอบที่ 1 Portfolio ไม่ต้องใช้คะแนนสอบข้อเขียน!</h3>
             <p>
-              มหาวิทยาลัยพ่อโจ เปิดรับสมัครนักเรียนชั้น ม.6 ปวช. และ ปวส. ยื่นแฟ้มสะสมผลงาน (Portfolio)
+              มหาวิทยาลัยพ่อโจ เปิดรับสมัครนักเรียนชั้น ม.6 ปวช. และ ปวส. ลงทะเบียนและยื่นแฟ้มสะสมผลงาน (Portfolio)
               เข้าศึกษาต่อใน 8 คณะ 65 หลักสูตร พร้อมสิทธิ์ลุ้นรับทุน "นวัตกรลูกพ่อโจ" ลดค่าเทอมสูงสุด 100%
             </p>
-            <a href="#admission" class="news-link">ยื่นพอร์ตออนไลน์ทันที →</a>
+            <a href="admission.html" class="news-link">ไปหน้าสมัครเข้าศึกษาและยื่นพอร์ต →</a>
           </article>
 
           <article class="news-card">
@@ -288,7 +225,7 @@
             <time class="news-date">10 ธันวาคม 2569</time>
             <h3>Phorjo Open House 2027: เปิดบ้านพ่อโจ ชมฟาร์มอัจฉริยะและเวิร์กช็อป AI</h3>
             <p>เชิญน้องๆ มัธยมศึกษาตอนปลายร่วมสัมผัสบรรยากาศจริงในห้องแล็บและแปลงสาธิต พร้อมรับเกียรติบัตรใส่พอร์ต</p>
-            <a href="#admission" class="news-link">ลงทะเบียนร่วมงาน →</a>
+            <a href="admission.html" class="news-link">ลงทะเบียนร่วมงาน →</a>
           </article>
 
           <article class="news-card">
@@ -296,7 +233,7 @@
             <time class="news-date">5 ธันวาคม 2569</time>
             <h3>ประกาศรายชื่อทุนสนับสนุนการศึกษา ประจำปีการศึกษา 2570 กว่า 300 ทุน</h3>
             <p>ครอบคลุมทุนเรียนดี ทุนทายาทเกษตรกรรุ่นใหม่ ทุนความสามารถพิเศษด้านเทคโนโลยี และทุนกู้ยืม กยศ.</p>
-            <a href="#admission" class="news-link">ดูรายละเอียดทุน →</a>
+            <a href="admission.html" class="news-link">ดูรายละเอียดทุน →</a>
           </article>
 
           <article class="news-card">
@@ -304,322 +241,8 @@
             <time class="news-date">28 พฤศจิกายน 2569</time>
             <h3>ทีมนักศึกษาพ่อโจคว้ารางวัลชนะเลิศ โดรนเกษตรอัตโนมัติระดับอาเซียน</h3>
             <p>ผลงานระบบวิเคราะห์สุขภาพพืชแบบเรียลไทม์ด้วยภาพถ่ายดาวเทียมและ AI จากคณะวิศวกรรมฯ และวิทย์-ดิจิทัล</p>
-            <a href="#faculties" class="news-link">รู้จักคณะผู้พัฒนา →</a>
+            <a href="faculties.html" class="news-link">รู้จักคณะผู้พัฒนา →</a>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Admission & Portfolio Submission Portal -->
-    <section class="section admission-section" id="admission">
-      <div class="container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">PJU Admission &amp; Portfolio Portal</span>
-          <h2 class="section-title">ระบบรับสมัครนักศึกษาและยื่นพอร์ตโฟลิโอ TCAS 70</h2>
-          <p class="section-desc">กรอกใบสมัครออนไลน์ อัปโหลดไฟล์พอร์ตโฟลิโอ และติดตามสถานะการพิจารณาได้ทันทีในหน้าเดียว</p>
-        </div>
-
-        <!-- TCAS Rounds Timeline -->
-        <div class="tcas-timeline">
-          <div class="tcas-round active">
-            <div class="round-header">
-              <span class="round-num">รอบที่ 1</span>
-              <span class="round-status status-open">เปิดรับสมัครอยู่</span>
-            </div>
-            <h4>Portfolio (แฟ้มสะสมผลงาน)</h4>
-            <p>15 ธ.ค. 69 – 31 ม.ค. 70</p>
-            <small>คัดเลือกจากผลงานและสัมภาษณ์ ไม่ใช้คะแนนสอบกลาง</small>
-          </div>
-          <div class="tcas-round">
-            <div class="round-header">
-              <span class="round-num">รอบที่ 2</span>
-              <span class="round-status status-soon">เร็วๆ นี้</span>
-            </div>
-            <h4>Quota (โควตาภาคเหนือและทายาทเกษตร)</h4>
-            <p>15 ก.พ. – 31 มี.ค. 70</p>
-            <small>สำหรับนักเรียนในเขตพื้นที่และโครงการพิเศษ</small>
-          </div>
-          <div class="tcas-round">
-            <div class="round-header">
-              <span class="round-num">รอบที่ 3</span>
-              <span class="round-status status-upcoming">พ.ค. 70</span>
-            </div>
-            <h4>Admission (รับกลางร่วมกัน)</h4>
-            <p>6 – 12 พ.ค. 70</p>
-            <small>ใช้คะแนน TGAT / TPAT / A-Level ตามเกณฑ์สาขา</small>
-          </div>
-          <div class="tcas-round">
-            <div class="round-header">
-              <span class="round-num">รอบที่ 4</span>
-              <span class="round-status status-upcoming">มิ.ย. 70</span>
-            </div>
-            <h4>Direct Admission (รับตรงอิสระ)</h4>
-            <p>1 – 15 มิ.ย. 70</p>
-            <small>เปิดรับเพิ่มเติมในสาขาที่ยังมีที่นั่งว่าง</small>
-          </div>
-        </div>
-
-        <!-- Portal Tabs -->
-        <div class="portal-card">
-          <div class="portal-tabs" role="tablist">
-            <button class="portal-tab active" id="tabApplyBtn" data-portal-tab="apply" role="tab" aria-selected="true">
-              <span>📝</span> ยื่นพอร์ต / สมัครเรียนออนไลน์
-            </button>
-            <button class="portal-tab" id="tabTrackBtn" data-portal-tab="track" role="tab" aria-selected="false">
-              <span>🔎</span> ตรวจสอบสถานะการสมัคร (<span id="savedAppsCount">0</span>)
-            </button>
-            <button class="portal-tab" id="tabAdminBtn" data-portal-tab="admin" role="tab" aria-selected="false">
-              <span>⚡</span> จัดการใบสมัคร Realtime (DB)
-            </button>
-          </div>
-          <div class="db-status-bar">
-            <span class="db-live-pill" id="dbStatusBadge">
-              <span class="live-dot"></span> กำลังเชื่อมต่อฐานข้อมูล SQLite...
-            </span>
-            <span class="db-live-meta">ฐานข้อมูลฟรี (SQLite) · อัปเดตอัตโนมัติแบบ Realtime ผ่าน SSE</span>
-          </div>
-
-          <!-- TAB 1: Application & Portfolio Form (SWU-Style Auth Gated) -->
-          <div class="portal-panel active" id="panelApply">
-            <!-- SWU-style 5-Step Admission Guide -->
-            <div class="swu-steps-bar">
-              <div class="swu-step"><span>1</span> ลงทะเบียนบัญชี</div>
-              <div class="swu-step"><span>2</span> เข้าสู่ระบบ</div>
-              <div class="swu-step"><span>3</span> สมัครเข้าศึกษา &amp; ยื่นพอร์ต</div>
-              <div class="swu-step"><span>4</span> ชำระค่าสมัคร QR</div>
-              <div class="swu-step"><span>5</span> ติดตามสถานะ</div>
-            </div>
-
-            <!-- Gate shown when NOT logged in -->
-            <div class="auth-gate-card" id="admissionAuthGate">
-              <div class="auth-gate-icon">🔐</div>
-              <h3>กรุณาเข้าสู่ระบบหรือลงทะเบียนผู้สมัครใหม่ก่อนสมัครเข้าศึกษา</h3>
-              <p>
-                ระบบรับสมัครนักศึกษามหาวิทยาลัยพ่อโจ (รูปแบบเดียวกับระบบรับสมัครนิสิต มศว)
-                กำหนดให้ผู้สมัครสร้างบัญชีด้วยเลขประจำตัวประชาชน 13 หลักและรหัสผ่าน เพื่อบันทึกข้อมูลส่วนตัว ยื่นพอร์ตโฟลิโอ และติดตามผลได้ตลอดเวลา
-              </p>
-              <div class="auth-gate-actions">
-                <button type="button" class="btn btn-primary btn-lg" data-open-auth="login">เข้าสู่ระบบ (Log In)</button>
-                <button type="button" class="btn btn-outline btn-lg" data-open-auth="signup">ลงทะเบียนผู้สมัครใหม่ (Sign Up)</button>
-              </div>
-              <div class="auth-demo-hint">
-                ทดลองเข้าสู่ระบบด่วนด้วยบัญชีตัวอย่าง:
-                <button type="button" class="link-chip" id="quickDemoLoginBtn">เข้าสู่ระบบทันที (ต้นกล้า · 1509900123456)</button>
-              </div>
-            </div>
-
-            <!-- Signed-in Applicant Banner -->
-            <div class="signed-in-banner hidden" id="signedInBanner">
-              <div>
-                <span class="badge-auth-ok">✓ เข้าสู่ระบบแล้ว</span>
-                <strong id="bannerUserName">-</strong>
-                <span id="bannerUserMeta" style="color:var(--ink-500); font-size:0.86rem;"></span>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="bannerLogoutBtn">ออกจากระบบ</button>
-            </div>
-
-            <form id="admissionForm" class="hidden" novalidate>
-              <!-- Part 1 -->
-              <div class="form-section">
-                <div class="form-section-title">
-                  <span class="step-badge">1</span>
-                  <div>
-                    <h3>เลือกรอบการรับสมัคร คณะ และสาขาวิชา</h3>
-                    <p>เลือกคณะและหลักสูตรที่ต้องการยื่นสมัครเข้าศึกษาต่อ</p>
-                  </div>
-                </div>
-                <div class="form-grid-3">
-                  <div class="form-group">
-                    <label for="appRound">รอบการรับสมัคร <span class="req">*</span></label>
-                    <select id="appRound" name="round" required>
-                      <option value="รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)">รอบที่ 1 Portfolio (แฟ้มสะสมผลงาน)</option>
-                      <option value="รอบที่ 2 Quota (โควตาพื้นที่และโครงการพิเศษ)">รอบที่ 2 Quota (โควตาพื้นที่)</option>
-                      <option value="รอบที่ 3 Admission">รอบที่ 3 Admission</option>
-                      <option value="รอบที่ 4 Direct Admission">รอบที่ 4 Direct Admission</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="appFaculty">คณะ / วิทยาลัย <span class="req">*</span></label>
-                    <select id="appFaculty" name="faculty" required>
-                      <option value="">-- เลือกคณะ --</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="appMajor">สาขาวิชาที่ต้องการสมัคร <span class="req">*</span></label>
-                    <select id="appMajor" name="major" required disabled>
-                      <option value="">-- กรุณาเลือกคณะก่อน --</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Part 2 -->
-              <div class="form-section">
-                <div class="form-section-title">
-                  <span class="step-badge">2</span>
-                  <div>
-                    <h3>ข้อมูลส่วนตัวและการศึกษาของผู้สมัคร</h3>
-                    <p>กรอกข้อมูลตามความจริงเพื่อใช้ในการออกรหัสผู้สมัครและติดต่อแจ้งผลสัมภาษณ์</p>
-                  </div>
-                </div>
-                <div class="form-grid-3">
-                  <div class="form-group">
-                    <label for="appPrefix">คำนำหน้า <span class="req">*</span></label>
-                    <select id="appPrefix" name="prefix" required>
-                      <option value="นาย">นาย</option>
-                      <option value="นางสาว">นางสาว</option>
-                      <option value="นาง">นาง</option>
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="appFullName">ชื่อ – นามสกุล <span class="req">*</span></label>
-                    <input type="text" id="appFullName" name="fullName" placeholder="เช่น ภาคภูมิ รักเกษตร" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="appCitizenId">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label>
-                    <input type="text" id="appCitizenId" name="citizenId" maxlength="13" inputmode="numeric" placeholder="1509900xxxxxx" required />
-                  </div>
-                </div>
-                <div class="form-grid-3">
-                  <div class="form-group">
-                    <label for="appEmail">อีเมลติดต่อ <span class="req">*</span></label>
-                    <input type="email" id="appEmail" name="email" placeholder="student@email.com" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="appPhone">เบอร์โทรศัพท์มือถือ <span class="req">*</span></label>
-                    <input type="tel" id="appPhone" name="phone" placeholder="08x-xxx-xxxx" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="appGpax">เกรดเฉลี่ยสะสม (GPAX) <span class="req">*</span></label>
-                    <input type="number" id="appGpax" name="gpax" step="0.01" min="0" max="4" placeholder="เช่น 3.45" required />
-                  </div>
-                </div>
-                <div class="form-grid-2">
-                  <div class="form-group">
-                    <label for="appSchool">โรงเรียน / สถานศึกษาเดิม <span class="req">*</span></label>
-                    <input type="text" id="appSchool" name="school" placeholder="เช่น โรงเรียนสันทรายวิทยาคม" required />
-                  </div>
-                  <div class="form-group">
-                    <label for="appScholarship">ความประสงค์ขอรับทุนการศึกษา</label>
-                    <select id="appScholarship" name="scholarship">
-                      <option value="ไม่ขอรับทุน">ไม่ขอรับทุนการศึกษา</option>
-                      <option value="ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)">ทุนนวัตกรลูกพ่อโจ (เรียนดี/ผลงานเด่น)</option>
-                      <option value="ทุนทายาทเกษตรกรรุ่นใหม่">ทุนทายาทเกษตรกรรุ่นใหม่</option>
-                      <option value="ทุนสนับสนุนการศึกษา / กยศ.">ทุนสนับสนุนการศึกษา / กยศ.</option>
-                    </select>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Part 3: Portfolio Upload -->
-              <div class="form-section">
-                <div class="form-section-title">
-                  <span class="step-badge">3</span>
-                  <div>
-                    <h3>อัปโหลดแฟ้มสะสมผลงาน (Portfolio) และเอกสารประกอบ</h3>
-                    <p>รองรับไฟล์ PDF, JPG, PNG ขนาดไม่เกิน 20 MB (ไม่เกิน 10 หน้าไม่รวมปกและคำนำ)</p>
-                  </div>
-                </div>
-
-                <div class="upload-dropzone" id="portfolioDropzone">
-                  <input type="file" id="portfolioFile" accept=".pdf,.jpg,.jpeg,.png" hidden />
-                  <div class="upload-content" id="uploadPlaceholder">
-                    <div class="upload-icon">📄</div>
-                    <h4>คลิกเพื่อเลือกไฟล์ Portfolio หรือลากไฟล์มาวางที่นี่</h4>
-                    <p>รองรับไฟล์ .PDF, .JPG, .PNG (แนะนำไฟล์ PDF รวมเล่มไม่เกิน 10 หน้า)</p>
-                    <button type="button" class="btn btn-outline btn-sm" id="selectFileBtn">เลือกไฟล์จากเครื่อง</button>
-                  </div>
-                  <div class="upload-file-preview hidden" id="uploadPreview">
-                    <div class="file-chip">
-                      <span class="file-chip-icon">📎</span>
-                      <div class="file-chip-info">
-                        <strong id="fileNameDisplay">portfolio.pdf</strong>
-                        <span id="fileSizeDisplay">2.4 MB</span>
-                      </div>
-                      <button type="button" class="btn-icon-remove" id="removeFileBtn" title="ลบไฟล์">✕</button>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="form-grid-2" style="margin-top: 18px;">
-                  <div class="form-group">
-                    <label for="appPortfolioUrl">ลิงก์ผลงานเพิ่มเติม (Google Drive / Canva / GitHub / YouTube)</label>
-                    <input type="url" id="appPortfolioUrl" name="portfolioUrl" placeholder="https://..." />
-                  </div>
-                  <div class="form-group">
-                    <label for="appStatement">เหตุผลที่เลือกเรียนมหาวิทยาลัยพ่อโจ / ผลงานที่ภาคภูมิใจ</label>
-                    <textarea id="appStatement" name="statement" rows="2" placeholder="เล่าความสนใจ ผลงานเด่น หรือเป้าหมายในอนาคตของคุณสั้นๆ..."></textarea>
-                  </div>
-                </div>
-              </div>
-
-              <div class="form-footer">
-                <label class="checkbox-label">
-                  <input type="checkbox" id="appConsent" required />
-                  <span>ข้าพเจ้ารับรองว่าข้อมูลและแฟ้มสะสมผลงานที่ยื่นสมัครเป็นความจริงทุกประการ</span>
-                </label>
-                <div class="form-error-msg hidden" id="formErrorMsg"></div>
-                <button type="submit" class="btn btn-primary btn-lg">
-                  ส่งใบสมัครและยื่นพอร์ตโฟลิโอ
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- TAB 2: Track Application Status -->
-          <div class="portal-panel" id="panelTrack">
-            <div class="track-search-bar">
-              <div class="track-input-wrap">
-                <input type="text" id="trackInput" placeholder="กรอกรหัสใบสมัคร (เช่น PJU70-00001) หรือเลขบัตรประชาชน 13 หลัก" />
-                <button type="button" class="btn btn-primary" id="trackSearchBtn">ตรวจสอบสถานะ</button>
-              </div>
-              <div class="track-sample-hint">
-                ทดลองตรวจสอบด้วยรหัสตัวอย่าง:
-                <button type="button" class="link-chip" data-fill-track="PJU70-00001">PJU70-00001</button>
-                <button type="button" class="link-chip" data-fill-track="PJU70-00002">PJU70-00002</button>
-              </div>
-            </div>
-
-            <div id="trackResultContainer"></div>
-
-            <div class="saved-apps-section">
-              <h4>รายการใบสมัครทั้งหมดในฐานข้อมูล (Realtime SQLite)</h4>
-              <div class="saved-apps-list" id="savedAppsList">
-                <!-- Rendered by app.js -->
-              </div>
-            </div>
-          </div>
-
-          <!-- TAB 3: Realtime Admin Dashboard -->
-          <div class="portal-panel" id="panelAdmin">
-            <div class="admin-header-row">
-              <div>
-                <h3 style="font-family:var(--font-heading); color:var(--green-900); margin-bottom:4px;">
-                  แดชบอร์ดฝ่ายรับสมัครนักศึกษา (ฐานข้อมูล SQLite Realtime)
-                </h3>
-                <p style="font-size:0.86rem; color:var(--ink-500);">
-                  ปรับสถานะการพิจารณาใบสมัครได้ทันที ข้อมูลบันทึกลงฐานข้อมูลจริงและอัปเดตหน้าตรวจสอบสถานะแบบ Realtime
-                </p>
-              </div>
-              <div class="admin-count-badge">ผู้สมัครทั้งหมด: <strong id="adminTotalCount">0</strong> คน</div>
-            </div>
-            <div class="admin-table-wrap">
-              <table class="admin-table">
-                <thead>
-                  <tr>
-                    <th>รหัสใบสมัคร</th>
-                    <th>ชื่อ-นามสกุล / โรงเรียน</th>
-                    <th>คณะและสาขาวิชา</th>
-                    <th>GPAX / พอร์ต</th>
-                    <th>สถานะพิจารณา (อัปเดต Realtime)</th>
-                  </tr>
-                </thead>
-                <tbody id="adminTableBody">
-                  <!-- Rendered by app.js -->
-                </tbody>
-              </table>
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -648,133 +271,35 @@
       <div>
         <h4>การศึกษาและรับสมัคร</h4>
         <ul class="footer-links">
-          <li><a href="#admission">ระบบรับสมัคร TCAS 70</a></li>
-          <li><a href="#admission" data-tab-jump="apply">ยื่นพอร์ตโฟลิโอออนไลน์</a></li>
-          <li><a href="#admission" data-tab-jump="track">ตรวจสอบสถานะใบสมัคร</a></li>
-          <li><a href="#faculties">คณะและหลักสูตรทั้งหมด</a></li>
+          <li><a href="admission.html">ระบบรับสมัคร TCAS 70</a></li>
+          <li><a href="admission.html?tab=track">ตรวจสอบสถานะใบสมัคร</a></li>
+          <li><a href="faculties.html">คณะและหลักสูตรทั้งหมด</a></li>
+          <li><a href="teacher.html">ระบบอาจารย์ (ตรวจพอร์ต)</a></li>
         </ul>
       </div>
 
       <div>
         <h4>รู้จักมหาวิทยาลัย</h4>
         <ul class="footer-links">
-          <li><a href="#about">ประวัติและวิสัยทัศน์</a></li>
-          <li><a href="#personnel">คณะผู้บริหารและบุคลากร</a></li>
-          <li><a href="#news">ข่าวประชาสัมพันธ์และกิจกรรม</a></li>
-          <li><a href="#about">พื้นที่สีเขียว Green Campus</a></li>
+          <li><a href="index.html#about">ประวัติและวิสัยทัศน์</a></li>
+          <li><a href="personnel.html">คณะผู้บริหารและบุคลากร</a></li>
+          <li><a href="index.html#news">ข่าวประชาสัมพันธ์และกิจกรรม</a></li>
         </ul>
       </div>
 
       <div>
         <h4>ติดต่อฝ่ายรับสมัครนักศึกษา</h4>
         <p class="footer-note">มีคำถามเกี่ยวกับการยื่นพอร์ต คณะที่ใช่ หรือทุนการศึกษา? ทีมงานรับสมัครยินดีให้คำปรึกษาทุกวัน</p>
-        <a href="#admission" class="btn btn-gold btn-sm">สมัครเรียนออนไลน์ทันที</a>
+        <a href="admission.html" class="btn btn-gold btn-sm">สมัครเข้าศึกษาออนไลน์</a>
       </div>
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
         <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University). สงวนลิขสิทธิ์.</span>
-        <span>Green · Innovation · Practical Excellence</span>
+        <span>Innovation · Academic Excellence · Practical Spirit</span>
       </div>
     </div>
   </footer>
-
-  <!-- Auth Modal (SWU-Style Login & Sign Up) -->
-  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <div class="modal-card modal-auth">
-      <button class="modal-close" id="closeAuthModal" aria-label="ปิดหน้าต่าง">✕</button>
-      <div class="auth-modal-head">
-        <img src="assets/phorjo-logo.svg?v=purple" alt="มหาวิทยาลัยพ่อโจ" width="52" height="52" />
-        <div>
-          <h3 id="authModalTitle">ระบบรับสมัครเข้าศึกษา มหาวิทยาลัยพ่อโจ</h3>
-          <p>PJU Admission Account · เข้าสู่ระบบหรือลงทะเบียนผู้สมัครใหม่</p>
-        </div>
-      </div>
-
-      <div class="auth-tabs" role="tablist">
-        <button type="button" class="auth-tab active" id="authTabLogin" data-auth-tab="login">เข้าสู่ระบบ (Log In)</button>
-        <button type="button" class="auth-tab" id="authTabSignup" data-auth-tab="signup">ลงทะเบียนใหม่ (Sign Up)</button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="loginForm" class="auth-form" novalidate>
-        <div class="form-group">
-          <label for="loginIdentifier">เลขประจำตัวประชาชน 13 หลัก หรือ อีเมล <span class="req">*</span></label>
-          <input type="text" id="loginIdentifier" placeholder="1509900123456 หรือ tonkla.pju@example.com" required />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">รหัสผ่าน <span class="req">*</span></label>
-          <input type="password" id="loginPassword" placeholder="กรอกรหัสผ่านของคุณ" required />
-        </div>
-        <div class="form-error-msg hidden" id="loginErrorMsg"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">เข้าสู่ระบบเพื่อสมัครเข้าศึกษา</button>
-        <div class="auth-helper-row">
-          <span>บัญชีทดสอบ: <code>1509900123456</code> / <code>pju123456</code></span>
-          <button type="button" class="link-chip" id="modalDemoLoginBtn">กรอกและเข้าสู่ระบบด่วน</button>
-        </div>
-      </form>
-
-      <!-- Sign Up Form -->
-      <form id="signupForm" class="auth-form hidden" novalidate>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="suPrefix">คำนำหน้า <span class="req">*</span></label>
-            <select id="suPrefix" required>
-              <option value="นาย">นาย</option>
-              <option value="นางสาว">นางสาว</option>
-              <option value="นาง">นาง</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="suFullName">ชื่อ – นามสกุล <span class="req">*</span></label>
-            <input type="text" id="suFullName" placeholder="เช่น พิมพ์ชนก ใจดี" required />
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="suCitizenId">เลขประจำตัวประชาชน 13 หลัก <span class="req">*</span></label>
-            <input type="text" id="suCitizenId" maxlength="13" inputmode="numeric" placeholder="1509900xxxxxx" required />
-          </div>
-          <div class="form-group">
-            <label for="suPhone">เบอร์โทรศัพท์มือถือ <span class="req">*</span></label>
-            <input type="tel" id="suPhone" placeholder="08x-xxx-xxxx" required />
-          </div>
-        </div>
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label for="suEmail">อีเมล <span class="req">*</span></label>
-            <input type="email" id="suEmail" placeholder="you@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="suSchool">โรงเรียน / สถานศึกษาเดิม <span class="req">*</span></label>
-            <input type="text" id="suSchool" placeholder="เช่น โรงเรียนสาธิตพ่อโจ" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="suPassword">ตั้งรหัสผ่าน (อย่างน้อย 6 ตัวอักษร) <span class="req">*</span></label>
-          <input type="password" id="suPassword" placeholder="อย่างน้อย 6 ตัวอักษร" required />
-        </div>
-        <div class="form-error-msg hidden" id="signupErrorMsg"></div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">สร้างบัญชีผู้สมัครและเข้าสู่ระบบ</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Personnel Detail Modal -->
-  <div class="modal-backdrop hidden" id="personnelModal" role="dialog" aria-modal="true" aria-labelledby="modalPersonName">
-    <div class="modal-card">
-      <button class="modal-close" id="closePersonnelModal" aria-label="ปิดหน้าต่าง">✕</button>
-      <div id="personnelModalBody"></div>
-    </div>
-  </div>
-
-  <!-- Application Receipt Modal -->
-  <div class="modal-backdrop hidden" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
-    <div class="modal-card modal-receipt">
-      <button class="modal-close" id="closeReceiptModal" aria-label="ปิดหน้าต่าง">✕</button>
-      <div id="receiptModalBody"></div>
-    </div>
-  </div>
 
   <script src="app.js"></script>
 </body>

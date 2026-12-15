@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ระบบอาจารย์และคณะกรรมการตรวจพอร์ต | มหาวิทยาลัยพ่อโจ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="assets/phorjo-logo.svg?v=purple" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="teacher">
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-left">
+        <span class="top-pill"><span class="pulse-dot"></span> PJU Faculty &amp; Admissions Committee Portal · ระบบเฉพาะอาจารย์และเจ้าหน้าที่</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="index.html" class="top-link">กลับหน้าหลักมหาวิทยาลัย</a>
+        <a href="admission.html" class="top-link">หน้ารับสมัครนักศึกษา</a>
+        <span class="top-divider"></span>
+        <span class="top-hotline">☎ 053-873-999</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-crest" aria-hidden="true">
+          <img src="assets/phorjo-logo.svg?v=purple" alt="ตราประจำมหาวิทยาลัยพ่อโจ" width="52" height="52" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-th">มหาวิทยาลัยพ่อโจ</span>
+          <span class="brand-en">TEACHER PORTAL</span>
+        </div>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+        <a href="index.html" class="nav-link">หน้าแรก</a>
+        <a href="faculties.html" class="nav-link">คณะและหลักสูตร</a>
+        <a href="personnel.html" class="nav-link">บุคลากร</a>
+        <a href="admission.html" class="nav-link">สมัครเข้าศึกษา</a>
+        <a href="teacher.html" class="nav-link active">ระบบอาจารย์</a>
+      </nav>
+      <div class="header-actions">
+        <div class="user-nav-pill hidden" id="teacherHeaderPill">
+          <span class="user-nav-name" id="teacherHeaderName">อาจารย์</span>
+          <button type="button" class="user-logout-btn" id="teacherHeaderLogout">ออก</button>
+        </div>
+        <a href="admission.html" class="btn btn-outline btn-sm">หน้าผู้สมัคร</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนูนำทาง" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="page-breadcrumb"><a href="index.html">หน้าแรก</a> / ระบบอาจารย์และคณะกรรมการตรวจพอร์ต</span>
+        <h1>ระบบตรวจพอร์ตโฟลิโอและพิจารณาใบสมัคร</h1>
+        <p>เฉพาะอาจารย์ คณบดี และเจ้าหน้าที่ฝ่ายรับสมัครที่มีบัญชีบุคลากรเท่านั้น จึงจะสามารถเปิดดูพอร์ต ให้คะแนน และอัปเดตสถานะผู้สมัครได้</p>
+      </div>
+    </section>
+
+    <section class="section admission-section">
+      <div class="container">
+        <!-- Teacher Login Gate -->
+        <div class="teacher-login-wrap" id="teacherLoginSection">
+          <div class="portal-card teacher-login-card">
+            <div class="teacher-login-head">
+              <div class="auth-gate-icon">👩‍🏫</div>
+              <h2>เข้าสู่ระบบบัญชีอาจารย์ / คณะกรรมการ</h2>
+              <p>กรุณาใช้อีเมลหรือรหัสบุคลากรมหาวิทยาลัยพ่อโจเพื่อเข้าถึงแฟ้มสะสมผลงาน (Portfolio) ของผู้สมัคร</p>
+            </div>
+
+            <form id="teacherLoginForm" class="auth-form" novalidate>
+              <div class="form-group">
+                <label for="teacherIdentifier">อีเมลอาจารย์ หรือ รหัสบุคลากร <span class="req">*</span></label>
+                <input type="text" id="teacherIdentifier" placeholder="teacher@pju.ac.th หรือ TCH-001" required />
+              </div>
+              <div class="form-group">
+                <label for="teacherPassword">รหัสผ่าน <span class="req">*</span></label>
+                <input type="password" id="teacherPassword" placeholder="กรอกรหัสผ่านอาจารย์" required />
+              </div>
+              <div class="form-error-msg hidden" id="teacherLoginError"></div>
+              <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">เข้าสู่ระบบตรวจพอร์ตโฟลิโอ</button>
+            </form>
+
+            <div class="teacher-accounts-box">
+              <h4>บัญชีอาจารย์พร้อมใช้งาน (คลิกเพื่อกรอกและเข้าสู่ระบบทันที):</h4>
+              <div class="teacher-account-chips">
+                <button type="button" class="teacher-demo-chip" data-teacher-demo="teacher@pju.ac.th" data-teacher-pass="teacher123">
+                  <strong>อ.ชญานิศ (กรรมการตรวจพอร์ต)</strong>
+                  <span>teacher@pju.ac.th · รหัส: teacher123</span>
+                </button>
+                <button type="button" class="teacher-demo-chip" data-teacher-demo="admission@pju.ac.th" data-teacher-pass="admin123">
+                  <strong>คุณพัชรี (หัวหน้างานรับสมัคร)</strong>
+                  <span>admission@pju.ac.th · รหัส: admin123</span>
+                </button>
+                <button type="button" class="teacher-demo-chip" data-teacher-demo="dean.agro@pju.ac.th" data-teacher-pass="dean123">
+                  <strong>รศ.ดร.กนกพร (คณบดีเกษตรฯ)</strong>
+                  <span>dean.agro@pju.ac.th · รหัส: dean123</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher Dashboard (Visible ONLY when Teacher is Logged In) -->
+        <div class="hidden" id="teacherDashboardSection">
+          <div class="signed-in-banner">
+            <div>
+              <span class="badge-auth-ok">✓ สิทธิ์อาจารย์ / กรรมการตรวจพอร์ต</span>
+              <strong id="teacherBannerName">-</strong>
+              <span id="teacherBannerMeta" style="color:var(--ink-500); font-size:0.86rem;"></span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <span class="db-live-pill" id="dbStatusBadge"><span class="live-dot"></span> Realtime</span>
+              <button type="button" class="btn btn-outline btn-sm" id="teacherBannerLogout">ออกจากระบบ</button>
+            </div>
+          </div>
+
+          <!-- KPI Summary Strip -->
+          <div class="teacher-kpi-grid">
+            <div class="kpi-card">
+              <span>ใบสมัครทั้งหมด</span>
+              <strong id="kpiTotal">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>รอตรวจพอร์ต (ขั้น 1–2)</span>
+              <strong id="kpiPending">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>ผ่านเกณฑ์สัมภาษณ์ (ขั้น 3)</span>
+              <strong id="kpiInterview">0</strong>
+            </div>
+            <div class="kpi-card">
+              <span>ยืนยันสิทธิ์แล้ว (ขั้น 4)</span>
+              <strong id="kpiConfirmed">0</strong>
+            </div>
+          </div>
+
+          <!-- Filter & Search Bar -->
+          <div class="portal-card" style="padding: 26px;">
+            <div class="teacher-toolbar">
+              <div class="search-box" style="max-width: 380px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="teacherSearchInput" placeholder="ค้นหารหัส PJU70, ชื่อผู้สมัคร, โรงเรียน..." />
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <select id="teacherFacultyFilter" class="stage-select">
+                  <option value="all">ทุกคณะ</option>
+                </select>
+                <select id="teacherStageFilter" class="stage-select">
+                  <option value="all">ทุกสถานะ</option>
+                  <option value="1">1. ส่งใบสมัครแล้ว</option>
+                  <option value="2">2. กำลังตรวจพอร์ต</option>
+                  <option value="3">3. ประกาศสิทธิ์สัมภาษณ์</option>
+                  <option value="4">4. ยืนยันสิทธิ์เข้าศึกษา</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>รหัสใบสมัคร</th>
+                    <th>ผู้สมัคร / โรงเรียน</th>
+                    <th>คณะและสาขาวิชา</th>
+                    <th>GPAX / คะแนนพอร์ต</th>
+                    <th>สถานะ</th>
+                    <th>เปิดดูพอร์ตและประเมิน</th>
+                  </tr>
+                </thead>
+                <tbody id="teacherTableBody">
+                  <!-- Rendered by app.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom-inner" style="padding: 28px 24px;">
+      <span>© 2569–2570 มหาวิทยาลัยพ่อโจ (Phorjo University) — ระบบสำหรับอาจารย์และฝ่ายรับสมัคร</span>
+      <span><a href="index.html">หน้าแรก</a> · <a href="admission.html">หน้ารับสมัคร</a></span>
+    </div>
+  </footer>
+
+  <!-- Portfolio Review Modal (Teacher Only) -->
+  <div class="modal-backdrop hidden" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-card modal-review">
+      <button class="modal-close" id="closeReviewModal" aria-label="ปิดหน้าต่าง">✕</button>
+      <div id="reviewModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
