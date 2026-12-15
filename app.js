@@ -857,14 +857,6 @@ function syncAuthUI() {
     const bMeta = document.getElementById('bannerUserMeta');
     if (bName) bName.textContent = `${currentUser.prefix}${currentUser.fullName}`;
     if (bMeta) bMeta.textContent = ` (${currentUser.citizenId} · ${currentUser.school})`;
-
-    const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
-    setVal('appPrefix', currentUser.prefix || 'นาย');
-    setVal('appFullName', currentUser.fullName);
-    setVal('appCitizenId', currentUser.citizenId);
-    setVal('appEmail', currentUser.email);
-    setVal('appPhone', currentUser.phone);
-    setVal('appSchool', currentUser.school);
   } else {
     headerAuthBtn?.classList.remove('hidden');
     headerUserPill?.classList.add('hidden');
@@ -1413,9 +1405,14 @@ function renderTeacherDashboard() {
           <span class="round-status ${Number(a.stage) >= 3 ? 'status-open' : 'status-soon'}">${escapeHtml(STAGE_LABELS[a.stage] || 'รอตรวจ')}</span>
         </td>
         <td>
-          <button type="button" class="btn btn-primary btn-sm" data-open-review="${escapeHtml(a.appId)}">
-            ดูพอร์ต / ประเมิน
-          </button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" data-open-review="${escapeHtml(a.appId)}">
+              ดูพอร์ต / ประเมิน
+            </button>
+            <button type="button" class="btn btn-danger-outline btn-sm" data-delete-app="${escapeHtml(a.appId)}">
+              ลบ
+            </button>
+          </div>
         </td>
       </tr>
     `;
@@ -1423,6 +1420,9 @@ function renderTeacherDashboard() {
 
   tbody.querySelectorAll('[data-open-review]').forEach((btn) => {
     btn.addEventListener('click', () => openPortfolioReviewModal(btn.getAttribute('data-open-review')));
+  });
+  tbody.querySelectorAll('[data-delete-app]').forEach((btn) => {
+    btn.addEventListener('click', () => deleteApplication(btn.getAttribute('data-delete-app')));
   });
 }
 
@@ -1633,12 +1633,14 @@ function connectSupabaseRealtime() {
   sbClient
     .channel('pju-applications-live')
     .on('postgres_changes', { event: '*', schema: 'public', table: 'pju_applications' }, (payload) => {
-      if (payload.new && payload.new.app_id) {
+      if (payload.eventType === 'DELETE' && payload.old?.app_id) {
+        cachedApplications = cachedApplications.filter((a) => a.appId !== payload.old.app_id);
+      } else if (payload.new && payload.new.app_id) {
         upsertCachedApplication(mapSupabaseRow(payload.new));
-        renderSavedApplications();
-        renderTeacherDashboard();
-        renderResultsBoard();
       }
+      renderSavedApplications();
+      renderTeacherDashboard();
+      renderResultsBoard();
     })
     .subscribe();
 }
@@ -1657,6 +1659,48 @@ function connectSSE() {
   };
   es.addEventListener('application_created', handleUpdate);
   es.addEventListener('application_updated', handleUpdate);
+  es.addEventListener('application_deleted', (event) => {
+    try {
+      const { appId } = JSON.parse(event.data);
+      cachedApplications = cachedApplications.filter((a) => a.appId !== appId);
+      renderSavedApplications();
+      renderTeacherDashboard();
+      renderResultsBoard();
+    } catch {}
+  });
+}
+
+async function deleteApplication(appId) {
+  if (!confirm(`ต้องการลบใบสมัครรหัส ${appId} ออกจากระบบใช่หรือไม่?`)) return;
+
+  if (useSupabase && sbClient) {
+    try {
+      const { error } = await sbClient.from('pju_applications').delete().eq('app_id', appId);
+      if (error) throw error;
+    } catch {
+      alert('ไม่สามารถลบใบสมัครได้ กรุณาลองใหม่อีกครั้ง');
+      return;
+    }
+  } else if (apiAvailable) {
+    try {
+      const res = await fetch(`/api/applications/${encodeURIComponent(appId)}`, { method: 'DELETE' });
+      if (!res.ok) throw new Error('delete failed');
+    } catch {
+      alert('ไม่สามารถลบใบสมัครได้ กรุณาลองใหม่อีกครั้ง');
+      return;
+    }
+  }
+
+  cachedApplications = cachedApplications.filter((a) => a.appId !== appId);
+  saveAllLocalApplications(cachedApplications);
+
+  const trackContainer = document.getElementById('trackResultContainer');
+  if (trackContainer && trackContainer.textContent.includes(appId)) {
+    trackContainer.innerHTML = '';
+  }
+  renderSavedApplications();
+  renderTeacherDashboard();
+  renderResultsBoard();
 }
 
 function upsertCachedApplication(record) {
@@ -1717,15 +1761,26 @@ function renderSavedApplications() {
         <strong>${escapeHtml(a.appId)} · ${escapeHtml(a.prefix + a.fullName)}</strong>
         <span>${escapeHtml(a.faculty)} — ${escapeHtml(a.major)}</span>
       </div>
-      <span class="round-status status-open">ดูสถานะ</span>
+      <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
+        <span class="round-status status-open">ดูสถานะ</span>
+        <button type="button" class="btn btn-danger-outline btn-sm" data-delete-my-app="${escapeHtml(a.appId)}" style="padding:3px 9px; font-size:0.74rem;">ลบ</button>
+      </div>
     </div>
   `).join('');
 
   listEl.querySelectorAll('[data-view-app]').forEach((item) => {
-    item.addEventListener('click', () => {
+    item.addEventListener('click', (e) => {
+      if (e.target.closest('[data-delete-my-app]')) return;
       const id = item.getAttribute('data-view-app');
       document.getElementById('trackInput').value = id;
       searchApplicationStatus(id);
+    });
+  });
+
+  listEl.querySelectorAll('[data-delete-my-app]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteApplication(btn.getAttribute('data-delete-my-app'));
     });
   });
 }
@@ -1772,33 +1827,18 @@ async function initRevealPage() {
   closeLetterBtn?.addEventListener('click', () => {
     document.getElementById('revealedLetterWrap')?.classList.add('hidden');
     document.getElementById('envelopeStage')?.classList.remove('hidden');
-    document.getElementById('envelopeWrapper')?.classList.remove('opening');
+    document.getElementById('envelopeWrapper')?.classList.remove('opening', 'fading-out');
   });
 
   printBtn?.addEventListener('click', () => window.print());
 
-  // Auto-load from URL (?app=PJU70-xxxxx) or logged-in student session
+  // Only load automatically if ?app=PJU70-xxxxx is explicitly in the URL
   const params = new URLSearchParams(window.location.search);
   const queryApp = params.get('app');
   if (queryApp) {
     input.value = queryApp;
     loadRevealEnvelope(queryApp);
-    return;
   }
-
-  try {
-    const saved = localStorage.getItem(AUTH_SESSION_KEY);
-    if (saved) {
-      const user = JSON.parse(saved);
-      if (user?.citizenId) {
-        const match = cachedApplications.find((a) => a.citizenId === user.citizenId);
-        if (match) {
-          input.value = match.appId;
-          loadRevealEnvelope(match.appId);
-        }
-      }
-    }
-  } catch {}
 }
 
 async function loadRevealEnvelope(query) {
@@ -1861,13 +1901,18 @@ function openSealedEnvelope() {
   wrapper.classList.add('opening');
 
   setTimeout(() => {
+    wrapper.classList.add('fading-out');
+  }, 1250);
+
+  setTimeout(() => {
     renderOfficialLetter(activeRevealApp);
     document.getElementById('envelopeStage').classList.add('hidden');
     document.getElementById('revealedLetterWrap').classList.remove('hidden');
+    wrapper.classList.remove('opening', 'fading-out');
     if (Number(activeRevealApp.stage) >= 3) {
       launchCelebrationConfetti();
     }
-  }, 850);
+  }, 1620);
 }
 
 function renderOfficialLetter(app) {

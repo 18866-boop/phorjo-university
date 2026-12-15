@@ -517,6 +517,21 @@ class PhorjoHandler(SimpleHTTPRequestHandler):
 
         return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
 
+    def do_DELETE(self):
+        parsed = urlparse(self.path)
+        if not parsed.path.startswith("/api/applications/"):
+            return self.send_json({"error": "Endpoint not found"}, HTTPStatus.NOT_FOUND)
+
+        app_id = parsed.path[len("/api/applications/") :].strip("/")
+        with get_db() as conn:
+            cur = conn.execute("DELETE FROM applications WHERE app_id = ?", (app_id,))
+            conn.commit()
+            if cur.rowcount == 0:
+                return self.send_json({"error": "Application not found"}, HTTPStatus.NOT_FOUND)
+
+        broadcast_event("application_deleted", {"appId": app_id})
+        return self.send_json({"deleted": True, "appId": app_id})
+
 
 if __name__ == "__main__":
     init_db()
